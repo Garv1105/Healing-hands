@@ -1,25 +1,36 @@
-<section id="services" class="hh-topo scroll-mt-24 relative py-20 lg:py-28 bg-surface-container-low/70 border-y border-border-subtle overflow-hidden">
-	<?php echo hh_leaf( 'palm', 'hidden md:block -left-40 top-1/3 w-[560px] opacity-[.05]', 40, 'hh-drift' ); ?>
-	<?php echo hh_leaf( 'monstera', 'hidden lg:block -right-24 -bottom-20 w-[380px] opacity-[.06]', -30 ); ?>
-	<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-		<div class="hh-reveal flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-			<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-text-ink">Services</h2>
-			<a class="inline-flex items-center gap-2 border border-secondary text-forest-rich hover:bg-sage-tint px-6 py-3 rounded-full text-label-md font-label-md transition-all w-fit bg-canvas-ivory/70" href="<?php echo hh_url( '/services/' ); ?>">See all Services <?php echo hh_icon( 'arrow_forward', 'text-[16px]' ); ?></a>
+<?php
+/**
+ * Services: glassmorphic bento on the dark #0d1512 band.
+ * Grid (lg): [0: 2×2][1] / [0][2] / [3][4][5]  ·  (md): [0: 2 wide] / [1][2] / [3][4] / [5: 2 wide]
+ * Every card is one link; copy and URLs come verbatim from hh_services() (inc/data.php).
+ */
+$hh_services = hh_services();
+$hh_last     = count( $hh_services ) - 1;
+?>
+<section id="services" class="scroll-mt-24 relative py-20 lg:py-28 bg-[#0d1512]">
+	<div class="max-w-7xl mx-auto px-6 lg:px-12">
+		<div class="hh-reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+			<h2 class="text-[#FBF9F5] font-serif tracking-tight text-4xl md:text-5xl">Services</h2>
+			<a class="group inline-flex items-center gap-2 w-fit rounded-full border border-[#FBF9F5]/20 px-6 py-3 text-sm font-sans text-[#FBF9F5]/85 hover:text-[#FBF9F5] hover:border-[#FBF9F5]/40 transition-colors" href="<?php echo hh_url( '/services/' ); ?>">
+				See all Services
+				<svg class="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+			</a>
 		</div>
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-			<?php foreach ( hh_services() as $i => $s ) : ?>
-				<article class="hh-reveal relative group rounded-[2rem_0.75rem_2rem_0.75rem] overflow-hidden aspect-[4/5] sm:aspect-[5/6] shadow-[0_18px_44px_-18px_rgba(27,59,43,0.35)] ring-1 ring-white/40 bg-forest-rich" style="transition-delay:<?php echo ( $i % 3 ) * 90; ?>ms">
-					<?php echo hh_img( $s['img'], $s['alt'], 'medium_large', 'absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700', [ 'sizes' => '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw' ] ); ?>
-					<div class="absolute inset-0 bg-gradient-to-t from-forest-rich via-forest-rich/70 to-forest-rich/0" aria-hidden="true"></div>
-					<span class="absolute top-4 right-4 w-11 h-11 rounded-full bg-forest-rich/60 ring-1 ring-white/30 text-primary-fixed flex items-center justify-center"><?php echo hh_leaf_icon( 'w-5 h-5' ); ?></span>
-					<div class="absolute inset-x-0 bottom-0 p-7">
-						<h3 class="text-headline-md font-headline-md text-surface-container-lowest">
-							<a class="after:absolute after:inset-0" href="<?php echo hh_url( $s['url'] ); ?>"><?php echo esc_html( $s['title'] ); ?></a>
-						</h3>
-						<span class="block w-12 h-[3px] rounded-full bg-gold my-3 group-hover:w-20 transition-all duration-500" aria-hidden="true"></span>
-						<p class="text-body-sm font-body-sm text-sage-tint/90"><?php echo esc_html( $s['text'] ); ?></p>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+			<?php foreach ( $hh_services as $i => $s ) :
+				$big  = 0 === $i;
+				$span = $big ? 'md:col-span-2 lg:row-span-2' : ( $hh_last === $i ? 'md:col-span-2 lg:col-span-1' : '' );
+				?>
+				<a href="<?php echo hh_url( $s['url'] ); ?>"
+					class="hh-reveal group cursor-pointer relative flex flex-col justify-between gap-8 min-h-[220px] bg-white/5 border border-[#FBF9F5]/10 backdrop-blur-md rounded-2xl p-6 md:p-8 hover:bg-white/[0.07] hover:border-[#FBF9F5]/20 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FBF9F5]/60 <?php echo $span; ?>"
+					style="transition-delay:<?php echo ( $i % 3 ) * 90; ?>ms">
+					<div>
+						<h3 class="text-[#FBF9F5] font-serif tracking-tight <?php echo $big ? 'text-3xl md:text-5xl leading-[1.05]' : 'text-xl md:text-2xl'; ?>"><?php echo esc_html( $s['title'] ); ?></h3>
+						<p class="mt-3 text-[#FBF9F5]/70 font-sans leading-relaxed text-sm md:text-base <?php echo $big ? 'max-w-xl' : ''; ?>"><?php echo esc_html( $s['text'] ); ?></p>
 					</div>
-				</article>
+					<svg class="self-end w-6 h-6 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#FBF9F5] text-[#FBF9F5]/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+				</a>
 			<?php endforeach; ?>
 		</div>
 	</div>

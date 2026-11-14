@@ -12,3 +12,6 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# Design prototype: its own git repo (Garv1105/Healing-Hands-Draft), not part of this one
+design/ai-studio/

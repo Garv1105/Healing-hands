@@ -21,6 +21,14 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'hh-main', "$uri/assets/css/main.css", [], filemtime( "$dir/assets/css/main.css" ) );
 	wp_enqueue_script( 'hh-main', "$uri/assets/js/main.js", [], filemtime( "$dir/assets/js/main.js" ), [ 'strategy' => 'defer', 'in_footer' => true ] );
 
+	// Our Team cinematic scroll: self-hosted GSAP + ScrollTrigger (~46 KB gzipped), homepage only, deferred.
+	if ( is_front_page() ) {
+		$defer = [ 'strategy' => 'defer', 'in_footer' => true ];
+		wp_enqueue_script( 'gsap', "$uri/assets/js/vendor/gsap.min.js", [], '3.15.1', $defer );
+		wp_enqueue_script( 'gsap-scrolltrigger', "$uri/assets/js/vendor/ScrollTrigger.min.js", [ 'gsap' ], '3.15.1', $defer );
+		wp_enqueue_script( 'hh-team', "$uri/assets/js/team.js", [ 'gsap-scrolltrigger' ], filemtime( "$dir/assets/js/team.js" ), $defer );
+	}
+
 	// Block editor styles aren't used by this theme's templates.
 	if ( ! is_singular( 'post' ) ) {
 		wp_dequeue_style( 'wp-block-library' );

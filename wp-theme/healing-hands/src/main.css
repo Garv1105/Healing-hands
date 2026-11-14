@@ -67,6 +67,15 @@
     .js .hh-reveal, .hh-draw .hh-draw-line, .hh-draw .hh-draw-leaf { opacity: 1; transform: none; stroke-dashoffset: 0; transition: none; }
   }
 
+  /* Our Team cinematic track (assets/js/team.js adds .hh-cine on desktop with motion allowed).
+     Muted baseline → centred card active. Only transform/opacity/filter/box-shadow transition (no layout). */
+  .hh-cine .hh-team-track { @apply w-max overflow-visible snap-none pb-0; will-change: transform; }
+  .hh-cine .hh-doc { @apply scale-90 opacity-30 transition-[transform,opacity,box-shadow] duration-700 ease-out; }
+  .hh-cine .hh-doc img { @apply grayscale transition-[filter] duration-700 ease-out; }
+  .hh-cine .hh-doc.is-active { @apply scale-105 opacity-100 shadow-[0_0_0_1px_rgba(0,208,132,0.55),0_0_70px_-10px_rgba(0,208,132,0.55)]; }
+  .hh-cine .hh-doc.is-active img { @apply grayscale-0; }
+  .hh-cine .hh-doc.is-active .hh-doc-cta { @apply bg-[#00d084] text-[#0d1512] border-transparent hover:bg-[#00d084]/90; }
+
   /* Body-map hotspots (Treatment by Symptoms). */
   .hh-spot-glow { opacity: 0; transition: opacity .35s; transform-box: fill-box; transform-origin: center; }
   .hh-spot.is-active .hh-spot-glow { opacity: 1; animation: hh-pulse 2.4s ease-in-out infinite; }
