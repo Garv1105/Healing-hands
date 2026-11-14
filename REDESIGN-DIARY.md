@@ -89,7 +89,7 @@ The story of the hhphysio.com redesign, from beginning to end, with an exact rec
   - Fix at launch: one redirect rule (see Part 4).
 
 ### 2 Nov 2026: calmer, botanical background (design only)
-- **References:** your reference mockup `design/Reference Images/Gemini_Generated_Image_wum4m7wum4m7wum4.png` and the AI Studio draft (`github.com/Garv1105/Healing-Hands-Draft`, cloned to `design/ai-studio/`). Their text is placeholder or invented, so **only the look was used. No wording was taken from them.**
+- **References:** your reference mockup `design/Reference Images/reference-mockup.png` and the AI Studio draft (`github.com/Garv1105/Healing-Hands-Draft`, cloned to `design/ai-studio/`). Their text is placeholder or invented, so **only the look was used. No wording was taken from them.**
 - **Background:**
   - Faint topographic contour lines.
   - Large see-through monstera, palm and eucalyptus silhouettes at section edges, slowly swaying.
