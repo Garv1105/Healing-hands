@@ -156,3 +156,25 @@
   .hh-yt { @apply relative block w-full overflow-hidden rounded-2xl; }
   .hh-yt::after { content: "▶"; @apply absolute inset-0 m-auto w-16 h-16 rounded-full bg-white/90 text-primary-container text-2xl flex items-center justify-center; }
 }
+
+/* Designed page templates (plan Task 4): tokens from design/ai-studio/src/index.css. */
+@layer components {
+  .hh-wrap { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12; }
+  .hh-eyebrow { @apply text-[11.5px] font-semibold uppercase tracking-[0.16em] text-primary-container; }
+  .hh-title { @apply font-serif leading-[1.04] tracking-[-0.025em] text-text-ink; }
+  .hh-lede { @apply max-w-[58ch] text-[18px] leading-relaxed text-text-muted; }
+  .hh-h2 { @apply font-serif text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.1] tracking-[-0.015em] text-text-ink; }
+  .hh-btn-ghost { @apply inline-flex items-center gap-2 rounded-full border border-forest-rich/20 px-5 py-3 font-semibold text-forest-rich no-underline hover:border-primary-container hover:text-primary-container; }
+  .hh-chip { @apply inline-flex min-h-9 items-center rounded-full border border-border-subtle bg-white/85 px-4 text-[14px] text-text-ink hover:border-primary-container; }
+  .hh-band { background: radial-gradient(120% 140% at 0% 0%, #2F6BD1 0%, #0F52BA 38%, #0B1B3A 100%); @apply text-white; }
+  .hh-band-steps ol.hh-steps { @apply grid gap-10 lg:grid-cols-3 list-none p-0; }
+  .hh-band-steps .hh-step { @apply relative; }
+  .hh-band-steps .hh-step::before { content: attr(data-step); @apply grid h-11 w-11 place-items-center rounded-full bg-white text-[13px] font-bold text-[#123A84]; }
+  .hh-band-steps .hh-step__lead { @apply mt-6 font-serif text-[26px] leading-tight; }
+  .hh-band-steps .hh-step p:not(.hh-step__lead) { @apply mt-3 text-[15.5px] leading-relaxed text-white/80; }
+  .hh-band-steps a { @apply text-white underline decoration-white/40; }
+  .hh-quote-text { font-family: "Merienda", cursive; @apply text-text-ink; }
+  .hh-ping::after { content: ""; @apply absolute inset-0 rounded-full bg-primary-container; animation: hh-ping 2s cubic-bezier(0, 0, .2, 1) infinite; }
+  @keyframes hh-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .hh-ping::after { animation: none; } }
+}
