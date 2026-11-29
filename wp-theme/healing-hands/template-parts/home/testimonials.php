@@ -1,19 +1,15 @@
-<section id="stories" class="scroll-mt-24 relative py-20 lg:py-28 border-t border-border-subtle overflow-hidden">
-	<?php echo hh_leaf( 'eucalyptus', 'hidden md:block -right-12 -bottom-20 w-[260px] opacity-[.08]', 10 ); ?>
-	<?php echo hh_leaf( 'monstera', 'hidden lg:block -left-28 -top-16 w-[360px] opacity-[.05]', 150, 'hh-drift' ); ?>
-	<div class="hh-reveal max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-		<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-text-ink text-center mb-14">Client Testimonials</h2>
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-			<?php foreach ( hh_testimonials() as $i => $t ) : ?>
-				<figure class="relative overflow-hidden bg-white/85 p-7 rounded-[2rem_0.75rem_2rem_0.75rem] border border-white/80 ring-1 ring-border-subtle/60 flex flex-col justify-between shadow-[0_8px_32px_-8px_rgba(27,59,43,0.08)]">
-					<?php echo hh_leaf( 'line', '-right-6 -bottom-10 w-[90px] opacity-30', -25, 'hh-drift' ); ?>
-					<blockquote class="text-body-md text-text-ink italic mb-6"><?php echo hh_icon( 'format_quote', 'text-[32px] text-secondary/60 block mb-2' ); ?><?php echo esc_html( $t['quote'] ); ?></blockquote>
-					<figcaption class="pt-4 border-t border-border-subtle flex items-center gap-3">
-						<span class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm <?php echo [ 'bg-sage-tint text-forest-rich', 'bg-mist-blue text-on-tertiary-fixed-variant', 'bg-secondary-fixed text-forest-rich' ][ $i % 3 ]; ?>" aria-hidden="true"><?php echo esc_html( $t['name'][0] ); ?></span>
-						<strong class="text-body-sm font-semibold text-text-ink"><?php echo esc_html( $t['name'] ); ?></strong>
-					</figcaption>
-				</figure>
-			<?php endforeach; ?>
-		</div>
-	</div>
+<?php
+/** "What patients say": the homepage testimonials, word for word (inc/home.json HH_TESTIMONIALS), in Merienda. A scroll-snap row, no JS. */
+$items = hh_home_data()['testimonials'] ?? [];
+?>
+<section id="testimonials" class="pb-20" aria-labelledby="testi-title">
+	<h2 id="testi-title" class="hh-wrap hh-h2 mb-8">What patients say</h2>
+	<ul class="hh-wrap flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:thin]">
+		<?php foreach ( $items as $t ) : ?>
+			<li class="w-[85%] shrink-0 snap-start rounded-[1.75rem] bg-sage-tint p-7 sm:w-[46%] lg:w-[31%]">
+				<blockquote class="hh-quote-text text-[16px] leading-[1.85]">“<?php echo esc_html( $t['quote'] ); ?>”</blockquote>
+				<p class="mt-5 text-[14px] font-semibold text-forest-rich"><?php echo esc_html( $t['name'] ); ?></p>
+			</li>
+		<?php endforeach; ?>
+	</ul>
 </section>
