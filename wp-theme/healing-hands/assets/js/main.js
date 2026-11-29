@@ -129,3 +129,21 @@ document.addEventListener('click', (e) => {
   f.className = 'w-full aspect-video rounded-2xl';
   b.replaceWith(f);
 });
+
+// FAQ page search: filters the accordion items by their question and answer text.
+const faqSearch = document.querySelector('[data-faq-search]');
+if (faqSearch) {
+  const items = [...document.querySelectorAll('[data-faq-list] details.hh-faq')];
+  const empty = document.querySelector('[data-faq-empty]');
+  faqSearch.addEventListener('input', () => {
+    const q = faqSearch.value.trim().toLowerCase();
+    let shown = 0;
+    for (const d of items) {
+      const hit = !q || d.textContent.toLowerCase().includes(q);
+      d.hidden = !hit;
+      if (hit) shown++;
+      if (q && hit) d.open = true;
+    }
+    if (empty) empty.hidden = shown > 0;
+  });
+}

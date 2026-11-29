@@ -178,3 +178,8 @@
   @keyframes hh-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .hh-ping::after { animation: none; } }
 }
+
+@layer components {
+  .hh-form-stack .hh-form { @apply sm:grid-cols-1 mt-4; }
+  .hh-form-stack .hh-form > p:last-of-type, .hh-form-stack .hh-form .wpcf7-response-output { @apply sm:col-span-1; }
+}
