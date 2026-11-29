@@ -6,6 +6,7 @@
 require __DIR__ . '/inc/data.php';
 require __DIR__ . '/inc/page-type.php';
 require __DIR__ . '/inc/care.php';
+require __DIR__ . '/inc/schema.php';
 
 const HH_VERSION = '0.1.0';
 
