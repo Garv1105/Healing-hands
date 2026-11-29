@@ -53,6 +53,11 @@ add_filter( 'siteorigin_panels_data', fn( $data ) => is_front_page() ? false : $
 // Preload the two fonts used above the fold (tested: removing these made first paint slower).
 add_action( 'wp_head', function () {
 	$fonts = get_template_directory_uri() . '/assets/fonts';
+	if ( is_front_page() ) { // the LCP photo, before CSS and fonts
+		$img = get_template_directory_uri() . '/assets/img/';
+		printf( '<link rel="preload" as="image" fetchpriority="high" href="%1$shero-care-1200.webp" imagesrcset="%1$shero-care-640.webp 640w, %1$shero-care-1024.webp 1024w, %1$shero-care-1200.webp 1200w" imagesizes="(min-width: 1024px) 44vw, (min-width: 640px) 80vw, 100vw">' . "
+", esc_url( $img ) );
+	}
 	foreach ( [ 'playfair-display-latin-400-normal', 'plus-jakarta-sans-latin-400-normal' ] as $f ) {
 		printf( '<link rel="preload" href="%s/%s.woff2" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $fonts ), $f );
 	}

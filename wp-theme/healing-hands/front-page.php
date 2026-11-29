@@ -1,14 +1,10 @@
 <?php get_header(); ?>
 <main id="main">
 	<?php
-	// Same section order as the original homepage (original-site/pages/home.md).
-	// Hand-drawn leaf dividers sit after these sections (true = mirrored).
-	$dividers = [ 'hero' => false, 'therapies' => true, 'why' => false, 'clinics' => true ];
-	foreach ( [ 'hero', 'about', 'services', 'therapies', 'symptoms', 'why', 'team', 'clinics', 'news', 'testimonials' ] as $part ) {
+	// Section order of the approved draft (design/ai-studio/src/App.tsx). Batch 1 of the port is new
+	// (hero, first-visit, phases, faq, booking); the sections in between are the earlier theme's until batch 2.
+	foreach ( [ 'hero', 'first-visit', 'phases', 'symptoms', 'therapies', 'services', 'clinics', 'team', 'testimonials', 'faq', 'booking' ] as $part ) {
 		get_template_part( 'template-parts/home/' . $part );
-		if ( isset( $dividers[ $part ] ) ) {
-			echo hh_divider( $dividers[ $part ] );
-		}
 	}
 	?>
 </main>

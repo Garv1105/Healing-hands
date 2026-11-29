@@ -1,54 +1,55 @@
 <?php
-// Reuses the site's existing "Get a Call Back" form (Contact Form 7 "Physiotherapy Near Me": Name, Email, Phone).
-$form = function_exists( 'wpcf7_get_contact_form_by_title' ) ? wpcf7_get_contact_form_by_title( 'Physiotherapy Near Me' ) : null;
+/**
+ * Homepage hero (draft: design/ai-studio/src/components/HeroSection.tsx). The page's only H1. Photos are the
+ * responsive WebP set; the LCP image is preloaded in functions.php. Trust figures (rating, reviews, patients) show
+ * only once confirmed (HH_TRUST in inc/data.php); "Since 2017" is confirmed by the clinic (29 Nov 2026).
+ */
+$img   = get_template_directory_uri() . '/assets/img/';
+$set   = fn( $n, $ws ) => implode( ', ', array_map( fn( $w ) => "{$img}{$n}-{$w}.webp {$w}w", $ws ) );
+$proof = array_merge(
+	array_filter( HH_TRUST ),
+	[
+		'Since 2017'  => 'Physiotherapy in JP Nagar, Jayanagar and BTM Layout, plus home visits',
+		'No referral' => 'Book directly. You don’t need a diagnosis to come in',
+	]
+);
 ?>
-<section class="hh-topo relative pt-8 pb-24 md:pt-24 md:pb-28 overflow-hidden bg-gradient-to-b from-canvas-ivory/60 via-surface-cream/50 to-canvas-ivory/60">
-	<div class="absolute -top-32 -left-20 w-96 h-96 bg-sage-tint/50 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-	<div class="absolute top-1/2 -right-32 w-[30rem] h-[30rem] bg-mist-blue/40 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-	<?php echo hh_leaf( 'monstera', '-left-28 -bottom-24 w-[340px] md:w-[440px] opacity-[.07]', 25 ); ?>
-	<?php echo hh_leaf( 'palm', 'hidden md:block -right-20 -top-10 w-[520px] opacity-[.06]', -150, 'hh-drift' ); ?>
-	<?php echo hh_leaf( 'line', 'hidden lg:block left-[44%] top-16 w-[90px] opacity-50', 30 ); ?>
-	<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-			<div class="lg:col-span-6 flex flex-col space-y-6">
-				<p class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-tint/80 border border-secondary/20 w-fit text-xs font-label-md font-semibold text-forest-rich tracking-wide uppercase">
-					<span class="w-2 h-2 rounded-full bg-forest-rich" aria-hidden="true"></span> Experience World Class Physiotherapy
+<section id="top" class="relative overflow-x-clip pt-6 sm:pt-10 pb-16 sm:pb-20">
+	<div class="hh-wrap">
+		<div class="grid items-center gap-12 lg:grid-cols-12">
+			<div class="lg:col-span-6">
+				<p class="mb-6 flex flex-wrap items-center gap-2 text-[13px] font-semibold text-primary-container">
+					<span>Bengaluru</span><span aria-hidden="true">·</span><span class="text-text-muted font-medium">Physiotherapy in JP Nagar · Jayanagar · BTM Layout</span>
 				</p>
-				<h1 class="text-display-hero-mobile md:text-display-hero font-display-hero text-text-ink">
-					Best Physiotherapy Clinic in <span class="italic text-forest-rich">Bangalore</span>
-				</h1>
-				<p class="text-body-lg font-body-lg text-text-muted max-w-xl"><?php echo esc_html( HH_ABOUT_SHORT ); ?></p>
-
-				<div id="appointment-booking" class="scroll-mt-28 bg-surface-container-lowest/90 backdrop-blur-md p-6 sm:p-7 rounded-2xl border border-border-subtle shadow-md mt-2">
-					<?php if ( $form ) : ?>
-						<h2 class="text-title-md font-title-md text-forest-rich flex items-center gap-2 mb-4 pb-3 border-b border-border-subtle/70"><?php echo hh_icon( 'phone_callback', 'text-healing-blue' ); ?> Get a Call Back</h2>
-						<?php echo do_shortcode( '[contact-form-7 id="' . $form->id() . '" html_class="hh-form"]' ); ?>
-					<?php endif; ?>
-					<div class="<?php echo $form ? 'mt-4 pt-4 border-t border-border-subtle/70' : ''; ?> flex flex-wrap items-center justify-between gap-3 text-xs text-text-muted">
-						<a class="flex items-center gap-1.5 font-semibold text-forest-rich hover:text-secondary" <?php echo hh_booking_attrs(); ?>><?php echo hh_icon( 'event_available', 'text-[16px] text-secondary' ); ?> Book Now</a>
-						<a class="flex items-center gap-1.5 hover:text-forest-rich" href="tel:<?php echo esc_attr( HH_PHONE ); ?>"><?php echo hh_icon( 'call', 'text-[16px] text-secondary' ); ?> <?php echo esc_html( HH_PHONE_DISPLAY ); ?></a>
-						<a class="flex items-center gap-1.5 hover:text-forest-rich" href="https://wa.me/<?php echo esc_attr( HH_WHATSAPP ); ?>" target="_blank" rel="noopener"><?php echo hh_icon( 'chat', 'text-[16px] text-secondary' ); ?> WhatsApp Us</a>
+				<div class="rounded-[2rem] bg-canvas-ivory/70 backdrop-blur-sm">
+					<h1 class="hh-title text-[clamp(2.6rem,5.6vw,5rem)]">Physiotherapy in Bangalore that starts with what you want <em class="italic text-primary-container">back</em>.</h1>
+					<p class="hh-lede mt-6">Sleeping through the night, the stairs at home, a full day at your desk, your next match. Our physiotherapists find what is causing the pain, explain it in plain words and give you a clear plan, at one of three clinics in South Bangalore or at home.</p>
+				</div>
+				<div class="mt-8 flex flex-wrap gap-3">
+					<a class="hh-btn" href="<?php echo hh_url( HH_BOOK_URL ); ?>">Book an appointment <span aria-hidden="true">→</span></a>
+					<a class="hh-btn-ghost" href="#symptoms">Find care for my problem</a>
+				</div>
+				<p class="mt-6 flex flex-wrap gap-x-2 gap-y-1 text-[13.5px] text-text-muted">
+					<span>No referral needed</span><span aria-hidden="true">·</span><span>You don’t need a diagnosis to book</span><span aria-hidden="true">·</span><a class="hover:text-primary-container" href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>">Call or WhatsApp <?php echo esc_html( HH_PHONE_DISPLAY ); ?></a>
+				</p>
+			</div>
+			<div class="relative lg:col-span-6">
+				<div class="absolute -top-3 right-0 hidden h-[68%] w-[74%] overflow-hidden rounded-[2rem] border border-border-subtle sm:block" aria-hidden="true">
+					<img class="h-full w-full object-cover opacity-90" src="<?php echo esc_url( $img . 'hero-courtyard-1376.webp' ); ?>" srcset="<?php echo esc_attr( $set( 'hero-courtyard', [ 640, 1024, 1376 ] ) ); ?>" sizes="(min-width: 1024px) 36vw, 70vw" width="1376" height="768" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="relative overflow-hidden rounded-[2.5rem_1rem_2.5rem_1rem] border border-border-subtle shadow-[0_24px_56px_-18px_rgba(15,42,92,0.18)] sm:mt-14 sm:w-[88%]">
+					<img class="aspect-[4/3] w-full object-cover" src="<?php echo esc_url( $img . 'hero-care-1200.webp' ); ?>" srcset="<?php echo esc_attr( $set( 'hero-care', [ 640, 1024, 1200 ] ) ); ?>" sizes="(min-width: 1024px) 44vw, (min-width: 640px) 80vw, 100vw" width="1200" height="896" alt="Physiotherapist giving hands-on treatment to a patient's neck and shoulder" fetchpriority="high" decoding="async">
+					<div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/85 px-4 py-3.5 backdrop-blur sm:right-auto sm:max-w-[360px]">
+						<p class="text-[12px] font-semibold tracking-[0.02em] text-secondary">One-to-one care</p>
+						<p class="mt-1 text-[14px] text-text-ink">Hands-on care for relief, exercise for lasting change</p>
 					</div>
 				</div>
 			</div>
-
-			<div class="lg:col-span-6 relative">
-				<div class="relative rounded-[2.5rem_1rem_2.5rem_1rem] overflow-hidden shadow-[0_24px_56px_-18px_rgba(27,59,43,0.28)] border-4 border-surface-container-lowest/80 bg-surface-cream aspect-[4/3] sm:aspect-[16/11] group">
-					<?php echo hh_img( '/wp-content/uploads/2021/07/Jayanagar-Branch-Exercise-Area-Healing-Hands-Advanced-Physiotherapy-Clinic.webp', 'Healing Hands Advanced Physiotherapy Clinic - Jayanagar Branch - Exercise Area', 'large', 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out', [ 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(min-width: 1024px) 600px, 100vw' ] ); ?>
-					<div class="absolute inset-0 bg-gradient-to-t from-forest-rich/40 via-transparent to-transparent pointer-events-none"></div>
-				</div>
-				<a class="absolute -top-4 -right-2 sm:-right-4 backdrop-blur-md bg-white/85 px-4 py-3 rounded-2xl shadow-xl border border-white/80 flex items-center gap-3 hover:scale-105 transition-transform" href="<?php echo hh_url( '/bangalore/' ); ?>">
-					<span class="w-10 h-10 rounded-full bg-sage-tint flex items-center justify-center text-forest-rich"><?php echo hh_icon( 'location_on', 'text-[20px]' ); ?></span>
-					<span>
-						<span class="block text-title-md font-title-md text-forest-rich">Physiotherapy in Bangalore</span>
-						<span class="block text-label-sm font-label-sm text-text-muted">JP Nagar · Jayanagar · BTM Layout</span>
-					</span>
-				</a>
-				<a class="absolute -bottom-6 -left-2 sm:-left-6 backdrop-blur-md bg-white/85 p-4 rounded-2xl shadow-xl border border-white/80 flex items-center gap-3 hover:scale-105 transition-transform" href="<?php echo hh_url( '/services/physiotherapy-at-home/' ); ?>">
-					<span class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-forest-rich"><?php echo hh_icon( 'home_health', 'text-[20px]' ); ?></span>
-					<span class="text-title-md font-title-md text-forest-rich">Physiotherapy At Home</span>
-				</a>
-			</div>
 		</div>
+		<dl class="mt-12 grid grid-cols-1 gap-6 border-t border-border-subtle pt-8 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+			<?php foreach ( $proof as $value => $label ) : ?>
+				<div><dt class="font-serif text-[28px] leading-tight text-forest-rich sm:text-[32px]"><?php echo esc_html( $value ); ?></dt><dd class="mt-1 text-[14px] leading-[1.55] text-text-muted"><?php echo esc_html( $label ); ?></dd></div>
+			<?php endforeach; ?>
+		</dl>
 	</div>
 </section>

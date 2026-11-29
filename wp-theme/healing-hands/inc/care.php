@@ -55,3 +55,17 @@ function hh_siblings(): array {
 function hh_branch_name( ?string $id ): string {
 	return [ 'jp-nagar' => 'JP Nagar', 'jayanagar' => 'Jayanagar', 'btm-layout' => 'BTM Layout' ][ $id ?? '' ] ?? '';
 }
+
+/** Homepage content exported from the draft (inc/home.json, made by scripts/export-home.mjs). */
+function hh_home_data(): array {
+	static $d = null;
+	return $d ??= json_decode( (string) file_get_contents( __DIR__ . '/home.json' ), true ) ?: [];
+}
+
+/** Inline markdown from the draft's data ([text](url), **bold**, [[FACT:key|neutral wording]] as plain text) → safe HTML. */
+function hh_inline( string $text ): string {
+	$html = esc_html( $text );
+	$html = preg_replace( '/\[\[FACT:[^|\]]+\|([^\]]*)\]\]/', '$1', $html );
+	$html = preg_replace_callback( '/\[([^\]]+)\]\(([^)]+)\)/', fn( $m ) => '<a href="' . esc_url( hh_fix_url( html_entity_decode( $m[2] ) ) ) . '">' . $m[1] . '</a>', $html );
+	return preg_replace( '/\*\*([^*]+)\*\*/', '<strong>$1</strong>', $html );
+}
