@@ -160,3 +160,6 @@ function hh_social_icon( $name ) {
 function hh_booking_attrs() {
 	return 'href="' . esc_url( home_url( HH_BOOK_URL ) ) . '"';
 }
+
+// Archive headings read "Back Pain", not "Category: Back Pain".
+add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );

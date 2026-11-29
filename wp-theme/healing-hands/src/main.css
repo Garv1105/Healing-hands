@@ -183,3 +183,8 @@
   .hh-form-stack .hh-form { @apply sm:grid-cols-1 mt-4; }
   .hh-form-stack .hh-form > p:last-of-type, .hh-form-stack .hh-form .wpcf7-response-output { @apply sm:col-span-1; }
 }
+
+@layer components {
+  .hh-testimonial > p:first-of-type { font-family: "Merienda", cursive; @apply text-[18px] leading-[1.9]; }
+  .hh-testimonial .hh-rating, .hh-testimonial p:last-child { @apply text-[14px] text-text-muted; }
+}
