@@ -126,3 +126,33 @@
   .hh-pagination .page-numbers { @apply min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-full border border-border-subtle text-[14px]; }
   .hh-pagination .page-numbers.current { @apply bg-primary-container text-white border-primary-container; }
 }
+
+/* Patient quotes: Merienda (self-hosted). Content blocks written by scripts/wp-push.mjs (plan Task 3 HTML contract). */
+@font-face { font-family: "Merienda"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/merienda-latin-400-normal.woff2") format("woff2"); }
+@layer components {
+  .hh-prose .hh-hero-img img { @apply w-full rounded-[1.75rem]; }
+  .hh-prose .hh-card { @apply rounded-2xl border border-border-subtle bg-white/80 p-5; }
+  .hh-prose .hh-card > * + * { @apply mt-2; }
+  .hh-prose .hh-card__lead, .hh-prose .hh-step__lead { @apply font-semibold text-forest-rich; }
+  .hh-prose ol.hh-steps { @apply list-none pl-0 grid gap-4 sm:grid-cols-2; counter-reset: hh-step; }
+  .hh-prose .hh-step { @apply relative rounded-2xl bg-primary-container text-white p-5 pl-16; }
+  .hh-prose .hh-step::before { content: attr(data-step); @apply absolute left-5 top-5 w-8 h-8 rounded-full bg-white/15 font-semibold flex items-center justify-center; }
+  .hh-prose .hh-step .hh-step__lead { @apply text-white; }
+  .hh-prose .hh-step a { @apply text-white decoration-white/50; }
+  .hh-prose details.hh-faq { @apply rounded-2xl border border-border-subtle bg-white/80 px-5 py-4; }
+  .hh-prose details.hh-faq + details.hh-faq { @apply mt-3; }
+  .hh-prose details.hh-faq summary { @apply cursor-pointer font-semibold text-text-ink list-none flex justify-between gap-4; }
+  .hh-prose details.hh-faq summary::after { content: "+"; @apply text-primary-container text-xl leading-none; }
+  .hh-prose details.hh-faq[open] summary::after { content: "–"; }
+  .hh-prose details.hh-faq > div { @apply mt-3 text-text-muted; }
+  .hh-prose .hh-quote { @apply not-italic border-0 pl-0 rounded-2xl bg-sage-tint p-6 text-text-ink; font-family: "Merienda", cursive; }
+  .hh-prose ul.hh-chips { @apply list-none pl-0 flex flex-wrap gap-2 space-y-0; }
+  .hh-prose ul.hh-chips li { @apply rounded-full border border-border-subtle bg-white/80 px-3.5 py-1.5 text-[14.5px]; }
+  .hh-prose .hh-person { @apply inline-flex flex-col w-[calc(50%-0.75rem)] sm:w-[calc(33.3%-1rem)] align-top mr-4 mb-6; }
+  .hh-prose .hh-person img { @apply aspect-[4/5] object-cover w-full; }
+  .hh-prose .hh-person figcaption { @apply mt-2 flex flex-col text-[14px] text-text-muted; }
+  .hh-prose .hh-person figcaption strong { @apply text-text-ink; }
+  .hh-btn { @apply inline-flex items-center gap-2 rounded-full bg-primary-container px-5 py-3 text-white font-semibold no-underline hover:bg-forest-rich; }
+  .hh-yt { @apply relative block w-full overflow-hidden rounded-2xl; }
+  .hh-yt::after { content: "▶"; @apply absolute inset-0 m-auto w-16 h-16 rounded-full bg-white/90 text-primary-container text-2xl flex items-center justify-center; }
+}

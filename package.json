@@ -7,6 +7,7 @@
     "icons": "node scripts/icons.mjs"
   },
   "devDependencies": {
+    "@fontsource/merienda": "^5.2.5",
     "@fontsource/playfair-display": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",
     "@tailwindcss/forms": "^0.5.11",

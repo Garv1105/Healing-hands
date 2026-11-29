@@ -116,3 +116,16 @@ document.querySelectorAll('[data-story]').forEach((root) => {
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fill); } }, { passive: true });
   fill();
 });
+
+// YouTube loads only when clicked (.hh-yt posters written by scripts/wp-push.mjs).
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('.hh-yt');
+  if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1`;
+  f.title = 'Video';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture';
+  f.allowFullscreen = true;
+  f.className = 'w-full aspect-video rounded-2xl';
+  b.replaceWith(f);
+});
