@@ -32,3 +32,11 @@ test('trust figures are not shown until verified', () => {
   assert.ok(!/4\.9★|980\+|12,000\+/.test(doc.querySelector('#top').textContent));
   assert.match(doc.querySelector('#top').textContent, /Since 2017/);
 });
+
+test('wave background: small script, no canvas in the server HTML (no layout shift)', async () => {
+  const { gzipSync } = await import('node:zlib');
+  const { readFileSync } = await import('node:fs');
+  assert.ok(gzipSync(readFileSync('wp-theme/healing-hands/assets/js/wave.js')).length < 4096);
+  assert.ok(doc.querySelectorAll('script[src*="wave.js"]').length === 1);
+  assert.ok(!doc.querySelector('canvas'));
+});

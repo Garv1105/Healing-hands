@@ -22,6 +22,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	$uri = get_template_directory_uri();
 	wp_enqueue_style( 'hh-main', "$uri/assets/css/main.css", [], filemtime( "$dir/assets/css/main.css" ) );
 	wp_enqueue_script( 'hh-main', "$uri/assets/js/main.js", [], filemtime( "$dir/assets/js/main.js" ), [ 'strategy' => 'defer', 'in_footer' => true ] );
+	// Kinetic wave background on every page (plain WebGL2, starts after load; plan Task 8).
+	wp_enqueue_script( 'hh-wave', "$uri/assets/js/wave.js", [], filemtime( "$dir/assets/js/wave.js" ), [ 'strategy' => 'defer', 'in_footer' => true ] );
 
 	// Block editor styles aren't used by this theme's templates.
 	if ( ! is_singular( 'post' ) ) {
