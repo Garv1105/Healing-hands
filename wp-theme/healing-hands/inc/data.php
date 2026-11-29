@@ -10,6 +10,8 @@
 const HH_PHONE         = '8884447808';
 const HH_PHONE_DISPLAY = '888-444-7808';              // header style on original site
 const HH_PHONE_FOOTER  = '+ (91) 888 - 444 -7808';    // footer style on original site
+const HH_PHONE_ALT     = '8904159259';                // alternate number, confirmed by the clinic 29 Nov 2026
+const HH_PHONE_ALT_DISPLAY = '890 415 9259';
 const HH_EMAIL         = 'HealingHandsBLR@gmail.com';
 const HH_WHATSAPP      = '918884447808';              // Click to Chat plugin setting
 const HH_BOOK_URL      = '/book-appointment/';        // original "Book Now" target
@@ -159,9 +161,9 @@ function hh_footer_links() {
 			'Non Surgical Knee Pain Treatment in Bangalore'  => 'https://thejointpro.com/',
 		],
 		'Our Branches' => [
-			'JP Nagar, Bangalore'   => '/physiotherapy-clinic-in-bangalore/physiotherapy-clinic-in-jp-nagar-bangalore/',
-			'Jayanagar, Bangalore'  => '/physiotherapy-clinic-in-bangalore/physiotherapy-clinic-in-jayanagar-bangalore/',
-			'BTM Layout, Bangalore' => '/physiotherapy-clinic-in-bangalore/physiotherapy-clinic-in-btm-layout-bangalore/',
+			'JP Nagar, Bangalore'   => '/bangalore/best-physiotherapy-clinic-in-jp-nagar-bangalore/',
+			'Jayanagar, Bangalore'  => '/bangalore/best-physiotherapy-clinic-in-jayanagar-bangalore/',
+			'BTM Layout, Bangalore' => '/bangalore/best-physiotherapy-clinic-in-btm-layout-bangalore/',
 		],
 	];
 }

@@ -24,6 +24,8 @@
 					<span class="w-10 h-10 shrink-0 rounded-full bg-forest-rich text-primary-fixed flex items-center justify-center"><?php echo hh_icon( 'call', 'text-[20px]' ); ?></span>
 					<span><span class="block text-title-md font-title-md text-forest-rich">Give us a Call</span><span class="block text-body-sm text-text-muted group-hover:text-forest-rich"><?php echo esc_html( HH_PHONE_FOOTER ); ?></span></span>
 				</a>
+				<a class="block pl-[52px] -mt-3 text-body-sm text-text-muted hover:text-forest-rich" href="tel:<?php echo esc_attr( HH_PHONE_ALT ); ?>">Alternate: <?php echo esc_html( HH_PHONE_ALT_DISPLAY ); ?>
+				</a>
 				<a class="flex items-start gap-3 group" href="mailto:<?php echo esc_attr( HH_EMAIL ); ?>">
 					<span class="w-10 h-10 shrink-0 rounded-full bg-forest-rich text-primary-fixed flex items-center justify-center"><?php echo hh_icon( 'mail', 'text-[20px]' ); ?></span>
 					<span><span class="block text-title-md font-title-md text-forest-rich">Send us a Message</span><span class="block text-body-sm text-text-muted group-hover:text-forest-rich break-all"><?php echo esc_html( HH_EMAIL ); ?></span></span>

@@ -107,3 +107,22 @@
   .hh-form .wpcf7-spinner { @apply hidden; }
   .hh-form br { display: none; }
 }
+
+/* Article content (the_content): plain HTML from WordPress or from scripts/wp-push.mjs (plan Task 3 HTML contract). */
+@layer components {
+  .hh-prose { @apply text-[17px] leading-[1.75] text-text-ink; }
+  .hh-prose > * + * { @apply mt-5; }
+  .hh-prose h2 { @apply font-serif text-[clamp(1.6rem,3vw,2.1rem)] leading-tight tracking-[-0.01em] mt-12; }
+  .hh-prose h3 { @apply font-serif text-[1.3rem] leading-snug mt-9; }
+  .hh-prose h4, .hh-prose h5, .hh-prose h6 { @apply font-semibold mt-7; }
+  .hh-prose a { @apply text-primary-container underline decoration-primary-container/30 underline-offset-4 hover:decoration-primary-container; }
+  .hh-prose ul { @apply list-disc pl-6 space-y-2; }
+  .hh-prose ol { @apply list-decimal pl-6 space-y-2; }
+  .hh-prose img { @apply rounded-2xl h-auto max-w-full; }
+  .hh-prose blockquote { @apply border-l-4 border-primary-container/40 pl-5 italic text-text-muted; }
+  .hh-prose table { @apply w-full text-[15px] border-collapse; }
+  .hh-prose td, .hh-prose th { @apply border border-border-subtle px-3 py-2 text-left; }
+  .hh-pagination .nav-links { @apply flex flex-wrap gap-2; }
+  .hh-pagination .page-numbers { @apply min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-full border border-border-subtle text-[14px]; }
+  .hh-pagination .page-numbers.current { @apply bg-primary-container text-white border-primary-container; }
+}

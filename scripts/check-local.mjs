@@ -43,8 +43,11 @@ export function problemsOf(html, exp) {
     if (title !== exp.title) out.push(`title mismatch: "${title}" ≠ "${exp.title}"`);
     const desc = clean(doc.querySelector('meta[name="description"]')?.getAttribute('content') || '');
     if (desc !== exp.description) out.push('description mismatch');
-    const canon = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
-    if (!canon || new URL(canon, 'http://x').pathname !== exp.canonical) out.push(`canonical mismatch: ${canon}`);
+    // the local copy discourages search engines, so Yoast marks pages noindex and omits the canonical: use og:url there
+    const canon = doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || doc.querySelector('meta[property="og:url"]')?.getAttribute('content');
+    const hasCanonTag = !!doc.querySelector('link[rel="canonical"]');
+    const paged = /\/page\/\d+\/$/.test(exp.canonical); // og:url points at page 1 there, so only a real canonical tag counts
+    if ((hasCanonTag || !paged) && (!canon || new URL(canon, 'http://x').pathname !== exp.canonical)) out.push(`canonical mismatch: ${canon}`);
   }
   return out;
 }

@@ -4,6 +4,7 @@
  */
 
 require __DIR__ . '/inc/data.php';
+require __DIR__ . '/inc/page-type.php';
 
 const HH_VERSION = '0.1.0';
 
@@ -66,7 +67,7 @@ remove_action( 'wp_head', 'wp_shortlink_wp_head' );
 
 /** Site-relative URL helper. */
 function hh_url( $path ) {
-	return esc_url( home_url( $path ) );
+	return esc_url( home_url( hh_fix_url( $path ) ) );
 }
 
 /**
@@ -81,12 +82,12 @@ function hh_nav_items() {
 	$items     = [];
 	foreach ( $all as $i ) {
 		if ( ! $i->menu_item_parent ) {
-			$items[ $i->ID ] = [ 'title' => $i->title, 'url' => $i->url, 'current' => $is_here( $i->url ), 'children' => [] ];
+			$items[ $i->ID ] = [ 'title' => $i->title, 'url' => hh_fix_url( $i->url ), 'current' => $is_here( hh_fix_url( $i->url ) ), 'children' => [] ];
 		}
 	}
 	foreach ( $all as $i ) {
 		if ( $i->menu_item_parent && isset( $items[ $i->menu_item_parent ] ) ) {
-			$items[ $i->menu_item_parent ]['children'][] = [ 'title' => $i->title, 'url' => $i->url, 'current' => $is_here( $i->url ) ];
+			$items[ $i->menu_item_parent ]['children'][] = [ 'title' => $i->title, 'url' => hh_fix_url( $i->url ), 'current' => $is_here( hh_fix_url( $i->url ) ) ];
 			$items[ $i->menu_item_parent ]['current'] = $items[ $i->menu_item_parent ]['current'] || $is_here( $i->url );
 		}
 	}
