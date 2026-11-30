@@ -1,4 +1,5 @@
-// node snapshot.mjs <outDir> : static copy of the LOCAL WordPress site (http://localhost:8080) for a shareable preview.
+// node scripts/preview-snapshot.mjs <outDir>, then in <outDir>: vercel deploy --prod; then node scripts/check-preview.mjs <url>
+// Static copy of the LOCAL WordPress site (http://localhost:8080) for a shareable preview.
 // Every page from the draft's site index + home, plus every local asset they (and their CSS) reference.
 // Absolute localhost URLs become root-relative. Pages get noindex; robots.txt blocks crawlers (no duplicate content).
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
@@ -10,7 +11,8 @@ const index = JSON.parse(readFileSync(join(root, 'design/ai-studio/src/data/site
 const pages = ['/', ...index.map((p) => p.path)];
 const assets = new Set();
 const done = new Set();
-const strip = (t) => t.replaceAll('http://localhost:8080', '').replaceAll('http:\\/\\/localhost:8080', '').replaceAll('//localhost:8080', '');
+const strip = (t) => t.replaceAll('http://localhost:8080', '').replaceAll('http:\\/\\/localhost:8080', '').replaceAll('//localhost:8080', '')
+  .replaceAll('http://localhost/', '/').replaceAll('http:\\/\\/localhost\\/', '\\/'); // old og:image URLs saved without the port
 const save = (path, data) => { const f = join(out, decodeURI(path)); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, data); };
 const collect = (text, from) => {
   const re = /(?:src|href|content|poster)=["']([^"']+)["']|srcset=["']([^"']+)["']|url\(\s*['"]?([^'")]+)['"]?\s*\)/g;
@@ -59,6 +61,16 @@ while (queue.length) {
 }
 console.log('assets', done.size);
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
-writeFileSync(join(out, 'vercel.json'), JSON.stringify({ cleanUrls: false, trailingSlash: true, headers: [{ source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] }, null, 1));
-writeFileSync(join(out, 'failed.txt'), failed.join('\n'));
+// Static files for the existing Vercel project (its own settings build the React draft), search engines kept out.
+// Pages that exist only on live go to hhphysio.com; the SEO audit's one-hop 301s (inc/seo.json) are mirrored.
+const live = ['back-neck-pain-physiotherapy-bangalore', 'knee-pain-physiotherapy-bangalore', 'physiotherapist-near-me-bangalore', 'post-surgery-physiotherapy-bangalore', 'sports-injury-physiotherapy-bangalore', 'dos-and-donts-for-home-quarantine'].map((s) => `/${s}/`);
+const seo = JSON.parse(readFileSync(join(root, 'wp-theme/healing-hands/inc/seo.json'), 'utf8'));
+const redirects = [
+  ...live.map((source) => ({ source, destination: `https://hhphysio.com${source}`, permanent: false })),
+  ...Object.entries(seo.redirects).filter(([from]) => !live.includes(from)).map(([source, destination]) => ({ source, destination, permanent: true })),
+];
+writeFileSync(join(out, 'vercel.json'), JSON.stringify({ framework: null, installCommand: '', buildCommand: '', outputDirectory: '.', trailingSlash: true, redirects, headers: [{ source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] }, null, 1));
+mkdirSync(join(out, '.vercel'), { recursive: true });
+writeFileSync(join(out, '.vercel', 'project.json'), readFileSync(join(root, 'design/ai-studio/.vercel/project.json')));
+console.log(failed.join('\n'));
 console.log('failed total', failed.length);
