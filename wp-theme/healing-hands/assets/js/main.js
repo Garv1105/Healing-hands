@@ -57,13 +57,14 @@ document.querySelectorAll('[data-tabs]').forEach((root) => {
 });
 
 // Floating "Book Now / WhatsApp" pill: hide it while the call-back form or footer is visible, so it never covers them.
-const cta = document.getElementById('floating-cta');
+const cta = document.getElementById('floating-cta') || document.createElement('div');
 const seen = new Map();
 const ctaIo = new IntersectionObserver((entries) => {
   entries.forEach((e) => seen.set(e.target, e.isIntersecting));
   cta.classList.toggle('is-hidden', [...seen.values()].some(Boolean));
 });
-document.querySelectorAll('#appointment-booking, footer').forEach((el) => ctaIo.observe(el));
+// hidden while the page's own hero buttons, the booking form or the footer are on screen (it covered hero text on phones)
+document.querySelectorAll('main > section:first-of-type, #booking, #appointment-booking, footer').forEach((el) => ctaIo.observe(el));
 
 // Body-map hotspots ([data-tab="tab-id"]) act like their pill tab.
 document.addEventListener('click', (e) => {

@@ -23,6 +23,18 @@ add_action( 'wp_enqueue_scripts', function () {
 	$uri = get_template_directory_uri();
 	wp_enqueue_style( 'hh-main', "$uri/assets/css/main.css", [], filemtime( "$dir/assets/css/main.css" ) );
 	wp_enqueue_script( 'hh-main', "$uri/assets/js/main.js", [], filemtime( "$dir/assets/js/main.js" ), [ 'strategy' => 'defer', 'in_footer' => true ] );
+	// The CF7 form (and its redirect plugin, which pulls in jQuery) appears only on the homepage, the booking page and
+	// pages whose content embeds a form: everywhere else its CSS and JS are dropped (they blocked the first paint).
+	$has_form = is_front_page() || 'book' === hh_page_type() || ( is_singular() && has_shortcode( (string) get_post_field( 'post_content' ), 'contact-form-7' ) );
+	// Their stylesheets are never needed: the theme styles the form and its states (.hh-form in src/main.css).
+	foreach ( [ 'contact-form-7', 'wpcf7-redirect-script-frontend' ] as $h ) wp_dequeue_style( $h );
+	if ( ! $has_form ) {
+		foreach ( [ 'contact-form-7', 'wpcf7-redirect-script' ] as $h ) wp_dequeue_script( $h );
+	}
+	// jQuery is only needed by the CF7 redirect plugin's script (in the footer), so it must not block the first paint.
+	foreach ( [ 'jquery', 'jquery-core', 'jquery-migrate' ] as $h ) {
+		wp_scripts()->add_data( $h, 'group', 1 );
+	}
 	// Kinetic wave background on every page (plain WebGL2, starts after load; plan Task 8).
 	wp_enqueue_script( 'hh-wave', "$uri/assets/js/wave.js", [], filemtime( "$dir/assets/js/wave.js" ), [ 'strategy' => 'defer', 'in_footer' => true ] );
 
@@ -48,6 +60,10 @@ add_filter( 'siteorigin_panels_data', fn( $data ) => is_front_page() ? false : $
 // Preload the two fonts used above the fold (tested: removing these made first paint slower).
 add_action( 'wp_head', function () {
 	$fonts = get_template_directory_uri() . '/assets/fonts';
+	if ( is_front_page() ) { // the headline's italic "back" (part of the LCP text)
+		printf( '<link rel="preload" href="%s/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>' . "
+", esc_url( get_template_directory_uri() . '/assets/fonts' ) );
+	}
 	if ( is_front_page() ) { // the LCP photo, before CSS and fonts
 		$img = get_template_directory_uri() . '/assets/img/';
 		printf( '<link rel="preload" as="image" fetchpriority="high" href="%1$shero-care-1200.webp" imagesrcset="%1$shero-care-640.webp 640w, %1$shero-care-1024.webp 1024w, %1$shero-care-1200.webp 1200w" imagesizes="(min-width: 1024px) 44vw, (min-width: 640px) 80vw, 100vw">' . "

@@ -38,6 +38,7 @@ export function problemsOf(html, exp) {
   const text = doc.querySelector('body')?.textContent || html;
   if (/\[(vc_|CP_APP|siteorigin)/.test(text)) out.push('raw shortcode');
   if (/(Deprecated|Warning|Notice|Fatal error): /.test(text)) out.push('php notice');
+  if (/(Meta description|Featured image): /.test(text)) out.push('copy-file header leaked into the page');
   if (exp) {
     const title = clean(doc.querySelector('title')?.textContent || '');
     if (title !== exp.title) out.push(`title mismatch: "${title}" ≠ "${exp.title}"`);

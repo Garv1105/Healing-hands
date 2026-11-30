@@ -30,7 +30,7 @@ if ( 'restore' === $mode ) {
 }
 
 foreach ( json_decode( file_get_contents( $plan_file ), true ) as $it ) {
-	$id = url_to_postid( home_url( $it['path'] ) );
+	$id = '/' === $it['path'] ? (int) get_option( 'page_on_front' ) : url_to_postid( home_url( $it['path'] ) );
 	if ( ! $id ) { $report['missing'][] = $it['path']; continue; }
 	$post = get_post( $id );
 	$builder = preg_match( '/\[(vc_|CP_APP_HOUR_BOOKING)/', $post->post_content ) || get_post_meta( $id, 'panels_data', true );
@@ -43,8 +43,10 @@ foreach ( json_decode( file_get_contents( $plan_file ), true ) as $it ) {
 		foreach ( $keys as $k ) $meta[ $k ] = metadata_exists( 'post', $id, $k ) ? get_post_meta( $id, $k, true ) : null;
 		file_put_contents( $bf, wp_json_encode( [ 'ID' => $id, 'path' => $it['path'], 'post_content' => $post->post_content, 'meta' => $meta ], JSON_PRETTY_PRINT ) );
 	}
-	wp_update_post( wp_slash( [ 'ID' => $id, 'post_content' => $it['html'] ] ) );
-	delete_post_meta( $id, 'panels_data' ); // SiteOrigin would render its old layout instead of post_content
+	if ( null !== $it['html'] ) { // null = theme-built page (the homepage): only its Yoast fields change
+		wp_update_post( wp_slash( [ 'ID' => $id, 'post_content' => $it['html'] ] ) );
+		delete_post_meta( $id, 'panels_data' ); // SiteOrigin would render its old layout instead of post_content
+	}
 	if ( ! empty( $it['h1'] ) ) update_post_meta( $id, '_hh_h1', wp_slash( $it['h1'] ) );
 	if ( ! empty( $it['yoastTitle'] ) ) update_post_meta( $id, '_yoast_wpseo_title', wp_slash( $it['yoastTitle'] ) );
 	if ( ! empty( $it['yoastDesc'] ) ) update_post_meta( $id, '_yoast_wpseo_metadesc', wp_slash( $it['yoastDesc'] ) );

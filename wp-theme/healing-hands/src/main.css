@@ -5,10 +5,10 @@
 @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/playfair-display-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/playfair-display-latin-400-italic.woff2) format("woff2"); }
 @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 500; font-display: swap; src: url(../fonts/playfair-display-latin-500-italic.woff2) format("woff2"); }
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400; font-display: optional; src: url(../fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500; font-display: optional; src: url(../fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 600; font-display: optional; src: url(../fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 700; font-display: optional; src: url(../fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
 /* Icon subset: regenerate with `npm run icons` after adding an icon. */
 @font-face { font-family: "Material Symbols Outlined"; font-style: normal; font-weight: 400; font-display: block; src: url(../fonts/material-symbols-subset.woff2) format("woff2"); }
 
@@ -27,6 +27,8 @@
 
 @layer components {
   .material-symbols-outlined {
+    /* a fixed 1em box: before the icon font loads, the ligature name ("calendar_today") must not take up text width */
+    width: 1em; height: 1em; overflow: hidden; flex-shrink: 0;
     font-family: "Material Symbols Outlined";
     font-weight: normal;
     font-style: normal;
@@ -187,4 +189,17 @@
 @layer components {
   .hh-testimonial > p:first-of-type { font-family: "Merienda", cursive; @apply text-[18px] leading-[1.9]; }
   .hh-testimonial .hh-rating, .hh-testimonial p:last-child { @apply text-[14px] text-text-muted; }
+}
+
+/* Contact Form 7 states (its own stylesheet is not loaded; see functions.php). */
+@layer components {
+  .wpcf7 .screen-reader-response { @apply sr-only; }
+  .wpcf7-not-valid-tip { @apply block mt-1 text-[13px] text-[#B3261E]; }
+  .wpcf7 form .wpcf7-response-output { @apply mt-3 rounded-xl border px-4 py-3 text-[14px]; }
+  .wpcf7 form.init .wpcf7-response-output, .wpcf7 form.resetting .wpcf7-response-output, .wpcf7 form.submitting .wpcf7-response-output { @apply hidden; }
+  .wpcf7 form.sent .wpcf7-response-output { @apply border-[#2E7D32] text-[#1B5E20]; }
+  .wpcf7 form.invalid .wpcf7-response-output, .wpcf7 form.failed .wpcf7-response-output, .wpcf7 form.aborted .wpcf7-response-output, .wpcf7 form.spam .wpcf7-response-output { @apply border-[#B3261E] text-[#B3261E]; }
+  .wpcf7-spinner { @apply invisible inline-block w-5 h-5 ml-2 align-middle rounded-full border-2 border-primary-container border-t-transparent animate-spin; }
+  .wpcf7 form.submitting .wpcf7-spinner { @apply visible; }
+  .wpcf7 .hidden-fields-container, .wpcf7 .wpcf7-display-none { @apply hidden; }
 }

@@ -52,8 +52,10 @@ test('plan: Yoast title only where the copy changed it; copy pages forced', () =
   assert.ok(pm.force && pm.h1 && !pm.yoastTitle && pm.yoastDesc);
   const wad = plan.find((p) => p.path === '/world-arthritis-day-2021-arthritis-causes-prevention-treatment/');
   assert.equal(wad.yoastTitle, 'World Arthritis Day: Arthritis – Causes, Prevention & Treatment');
-  assert.ok(!plan.some((p) => p.path === '/' || p.path.startsWith('/category/')));
-  assert.ok(!plan.some((p) => /\[\[FACT|\]\(http/.test(p.html)), 'no raw markdown left');
+  assert.ok(!plan.some((p) => p.path.startsWith('/category/')));
+  const home = plan.find((p) => p.path === '/');
+  assert.ok(home && home.html === null && home.yoastTitle === 'Physiotherapy Clinic in Bangalore | Healing Hands Physio', 'homepage: Yoast fields only');
+  assert.ok(!plan.some((p) => /\[\[FACT|\]\(http/.test(p.html || '')), 'no raw markdown left');
 });
 
 test('removed booking-plugin code becomes the Book Appointment link (as on live)', () => {

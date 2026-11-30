@@ -23,3 +23,8 @@ test('problemsOf flags H1s, shortcodes, notices and title mismatch', () => {
   assert.ok(p.some((x) => x.startsWith('title mismatch')));
   assert.ok(!p.some((x) => x.startsWith('canonical')));
 });
+
+test('problemsOf flags a copy-file header leaking into the page', () => {
+  const p = problemsOf('<html><head><title>A</title></head><body><h1>x</h1><ul><li>Meta description: leak</li></ul></body></html>', null);
+  assert.ok(p.includes('copy-file header leaked into the page'));
+});

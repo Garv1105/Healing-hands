@@ -88,7 +88,7 @@ export function renderBlocks(blocks, opts = {}) {
 }
 
 const fileOf = (path) => `${path.replace(/^\/|\/$/g, '').replace(/\//g, '__')}.md`;
-const header = (md) => ({ title: (md.match(/^# (.*)$/m) || [])[1]?.trim() || '', desc: (md.match(/^- Meta description: (.*)$/m) || [])[1]?.trim() || '' });
+const header = (raw) => { const md = raw.replace(/\r\n?/g, '\n'); return { title: (md.match(/^# (.*)$/m) || [])[1]?.trim() || '', desc: (md.match(/^- Meta description: (.*)$/m) || [])[1]?.trim() || '' }; };
 
 /**
  * Push plan: one item per WordPress page/post the draft knows (archives excluded).
@@ -116,6 +116,13 @@ export function planPush() {
       if (copy.desc && copy.desc !== '(none)' && copy.desc !== orig.desc) item.yoastDesc = copy.desc;
     }
     items.push(item);
+  }
+  // the homepage is theme-built: only its Yoast title and meta come from docs/content/home.md (content untouched)
+  const homeCopy = join(root, 'docs', 'content', 'home.md');
+  if (existsSync(homeCopy)) {
+    const copy = header(readFileSync(homeCopy, 'utf8'));
+    const orig = header(readFileSync(join(root, 'original-site', 'pages', 'home.md'), 'utf8'));
+    items.push({ path: '/', force: true, html: null, facts: [], ...(copy.title !== orig.title && { yoastTitle: copy.title }), ...(copy.desc !== orig.desc && { yoastDesc: copy.desc }) });
   }
   return items.sort((a, b) => a.path.localeCompare(b.path));
 }
