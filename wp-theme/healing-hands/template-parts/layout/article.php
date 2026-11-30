@@ -1,18 +1,33 @@
 <?php
-/** Shared article layout: one H1, the page's own content (cleaned by inc/page-type.php). */
-$is_post = 'post' === get_post_type();
+/**
+ * Plain pages (privacy, thank-you, treatment, virtual appointment…): the draft's DocPage (pages/templates-read.tsx):
+ * breadcrumb, title, lede, the content in an 820px column, then Book/Call. Thank-you pages get "Back to home" and
+ * three blog posts instead.
+ */
+$c      = hh_split_content();
+$thanks = str_starts_with( hh_path(), '/thank-you' );
 ?>
-<main id="main" class="max-w-[820px] mx-auto px-5 sm:px-8 pt-12 pb-24">
-	<article <?php post_class( 'hh-article' ); ?>>
-		<header class="mb-10">
-			<h1 class="font-serif text-[clamp(2.1rem,4.5vw,3.4rem)] leading-[1.08] tracking-[-0.02em] text-text-ink"><?php echo esc_html( hh_h1() ); ?></h1>
-			<?php if ( $is_post ) : ?>
-				<p class="mt-4 text-[14px] text-text-muted">By <?php the_author(); ?> · <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></p>
-			<?php endif; ?>
-		</header>
-		<?php if ( $is_post && has_post_thumbnail() ) : ?>
-			<figure class="mb-10 overflow-hidden rounded-[1.75rem]"><?php the_post_thumbnail( 'large', [ 'class' => 'w-full h-auto', 'loading' => 'eager', 'fetchpriority' => 'high' ] ); ?></figure>
-		<?php endif; ?>
-		<div class="hh-article"><?php the_content(); ?></div>
-	</article>
+<main id="main">
+	<header class="hh-wrap pt-14 pb-10 lg:pt-20">
+		<div class="hh-enter mx-auto max-w-[820px]">
+			<?php echo hh_crumbs(); ?>
+			<h1 class="hh-title text-[clamp(2.6rem,6vw,5rem)]"><?php echo esc_html( hh_h1() ); ?></h1>
+			<?php if ( $c['lede'] ) : ?><p class="hh-lede mt-6"><?php echo wp_kses_post( $c['lede'] ); ?></p><?php endif; ?>
+			<?php if ( $thanks ) : ?><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hh-btn hh-btn-primary mt-9">Back to home <?php echo hh_lucide( 'arrow-right', 'h-4 w-4' ); ?></a><?php endif; ?>
+		</div>
+	</header>
+	<section class="hh-wrap pb-24">
+		<div class="mx-auto max-w-[820px]">
+			<?php if ( $c['hero'] ) : ?><figure class="mb-10"><img src="<?php echo esc_url( $c['hero']['src'] ); ?>" alt="<?php echo esc_attr( $c['hero']['alt'] ); ?>" decoding="async" class="w-full rounded-[1.75rem] object-cover"></figure><?php endif; ?>
+			<article class="hh-article"><?php echo $c['body']; // filtered content ?></article>
+			<?php if ( ! $thanks ) : ?><?php get_template_part( 'template-parts/blocks/actions', null, [ 'class' => 'mt-12' ] ); ?><?php endif; ?>
+		</div>
+	</section>
+	<?php if ( $thanks ) :
+		$recent = get_posts( [ 'numberposts' => 3 ] ); ?>
+		<section class="hh-wrap pb-24">
+			<?php echo hh_section_head( 'From the blog', 'While you wait', '<a href="' . esc_url( home_url( '/blog/' ) ) . '" class="hh-btn hh-btn-ghost !min-h-11 text-[14px]">All posts ' . hh_lucide( 'arrow-right', 'h-4 w-4' ) . '</a>' ); ?>
+			<ul class="grid gap-5 md:grid-cols-3"><?php foreach ( $recent as $p ) : ?><li><?php get_template_part( 'template-parts/blocks/post-card', null, [ 'post' => $p ] ); ?></li><?php endforeach; ?></ul>
+		</section>
+	<?php endif; ?>
 </main>

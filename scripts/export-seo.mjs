@@ -1,0 +1,9 @@
+// node scripts/export-seo.mjs
+// The SEO audit's per-URL decisions (hhphysio.com-audit/findings/url-verdicts.json) → wp-theme/healing-hands/inc/seo.json,
+// read by inc/seo.php: noindex paths (kept live, out of the sitemap) and one-hop 301s for the broken old URLs.
+import { readFileSync, writeFileSync } from 'node:fs';
+const v = JSON.parse(readFileSync('hhphysio.com-audit/findings/url-verdicts.json', 'utf8'));
+const noindex = v.filter((x) => x.verdict === 'noindex').map((x) => x.path).sort();
+const redirects = Object.fromEntries(v.filter((x) => x.verdict === 'fix-404' && x.target && x.target !== x.path).map((x) => [x.path, x.target]));
+writeFileSync('wp-theme/healing-hands/inc/seo.json', JSON.stringify({ noindex, redirects }, null, 1));
+console.log({ noindex: noindex.length, redirects: Object.keys(redirects).length });

@@ -246,3 +246,6 @@
 .hh-band-steps .hh-step__lead { margin-top: 1.5rem; font-family: var(--font-serif); font-size: 26px; line-height: 1.25; color: #fff; }
 .hh-band-steps .hh-step p:not(.hh-step__lead) { margin-top: .75rem; font-size: 15.5px; line-height: 1.625; color: rgba(255, 255, 255, .8); }
 .hh-band-steps a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); }
+
+/* About chapters (page/about.php): the first paragraph reads large, as in the draft. */
+.hh-chapter > p:first-child { margin-top: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.375; color: #0F2A5C; }

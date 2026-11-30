@@ -17,7 +17,7 @@ test('blog pagination and archives list posts', async () => {
   for (const p of ['/blog/page/2/', '/category/back-pain/']) {
     const { status, doc } = await get(p);
     assert.equal(status, 200, p);
-    assert.ok(doc.querySelectorAll('main article').length > 0, p);
+    assert.ok(doc.querySelectorAll('main a.hh-card-link').length > 0, p);
     assert.equal(doc.querySelectorAll('h1').length, 1, p);
   }
 });
@@ -31,5 +31,5 @@ test('unknown URL gets the designed 404 page', async () => {
 test('testimonial page shows the patient name as its H1', async () => {
   const { doc } = await get('/testimonial/vivek-kumar/');
   assert.equal(doc.querySelector('h1').textContent.trim(), 'Vivek Kumar');
-  assert.ok(doc.querySelector('.hh-testimonial'));
+  assert.ok(doc.querySelector('blockquote.hh-quote'));
 });

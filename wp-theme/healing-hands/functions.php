@@ -8,6 +8,7 @@ require __DIR__ . '/inc/page-type.php';
 require __DIR__ . '/inc/care.php';
 require __DIR__ . '/inc/schema.php';
 require __DIR__ . '/inc/draft.php';
+require __DIR__ . '/inc/seo.php';
 
 const HH_VERSION = '0.1.0';
 

@@ -12,12 +12,12 @@ test('one H1, the draft headline', () => {
 });
 
 test('10 symptom regions, 10 FAQs, 3 clinics with their real photos, the CF7 form', () => {
-  assert.equal(doc.querySelectorAll('#symptoms details').length, 10);
-  assert.equal(doc.querySelectorAll('#faqs details').length, 10);
-  const clinics = doc.querySelectorAll('#clinics li img').map((i) => i.getAttribute('src'));
+  assert.equal(doc.querySelectorAll('#symptoms [data-region-panel]').length, 10);
+  assert.equal(doc.querySelectorAll('#faqs [role=tabpanel]').length, 10);
+  const clinics = doc.querySelectorAll('#clinics [data-clinic-layer] img').map((i) => i.getAttribute('src'));
   assert.equal(clinics.length, 3);
   for (const s of clinics) assert.match(s, /\/wp-content\/uploads\/2021\/0[67]\/.*Branch/);
-  assert.ok(doc.querySelector('#booking form.wpcf7-form'));
+  assert.ok(doc.querySelector('#book form.wpcf7-form'));
 });
 
 test('no React, three.js or GSAP; theme JS stays small', async () => {

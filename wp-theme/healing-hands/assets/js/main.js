@@ -389,3 +389,12 @@ document.addEventListener('click', (e) => {
   f.className = 'h-full w-full';
   b.replaceWith(f);
 });
+
+// Team filter (page/team.php, the draft's branch chips): show only the chosen branch's people.
+document.querySelectorAll('[data-team-filter]').forEach((root) => {
+  const chips = [...root.querySelectorAll('button[data-group]')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+    root.querySelectorAll('li[data-group]').forEach((li) => { li.hidden = c.dataset.group !== 'All' && li.dataset.group !== c.dataset.group; });
+  }));
+});
