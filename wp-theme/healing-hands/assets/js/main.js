@@ -1,12 +1,56 @@
 // Healing Hands theme: small progressive enhancements. Everything works without JS.
 
-// Scroll progress bar. (No header shrink: changing its height shifts the page while scrolling.)
-const bar = document.getElementById('scroll-progress-bar');
-addEventListener('scroll', () => {
+// Header (header.php, copied from the draft Navbar): progress bar, compact glass pill after 36px, mega menus, drawer.
+const bar = document.getElementById("scroll-progress-bar");
+const navBar = document.querySelector("[data-nav-bar]");
+const navSurface = document.querySelector("[data-nav-surface]");
+const BAR = { top: "max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-3 sm:pt-4", scrolled: "max-w-[1260px] px-3 sm:px-5 pt-2 sm:pt-2.5" };
+const SURF = { top: "bg-[#FBF9F5]/60 backdrop-blur-md border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-full px-2 py-2.5", scrolled: "glass-nav-surface rounded-full px-5 sm:px-7 py-2.5 sm:py-3" };
+let scrolled = null;
+const onScroll = () => {
   const el = document.documentElement;
   const max = el.scrollHeight - el.clientHeight;
-  bar.style.width = (max > 0 ? (el.scrollTop / max) * 100 : 0) + '%';
-}, { passive: true });
+  bar.style.transform = `scaleX(${max > 0 ? el.scrollTop / max : 0})`;
+  const s = scrollY > 36;
+  if (s === scrolled) return;
+  scrolled = s;
+  const swap = (node, map) => { node.classList.remove(...map[s ? "top" : "scrolled"].split(" ")); node.classList.add(...map[s ? "scrolled" : "top"].split(" ")); };
+  swap(navBar, BAR); swap(navSurface, SURF);
+};
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+let openMenu = null, closeTimer;
+const setMenu = (id) => {
+  openMenu = id;
+  document.querySelectorAll("[data-menu]").forEach((b) => b.setAttribute("aria-expanded", b.dataset.menu === id));
+  document.querySelectorAll("[data-panel]").forEach((p) => p.classList.toggle("is-open", p.dataset.panel === id));
+};
+document.querySelectorAll("[data-menu]").forEach((b) => {
+  b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { clearTimeout(closeTimer); setMenu(b.dataset.menu); } });
+  b.addEventListener("click", () => setMenu(openMenu === b.dataset.menu ? null : b.dataset.menu));
+});
+document.querySelector("[data-menu-off]")?.addEventListener("pointerenter", () => setMenu(null));
+navBar.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") closeTimer = setTimeout(() => setMenu(null), 160); });
+navBar.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+addEventListener("pointerdown", (e) => { if (openMenu && !navBar.contains(e.target)) setMenu(null); });
+const drawerBtn = document.querySelector("[data-drawer-btn]");
+const drawer = document.getElementById("mobile-navigation-drawer");
+const setDrawer = (on) => { drawer.hidden = !on; drawerBtn.setAttribute("aria-expanded", on); drawerBtn.setAttribute("aria-label", on ? "Close navigation menu" : "Open navigation menu"); };
+drawerBtn.addEventListener("click", () => setDrawer(drawer.hidden));
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (openMenu) { document.getElementById("menu-btn-" + openMenu)?.focus(); setMenu(null); }
+  setDrawer(false);
+});
+
+// Support hub (footer.php, from the draft SupportHub): open on desktop, a round button on phones.
+const hub = document.getElementById("support-hub");
+const hubBtn = document.querySelector("[data-hub-open]");
+const setHub = (on) => { hub.hidden = !on; hubBtn.hidden = on; };
+setHub(matchMedia("(min-width: 768px)").matches);
+hubBtn.addEventListener("click", () => setHub(true));
+document.querySelector("[data-hub-close]").addEventListener("click", () => setHub(false));
 
 // Fade-ups (.hh-reveal) and self-drawing dividers (.hh-draw): mark .is-in once visible.
 const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -55,16 +99,6 @@ document.querySelectorAll('[data-tabs]').forEach((root) => {
     });
   });
 });
-
-// Floating "Book Now / WhatsApp" pill: hide it while the call-back form or footer is visible, so it never covers them.
-const cta = document.getElementById('floating-cta') || document.createElement('div');
-const seen = new Map();
-const ctaIo = new IntersectionObserver((entries) => {
-  entries.forEach((e) => seen.set(e.target, e.isIntersecting));
-  cta.classList.toggle('is-hidden', [...seen.values()].some(Boolean));
-});
-// hidden while the page's own hero buttons, the booking form or the footer are on screen (it covered hero text on phones)
-document.querySelectorAll('main > section:first-of-type, #booking, #appointment-booking, footer').forEach((el) => ctaIo.observe(el));
 
 // Body-map hotspots ([data-tab="tab-id"]) act like their pill tab.
 document.addEventListener('click', (e) => {

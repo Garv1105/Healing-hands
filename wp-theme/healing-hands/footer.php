@@ -1,60 +1,87 @@
-<?php // Same columns and wording as the original footer (original-site/site-wide.md). ?>
-<footer class="hh-topo relative overflow-hidden bg-surface-cream border-t border-border-subtle">
-	<?php echo hh_leaf( 'monstera', 'hidden md:block -right-24 -bottom-24 w-[380px] opacity-[.06]', -20 ); ?>
-	<?php echo hh_leaf( 'palm', 'hidden lg:block -left-48 -top-20 w-[520px] opacity-[.045]', 10, 'hh-drift' ); ?>
-	<div class="relative z-10 w-full px-6 lg:px-12 py-16 max-w-7xl mx-auto">
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
-			<div class="space-y-4">
-				<h2 class="text-title-md font-title-md text-forest-rich">About Us</h2>
-				<p class="text-body-sm font-body-sm text-text-muted"><?php echo esc_html( HH_ABOUT_SHORT ); ?></p>
-				<a class="inline-flex items-center gap-2 bg-forest-rich text-canvas-ivory hover:bg-primary-container px-5 py-2.5 rounded-full text-label-md font-label-md" <?php echo hh_booking_attrs(); ?>>Book Now</a>
+<?php
+/**
+ * Footer + support hub: markup copied from the draft's SiteFooter.tsx and SupportHub.tsx (visual match step 3).
+ * Hub buttons are links here: "Call & Booking" dials the clinic, "Options" goes to the booking page.
+ */
+$branches = [
+	'jp-nagar'   => '/bangalore/best-physiotherapy-clinic-in-jp-nagar-bangalore/',
+	'jayanagar'  => '/bangalore/best-physiotherapy-clinic-in-jayanagar-bangalore/',
+	'btm-layout' => '/bangalore/best-physiotherapy-clinic-in-btm-layout-bangalore/',
+];
+$glass = 'bg-white/50 backdrop-blur-lg border border-white/60 shadow-sm';
+?>
+<footer class="relative">
+	<div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+		<div class="border-t border-[#E5E1D8] pt-12 pb-10 grid grid-cols-1 gap-10 md:grid-cols-12">
+			<div class="md:col-span-4 space-y-3">
+				<p class="font-serif text-[24px] tracking-[-0.015em] text-[#0E1A2B]">Healing Hands</p>
+				<p class="text-[13.5px] leading-relaxed text-[#55627A] max-w-[36ch]">Healing Hands Advanced Physiotherapy Clinic, Bangalore.</p>
+				<p class="text-[13.5px] text-[#55627A] tabular-nums">
+					<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="text-[#0F2A5C] font-medium hover:underline underline-offset-4">+ (91) 888 - 444 - 7808</a>
+					<span aria-hidden="true" class="mx-2">·</span>
+					<a href="tel:+91<?php echo esc_attr( HH_PHONE_ALT ); ?>" aria-label="Alternate number <?php echo esc_attr( HH_PHONE_ALT_DISPLAY ); ?>" class="hover:underline underline-offset-4"><?php echo esc_html( HH_PHONE_ALT_DISPLAY ); ?></a>
+					<span aria-hidden="true" class="mx-2">·</span>
+					<a href="mailto:Healinghandsblr@gmail.com" class="hover:underline underline-offset-4">Healinghandsblr@gmail.com</a>
+				</p>
 			</div>
-			<?php foreach ( hh_footer_links() as $heading => $links ) : ?>
-				<nav aria-label="<?php echo esc_attr( $heading ); ?>">
-					<h2 class="text-title-md font-title-md text-forest-rich mb-4"><?php echo esc_html( $heading ); ?></h2>
-					<ul class="space-y-2 text-body-sm font-body-sm">
-						<?php foreach ( $links as $label => $url ) : ?>
-							<li><a class="text-text-muted hover:text-forest-rich transition-colors" href="<?php echo esc_url( str_starts_with( $url, 'http' ) ? $url : home_url( $url ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
-						<?php endforeach; ?>
-					</ul>
-				</nav>
-			<?php endforeach; ?>
-			<div class="space-y-5">
-				<a class="flex items-start gap-3 group" href="tel:<?php echo esc_attr( HH_PHONE ); ?>">
-					<span class="w-10 h-10 shrink-0 rounded-full bg-forest-rich text-primary-fixed flex items-center justify-center"><?php echo hh_icon( 'call', 'text-[20px]' ); ?></span>
-					<span><span class="block text-title-md font-title-md text-forest-rich">Give us a Call</span><span class="block text-body-sm text-text-muted group-hover:text-forest-rich"><?php echo esc_html( HH_PHONE_FOOTER ); ?></span></span>
-				</a>
-				<a class="block pl-[52px] -mt-3 text-body-sm text-text-muted hover:text-forest-rich" href="tel:<?php echo esc_attr( HH_PHONE_ALT ); ?>">Alternate: <?php echo esc_html( HH_PHONE_ALT_DISPLAY ); ?>
-				</a>
-				<a class="flex items-start gap-3 group" href="mailto:<?php echo esc_attr( HH_EMAIL ); ?>">
-					<span class="w-10 h-10 shrink-0 rounded-full bg-forest-rich text-primary-fixed flex items-center justify-center"><?php echo hh_icon( 'mail', 'text-[20px]' ); ?></span>
-					<span><span class="block text-title-md font-title-md text-forest-rich">Send us a Message</span><span class="block text-body-sm text-text-muted group-hover:text-forest-rich break-all"><?php echo esc_html( HH_EMAIL ); ?></span></span>
-				</a>
-				<div>
-					<h2 class="text-title-md font-title-md text-forest-rich mb-3">Follow Us</h2>
-					<ul class="flex flex-wrap items-center gap-2">
-						<?php foreach ( hh_social() as $name => $url ) : ?>
-							<li><a class="w-9 h-9 rounded-full bg-sage-tint text-forest-rich hover:bg-forest-rich hover:text-canvas-ivory flex items-center justify-center text-[11px] font-bold transition-colors" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><span aria-hidden="true" class="flex"><?php echo hh_social_icon( $name ); ?></span><span class="sr-only"><?php echo esc_html( $name ); ?></span></a></li>
-						<?php endforeach; ?>
-					</ul>
-				</div>
+
+			<nav aria-label="Footer" class="md:col-span-2">
+				<p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#55627A] mb-3">Explore</p>
+				<ul class="space-y-2 text-[14px]">
+					<?php foreach ( [ 'services' => 'Services', 'symptoms' => 'Symptom Map', 'clinics' => 'Clinics', 'faqs' => 'FAQs', 'book' => 'Book an Appointment' ] as $id => $label ) : ?>
+						<li><a href="<?php echo esc_url( home_url( '/#' . $id ) ); ?>" class="text-[#0E1A2B] opacity-80 hover:opacity-100 transition-opacity"><?php echo esc_html( $label ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			</nav>
+
+			<nav aria-label="Pages" class="md:col-span-3">
+				<p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#55627A] mb-3">Pages</p>
+				<ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-[14px]">
+					<?php foreach ( [ '/about-us/' => 'About Us', '/our-team/' => 'Our Team', '/services/' => 'Services', '/therapies/' => 'Therapies', '/symptoms/' => 'Symptoms', '/blog/' => 'Blogs', '/faq-page/' => 'FAQ', '/careers/' => 'Careers', '/contact-us/' => 'Contact Us', '/privacy-policy/' => 'Privacy Policy' ] as $href => $label ) : ?>
+						<li><a href="<?php echo esc_url( home_url( $href ) ); ?>" class="text-[#0E1A2B] opacity-80 hover:opacity-100 transition-opacity"><?php echo esc_html( $label ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			</nav>
+
+			<div class="md:col-span-3">
+				<p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#55627A] mb-3">Branches</p>
+				<ul class="space-y-2 text-[14px]">
+					<?php foreach ( hh_home_data()['clinics'] as $loc ) : ?>
+						<li class="text-[#0E1A2B]">
+							<a href="<?php echo esc_url( home_url( $branches[ $loc['id'] ] ?? '/bangalore/' ) ); ?>" class="hover:underline underline-offset-4"><?php echo esc_html( $loc['shortName'] ); ?></a>
+							<span class="text-[#55627A]"> · <?php echo esc_html( $loc['neighbourhood'] ); ?></span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
 		</div>
-		<div class="pt-8 border-t border-border-subtle/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm font-body-sm text-text-muted">
-			<p>Copyright © 2023. All rights reserved to Healing Hands Advanced Physiotherapy Clinic</p>
-			<a class="text-forest-rich font-semibold" href="tel:<?php echo esc_attr( HH_PHONE ); ?>"><?php echo esc_html( HH_PHONE_DISPLAY ); ?></a>
+
+		<div class="border-t border-[#E5E1D8] py-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-[12px] text-[#55627A]">
+			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Healing Hands Advanced Physiotherapy Clinic</p>
+			<p class="opacity-80">3D anatomy: BodyParts3D &copy; DBCLS, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" class="underline underline-offset-2">CC BY-SA 2.1 JP</a></p>
 		</div>
 	</div>
 </footer>
 
-<aside id="floating-cta" aria-label="Quick contact" class="fixed bottom-5 right-5 z-40 transition-all duration-500 [&.is-hidden]:opacity-0 [&.is-hidden]:translate-y-6 [&.is-hidden]:pointer-events-none">
-	<div class="backdrop-blur-md bg-white/90 border border-emerald-900/15 shadow-2xl rounded-full p-2 flex items-center gap-2">
-		<a class="flex items-center gap-2 pl-1 pr-3 text-forest-rich text-label-md font-label-md" <?php echo hh_booking_attrs(); ?>>
-			<span class="w-10 h-10 rounded-full bg-forest-rich text-primary-fixed flex items-center justify-center"><?php echo hh_icon( 'calendar_today', 'text-[20px]' ); ?></span> Book Now
+<?php // Support hub: phones start collapsed to the round button (main.js opens it on desktop). ?>
+<button type="button" data-hub-open aria-label="Open Quick Booking &amp; Support Hub" class="<?php echo $glass; ?> fixed bottom-6 right-6 z-40 grid place-items-center w-14 h-14 rounded-full text-[#0F2A5C] hover:text-[#4F79B8] transition-colors cursor-pointer">
+	<?php echo hh_lucide( 'message-circle', 'w-5 h-5' ); ?>
+</button>
+<aside id="support-hub" hidden aria-label="Quick Booking &amp; Support Hub" class="<?php echo $glass; ?> fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-[min(17rem,calc(100vw-2rem))] rounded-3xl p-5 text-[#0F2A5C]">
+	<button type="button" data-hub-close aria-label="Minimise hub" class="absolute top-3 right-3 grid place-items-center w-8 h-8 rounded-full text-[#0F2A5C]/60 hover:text-[#0F2A5C] hover:bg-[#0F52BA]/5 transition-colors cursor-pointer">
+		<?php echo hh_lucide( 'x', 'w-4 h-4' ); ?>
+	</button>
+	<p class="pr-8 font-serif text-lg leading-snug">Quick Booking &amp; Support Hub</p>
+	<div class="mt-4 grid gap-2">
+		<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F52BA] text-[#FBF9F5] border border-transparent px-4 py-2.5 text-sm font-semibold hover:bg-[#0C4499] transition-colors">
+			<?php echo hh_lucide( 'calendar-check' ); ?> Call &amp; Booking
 		</a>
-		<a class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center" href="https://wa.me/<?php echo esc_attr( HH_WHATSAPP ); ?>" target="_blank" rel="noopener"><?php echo hh_icon( 'chat', 'text-[20px]' ); ?><span class="sr-only">WhatsApp Us</span></a>
+		<a <?php echo hh_booking_attrs(); ?> class="inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-[#0F2A5C]/75 hover:text-[#0F2A5C] hover:bg-[#0F52BA]/5 transition-colors">
+			<?php echo hh_lucide( 'sliders-horizontal' ); ?> Options
+		</a>
 	</div>
 </aside>
+</div>
 <?php wp_footer(); ?>
 </body>
 </html>

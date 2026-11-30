@@ -1,73 +1,129 @@
-<!DOCTYPE html>
-<html <?php language_attributes(); ?> class="scroll-smooth">
+<?php
+/**
+ * Site header: markup copied from the draft's Navbar.tsx (visual match step 3). Differences, on purpose:
+ * the original logo replaces the "Healing Hands" wordmark (CLAUDE.md), no dark-theme toggle (light only),
+ * Book Appointment goes to the booking page. Menus, scroll state and the drawer are driven by assets/js/main.js.
+ */
+$path = hh_current_path();
+$nav  = hh_nav();
+$blog = str_starts_with( $path, '/blog/' );
+$link_cls = function ( $active ) {
+	return 'relative inline-flex items-center gap-1 py-1 whitespace-nowrap transition-colors duration-200 ' . ( $active ? 'text-[#0F2A5C] font-semibold' : 'text-[#55627A] hover:text-[#0F2A5C]' ) . ' group';
+};
+$underline = function ( $active ) {
+	return '<span aria-hidden="true" class="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#0F52BA] origin-left transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ' . ( $active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' ) . '"></span>';
+};
+?><!DOCTYPE html>
+<html <?php language_attributes(); ?>>
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
 <?php wp_head(); ?>
 </head>
-<body <?php body_class( 'bg-canvas-ivory text-text-ink font-sans antialiased selection:bg-sage-tint selection:text-forest-rich' ); ?>>
+<body <?php body_class( 'text-[#0E1A2B] antialiased selection:bg-[#E3ECFA] selection:text-[#0F2A5C]' ); ?>>
 <?php wp_body_open(); ?>
-<a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-forest-rich focus:text-canvas-ivory focus:px-4 focus:py-2 focus:rounded-full" href="#main">Skip to content</a>
-<div id="scroll-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-forest-rich via-secondary to-primary-fixed z-[55] w-0 pointer-events-none" aria-hidden="true"></div>
+<div class="min-h-screen flex flex-col text-[#0E1A2B]">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#0F52BA] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#FBF9F5]">Skip to main content</a>
 
-<div class="bg-forest-rich text-canvas-ivory py-2 px-4">
-	<div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-between gap-4 text-xs">
-		<span class="hidden sm:flex items-center gap-1.5"><?php echo hh_icon( 'location_on', 'text-[16px] text-primary-fixed' ); ?> JP Nagar · Jayanagar · BTM Layout</span>
-		<a class="flex items-center gap-1.5 hover:text-primary-fixed" href="tel:<?php echo esc_attr( HH_PHONE ); ?>"><?php echo hh_icon( 'call', 'text-[16px] text-primary-fixed' ); ?> <?php echo esc_html( HH_PHONE_DISPLAY ); ?></a>
+<header class="sticky top-0 z-50 w-full pointer-events-none" data-nav>
+	<div class="w-full h-[2px] bg-transparent overflow-hidden">
+		<div id="scroll-progress-bar" class="h-full bg-gradient-to-r from-[#0F52BA] via-[#4F79B8] to-[#2F6BD1] origin-left" style="transform:scaleX(0)"></div>
 	</div>
-</div>
 
-<header class="sticky top-0 z-50 backdrop-blur-xl bg-canvas-ivory/90 border-b border-forest-rich/10 shadow-[0_4px_20px_rgba(27,59,43,0.04)]">
-	<div class="flex justify-between items-center gap-3 w-full px-5 sm:px-6 lg:px-12 max-w-7xl mx-auto py-3">
-		<a class="shrink min-w-0" href="<?php echo hh_url( '/' ); ?>" rel="home">
-			<img class="h-9 sm:h-12 w-auto" src="<?php echo esc_url( home_url( HH_LOGO ) ); ?>" alt="<?php echo esc_attr( HH_LOGO_ALT ); ?>" width="360" height="90" fetchpriority="high">
-		</a>
+	<div data-nav-bar class="relative mx-auto transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-3 sm:pt-4">
+		<div data-nav-surface class="nav-surface flex items-center justify-between gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[#FBF9F5]/60 backdrop-blur-md border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-full px-2 py-2.5">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="Healing Hands home" class="shrink-0 hover:opacity-85 transition-opacity">
+				<img class="h-8 sm:h-9 w-auto" src="<?php echo esc_url( home_url( HH_LOGO ) ); ?>" alt="<?php echo esc_attr( HH_LOGO_ALT ); ?>" width="360" height="90" fetchpriority="high">
+			</a>
 
-		<nav class="hidden lg:flex items-center gap-7" aria-label="Primary">
-			<?php foreach ( hh_nav_items() as $item ) : $cls = 'text-label-md font-label-md transition-colors duration-200 ' . ( $item['current'] ? 'text-forest-rich border-b-2 border-forest-rich pb-1' : 'text-text-muted hover:text-forest-rich' ); ?>
-				<?php if ( $item['children'] ) : ?>
-					<div class="relative group/dd">
-						<a class="<?php echo $cls; ?> inline-flex items-center gap-0.5" href="<?php echo esc_url( $item['url'] ); ?>" aria-haspopup="true"><?php echo esc_html( $item['title'] ); ?><?php echo hh_icon( 'keyboard_arrow_down', 'text-[18px]' ); ?></a>
-						<div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover/dd:block group-focus-within/dd:block">
-							<ul class="w-56 bg-surface-container-lowest rounded-2xl border border-border-subtle shadow-xl p-2">
-								<?php foreach ( $item['children'] as $c ) : ?>
-									<li><a class="block px-3 py-2 rounded-lg text-body-sm hover:bg-sage-tint <?php echo $c['current'] ? 'text-forest-rich font-semibold' : 'text-text-ink'; ?>" href="<?php echo esc_url( $c['url'] ); ?>"><?php echo esc_html( $c['title'] ); ?></a></li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
+			<nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 xl:gap-7 text-[14px] font-medium">
+				<?php foreach ( $nav['groups'] as $g ) : $active = hh_group_active( $g, $path ); $id = sanitize_title( $g['label'] ); ?>
+					<button id="menu-btn-<?php echo $id; ?>" type="button" aria-expanded="false" aria-controls="menu-panel-<?php echo $id; ?>" data-menu="<?php echo $id; ?>"<?php echo $active ? ' aria-current="true"' : ''; ?> class="<?php echo $link_cls( $active ); ?> cursor-pointer">
+						<?php echo esc_html( $g['label'] ); ?>
+						<?php echo hh_lucide( 'chevron-down', 'h-3.5 w-3.5 transition-transform duration-200 [[aria-expanded=true]>&]:rotate-180' ); ?>
+						<?php echo $underline( $active ); ?>
+					</button>
+				<?php endforeach; ?>
+				<a href="<?php echo esc_url( $nav['blog']['href'] ); ?>"<?php echo $blog ? ' aria-current="page"' : ''; ?> data-menu-off class="<?php echo $link_cls( $blog ); ?>">
+					<?php echo esc_html( $nav['blog']['label'] ); ?>
+					<?php echo $underline( $blog ); ?>
+				</a>
+			</nav>
+
+			<div class="flex items-center gap-2 sm:gap-3 shrink-0">
+				<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" aria-label="Call 888 444 7808" class="hidden md:inline-flex xl:hidden items-center justify-center w-10 h-10 rounded-full text-[#0F2A5C] hover:bg-[#0F52BA]/5 transition-colors">
+					<?php echo hh_lucide( 'phone', 'w-[18px] h-[18px]', 1.6 ); ?>
+				</a>
+				<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="hidden xl:inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#0F2A5C] whitespace-nowrap hover:underline underline-offset-4">
+					<?php echo hh_lucide( 'phone', 'w-4 h-4', 1.8 ); ?> 888 444 7808
+				</a>
+				<a <?php echo hh_booking_attrs(); ?> class="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0F52BA] text-[#FBF9F5] px-5 py-2.5 text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap shrink-0 hover:bg-[#0C4499] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer shadow-[0_6px_18px_-6px_rgba(15,42,92,0.35)]">
+					Book Appointment
+				</a>
+				<button type="button" data-drawer-btn aria-expanded="false" aria-controls="mobile-navigation-drawer" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E5E1D8] bg-[#FBF9F5]/90 text-[#0F2A5C] hover:bg-[#E3ECFA] transition-colors cursor-pointer">
+					<?php echo hh_lucide( 'menu', 'w-5 h-5 [[aria-expanded=true]>&]:hidden' ); ?>
+					<?php echo hh_lucide( 'x', 'w-5 h-5 hidden [[aria-expanded=true]>&]:block' ); ?>
+				</button>
+			</div>
+		</div>
+
+		<?php // desktop mega panels: all in the HTML (crawlable site-wide links), only the open one visible ?>
+		<?php foreach ( $nav['groups'] as $g ) : $id = sanitize_title( $g['label'] ); $extra = $g['extra'] ?: [ [ 'href' => $g['href'], 'label' => 'All ' . strtolower( $g['label'] ) ] ]; ?>
+			<div id="menu-panel-<?php echo $id; ?>" role="region" aria-label="<?php echo esc_attr( $g['label'] ); ?> menu" data-panel="<?php echo $id; ?>" class="hh-menu absolute inset-x-3 sm:inset-x-5 top-full mt-2 hidden overflow-hidden rounded-[1.75rem] lg:block transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] invisible opacity-0 -translate-y-1.5 pointer-events-none [&.is-open]:visible [&.is-open]:opacity-100 [&.is-open]:translate-y-0 [&.is-open]:pointer-events-auto">
+				<div class="grid grid-cols-12 gap-8 p-7">
+					<div class="col-span-4 flex flex-col">
+						<p class="font-serif text-[30px] leading-tight hh-ink"><?php echo esc_html( $g['label'] ); ?></p>
+						<p class="mt-2 text-[14.5px] hh-muted"><?php echo esc_html( $g['blurb'] ); ?></p>
+						<ul class="mt-auto space-y-2 pt-6">
+							<?php foreach ( $extra as $x ) : ?>
+								<li>
+									<a href="<?php echo esc_url( $x['href'] ); ?>" class="group/x inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#0F52BA]">
+										<?php echo esc_html( $x['label'] ); ?> <?php echo hh_lucide( 'arrow-up-right', 'h-4 w-4 transition-transform group-hover/x:-translate-y-0.5 group-hover/x:translate-x-0.5' ); ?>
+									</a>
+									<?php if ( ! empty( $x['note'] ) ) : ?><span class="block text-[13px] hh-muted"><?php echo esc_html( $x['note'] ); ?></span><?php endif; ?>
+								</li>
+							<?php endforeach; ?>
+						</ul>
 					</div>
-				<?php else : ?>
-					<a class="<?php echo $cls; ?>" href="<?php echo esc_url( $item['url'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $item['title'] ); ?></a>
-				<?php endif; ?>
-			<?php endforeach; ?>
-		</nav>
-
-		<div class="flex items-center gap-2 sm:gap-4 shrink-0">
-			<a class="hidden xl:inline-flex items-center gap-1.5 text-forest-rich hover:text-secondary text-label-md font-label-md" href="tel:<?php echo esc_attr( HH_PHONE ); ?>">
-				<?php echo hh_icon( 'phone_in_talk', 'text-[18px] text-healing-blue' ); ?> <?php echo esc_html( HH_PHONE_DISPLAY ); ?>
-			</a>
-			<a class="bg-forest-rich text-canvas-ivory hover:bg-primary-container px-4 sm:px-5 py-2.5 rounded-full text-label-md font-label-md transition-all duration-300 shadow-sm flex items-center gap-2" <?php echo hh_booking_attrs(); ?>>
-				Book Now <?php echo hh_icon( 'calendar_today', 'text-[16px]' ); ?>
-			</a>
-			<details class="lg:hidden relative group/menu">
-				<summary class="list-none cursor-pointer w-10 h-10 rounded-full border border-border-subtle flex items-center justify-center text-forest-rich" aria-label="Menu">
-					<?php echo hh_icon( 'menu', 'group-open/menu:hidden' ); ?><?php echo hh_icon( 'close', 'hidden group-open/menu:inline-block' ); ?>
-				</summary>
-				<nav class="absolute right-0 mt-3 w-72 max-h-[75vh] overflow-y-auto bg-surface-container-lowest rounded-2xl border border-border-subtle shadow-xl p-3 flex flex-col" aria-label="Mobile">
-					<?php foreach ( hh_nav_items() as $item ) : ?>
-						<?php if ( '#' !== $item['url'] ) : ?>
-							<a class="px-4 py-3 rounded-xl text-body-md hover:bg-sage-tint <?php echo $item['current'] ? 'text-forest-rich font-semibold' : 'text-text-ink'; ?>" href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a>
-						<?php else : ?>
-							<span class="px-4 pt-3 pb-1 text-label-sm font-label-sm uppercase text-text-muted"><?php echo esc_html( $item['title'] ); ?></span>
-						<?php endif; ?>
-						<?php foreach ( $item['children'] as $c ) : ?>
-							<a class="pl-8 pr-4 py-2.5 rounded-xl text-body-sm hover:bg-sage-tint <?php echo $c['current'] ? 'text-forest-rich font-semibold' : 'text-text-ink'; ?>" href="<?php echo esc_url( $c['url'] ); ?>"><?php echo esc_html( $c['title'] ); ?></a>
+					<ul class="col-span-8 grid content-start gap-1 grid-cols-2">
+						<?php foreach ( $g['links'] as $l ) : $here = $path === $l['href']; ?>
+							<li>
+								<a href="<?php echo esc_url( $l['href'] ); ?>"<?php echo $here ? ' aria-current="page"' : ''; ?> class="flex min-h-11 flex-col justify-center rounded-2xl px-4 py-2.5 transition-colors <?php echo $here ? 'bg-[#0F52BA] text-white' : 'hover:bg-[#0F52BA]/8'; ?>">
+									<span class="text-[15px] font-semibold <?php echo $here ? '' : 'hh-ink'; ?>"><?php echo esc_html( $l['label'] ); ?></span>
+									<?php if ( ! empty( $l['note'] ) ) : ?><span class="text-[13px] <?php echo $here ? 'text-white/80' : 'hh-muted'; ?>"><?php echo esc_html( $l['note'] ); ?></span><?php endif; ?>
+								</a>
+							</li>
 						<?php endforeach; ?>
-					<?php endforeach; ?>
-					<a class="mt-2 px-4 py-3 rounded-xl bg-sage-tint text-forest-rich font-semibold flex items-center gap-2" href="tel:<?php echo esc_attr( HH_PHONE ); ?>"><?php echo hh_icon( 'call', 'text-[18px]' ); ?> <?php echo esc_html( HH_PHONE_DISPLAY ); ?></a>
-				</nav>
-			</details>
+					</ul>
+				</div>
+			</div>
+		<?php endforeach; ?>
+
+		<?php // phone / tablet drawer ?>
+		<div id="mobile-navigation-drawer" hidden class="hh-menu lg:hidden mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-2xl p-3 pointer-events-auto">
+			<nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+				<?php foreach ( $nav['groups'] as $g ) : $active = hh_group_active( $g, $path ); ?>
+					<details<?php echo $active ? ' open' : ''; ?> class="group/d rounded-xl [&_summary::-webkit-details-marker]:hidden">
+						<summary class="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-xl px-4 text-[15px] font-semibold hh-ink <?php echo $active ? 'bg-[#0F52BA]/8' : ''; ?>">
+							<?php echo esc_html( $g['label'] ); ?>
+							<?php echo hh_lucide( 'chevron-down', 'h-4 w-4 transition-transform group-open/d:rotate-180' ); ?>
+						</summary>
+						<ul class="grid gap-0.5 px-2 pb-2 pt-1 sm:grid-cols-2">
+							<?php foreach ( array_merge( $g['links'], $g['extra'] ) as $l ) : $here = $path === $l['href']; ?>
+								<li>
+									<a href="<?php echo esc_url( $l['href'] ); ?>"<?php echo $here ? ' aria-current="page"' : ''; ?> class="flex min-h-11 items-center rounded-lg px-3 text-[14.5px] <?php echo $here ? 'bg-[#0F52BA] text-white' : 'hh-muted hover:bg-[#0F52BA]/8'; ?>"><?php echo esc_html( $l['label'] ); ?></a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					</details>
+				<?php endforeach; ?>
+				<a href="<?php echo esc_url( $nav['blog']['href'] ); ?>"<?php echo $blog ? ' aria-current="page"' : ''; ?> class="flex min-h-12 items-center rounded-xl px-4 text-[15px] font-semibold hh-ink"><?php echo esc_html( $nav['blog']['label'] ); ?></a>
+				<div class="mt-1 grid grid-cols-2 gap-2 border-t hh-rule pt-3">
+					<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border hh-rule text-[14px] font-semibold hh-ink"><?php echo hh_lucide( 'phone', 'h-4 w-4' ); ?> Call</a>
+					<a <?php echo hh_booking_attrs(); ?> class="inline-flex items-center justify-center rounded-full bg-[#0F52BA] text-[#FBF9F5] min-h-12 px-5 text-[14px] font-semibold whitespace-nowrap hover:bg-[#0C4499] transition-colors">Book Appointment</a>
+				</div>
+			</nav>
 		</div>
 	</div>
 </header>
