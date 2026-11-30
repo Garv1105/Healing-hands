@@ -1,23 +1,24 @@
 <?php
 /**
- * The blocks under a page's article, in the draft's order: the sapphire steps band is placed by the template; this
- * prints patient reviews (topic or branch matched), topic blog posts and the sibling rail.
- * $args: posts_title, siblings_title (null = no rail). Data: inc/related.json (scripts/export-related.mjs).
+ * The blocks under a page's article, from the draft (pages/shared.tsx): PatientReviews ("In their own words", topic or
+ * branch matched), PostGrid of PostCards ("Read more on this") and the SiblingRail (image cards).
+ * $args: posts_title, posts_eyebrow, siblings_title, siblings_eyebrow (no title = no rail).
+ * Data: inc/related.json (scripts/export-related.mjs).
  */
 $rel = hh_related();
 
-if ( $rel['reviews'] ) : ?>
-<section class="hh-wrap pb-20">
-	<p class="hh-eyebrow">From our patients</p>
-	<h2 class="hh-h2 mt-3 mb-8">In their own words</h2>
-	<ul class="grid gap-5 <?php echo count( $rel['reviews'] ) > 2 ? 'lg:grid-cols-3' : 'md:grid-cols-2'; ?>">
-		<?php foreach ( $rel['reviews'] as $r ) : ?>
-			<li class="hh-review flex flex-col rounded-[1.5rem] border border-border-subtle bg-white/85 p-7">
+if ( $rel['reviews'] ) :
+	$nr = count( $rel['reviews'] ); ?>
+<section class="hh-wrap pb-24">
+	<?php echo hh_section_head( 'In their own words', 'From our patients' ); ?>
+	<ul class="grid gap-5 <?php echo $nr > 2 ? 'lg:grid-cols-3' : ( 2 === $nr ? 'md:grid-cols-2' : 'max-w-[760px]' ); ?>">
+		<?php foreach ( $rel['reviews'] as $i => $r ) : ?>
+			<li class="hh-reveal hh-card flex flex-col p-7" style="transition-delay:<?php echo $i * 60; ?>ms">
 				<span class="hh-eyebrow !text-[10.5px]"><?php echo esc_html( $r['about'] ); ?></span>
-				<blockquote class="hh-quote-text mt-4 flex-1 text-[15.5px] leading-[1.8]">“<?php echo esc_html( $r['quote'] ); ?>”</blockquote>
-				<p class="mt-5 border-t border-border-subtle pt-4 text-[14px] font-semibold">
-					<?php if ( ! empty( $r['url'] ) ) : ?><a class="hover:text-primary-container" href="<?php echo hh_url( $r['url'] ); ?>"><?php echo esc_html( $r['name'] ); ?></a><?php else : echo esc_html( $r['name'] ); endif; ?>
-					<span class="block text-[13px] font-normal text-text-muted"><?php echo esc_html( implode( ' · ', array_filter( [ hh_branch_name( $r['branch'] ?? null ), $r['source'] ] ) ) ); ?></span>
+				<blockquote class="hh-quote mt-4 flex-1 text-[15.5px] leading-[1.8] hh-ink">“<?php echo esc_html( $r['quote'] ); ?>”</blockquote>
+				<p class="mt-5 border-t hh-rule pt-4 text-[14px] font-semibold hh-ink">
+					<?php if ( ! empty( $r['url'] ) ) : ?><a href="<?php echo esc_url( home_url( hh_fix_url( $r['url'] ) ) ); ?>" class="hover:text-[#0F52BA] hover:underline underline-offset-4"><?php echo esc_html( $r['name'] ); ?></a><?php else : echo esc_html( $r['name'] ); endif; ?>
+					<span class="block text-[13px] font-normal hh-muted"><?php echo esc_html( implode( ' · ', array_filter( [ hh_branch_name( $r['branch'] ?? null ), $r['source'] ?? '' ] ) ) ); ?></span>
 				</p>
 			</li>
 		<?php endforeach; ?>
@@ -25,28 +26,34 @@ if ( $rel['reviews'] ) : ?>
 </section>
 <?php endif;
 
-$posts = array_filter( array_map( fn( $p ) => get_page_by_path( trim( $p, '/' ), OBJECT, 'post' ), $rel['posts'] ) );
+$posts = false === ( $args['posts'] ?? true ) ? [] : array_slice( array_filter( array_map( fn( $p ) => get_page_by_path( trim( $p, '/' ), OBJECT, 'post' ), $rel['posts'] ) ), 0, 3 );
 if ( $posts ) : ?>
-<section class="hh-wrap pb-20">
-	<p class="hh-eyebrow">From the blog</p>
-	<h2 class="hh-h2 mt-3 mb-8"><?php echo esc_html( $args['posts_title'] ?? 'Read more on this' ); ?></h2>
-	<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-		<?php foreach ( $posts as $p ) : ?>
-			<a class="group rounded-[1.5rem] border border-border-subtle bg-white/85 overflow-hidden flex flex-col" href="<?php echo esc_url( get_permalink( $p ) ); ?>">
-				<?php echo get_the_post_thumbnail( $p, 'medium_large', [ 'class' => 'w-full aspect-[16/10] object-cover', 'loading' => 'lazy', 'alt' => '' ] ); ?>
-				<span class="p-5 font-serif text-[19px] leading-snug group-hover:text-primary-container"><?php echo esc_html( get_the_title( $p ) ); ?></span>
-			</a>
+<section class="hh-wrap pb-24">
+	<?php echo hh_section_head( $args['posts_title'] ?? 'Read more on this', $args['posts_eyebrow'] ?? 'From the blog', '<a href="' . esc_url( home_url( '/blog/' ) ) . '" class="hh-btn hh-btn-ghost !min-h-11 text-[14px]">All posts ' . hh_lucide( 'arrow-right', 'h-4 w-4' ) . '</a>' ); ?>
+	<ul class="grid gap-5 md:grid-cols-3">
+		<?php foreach ( array_values( $posts ) as $i => $p ) : ?>
+			<li class="hh-reveal" style="transition-delay:<?php echo $i * 60; ?>ms"><?php get_template_part( 'template-parts/blocks/post-card', null, [ 'post' => $p ] ); ?></li>
 		<?php endforeach; ?>
-	</div>
+	</ul>
 </section>
 <?php endif;
 
 $sib = ! empty( $args['siblings_title'] ) ? hh_siblings() : [];
 if ( $sib ) : ?>
 <section class="hh-wrap pb-24">
-	<h2 class="hh-h2 mb-6"><?php echo esc_html( $args['siblings_title'] ); ?></h2>
-	<ul class="flex flex-wrap gap-2">
-		<?php foreach ( $sib as $s ) : ?><li><a class="hh-chip" href="<?php echo esc_url( get_permalink( $s ) ); ?>"><?php echo esc_html( get_the_title( $s ) ); ?></a></li><?php endforeach; ?>
+	<?php echo hh_section_head( $args['siblings_title'], $args['siblings_eyebrow'] ?? '' ); ?>
+	<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		<?php foreach ( $sib as $i => $s ) : $img = hh_card_img( $s ); ?>
+			<li class="hh-reveal" style="transition-delay:<?php echo ( $i % 4 ) * 50; ?>ms">
+				<a href="<?php echo esc_url( get_permalink( $s ) ); ?>" class="hh-card hh-card-link group flex h-full flex-col overflow-hidden">
+					<?php if ( $img ) : ?><div class="aspect-[16/10] overflow-hidden bg-[#DDE5F2]"><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover"></div><?php endif; ?>
+					<div class="flex flex-1 items-start justify-between gap-3 p-5">
+						<span class="font-serif text-[19px] leading-snug hh-ink"><?php echo esc_html( hh_h1( $s ) ); ?></span>
+						<?php echo hh_lucide( 'arrow-up-right', 'mt-1 h-4 w-4 shrink-0 text-[#0F52BA] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5' ); ?>
+					</div>
+				</a>
+			</li>
+		<?php endforeach; ?>
 	</ul>
 </section>
 <?php endif;

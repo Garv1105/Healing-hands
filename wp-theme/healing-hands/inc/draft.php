@@ -67,6 +67,74 @@ function hh_frame( $a ) {
 	);
 }
 
+/** Card image for a page or post (the draft's index "img"): its featured image, else the first image in its content. */
+function hh_card_img( $p ) {
+	$src = get_the_post_thumbnail_url( $p, 'medium_large' );
+	if ( ! $src && preg_match( '/<img[^>]+src="([^"]+)"/', get_post_field( 'post_content', $p ), $m ) ) {
+		$src = $m[1];
+	}
+	return $src ?: '';
+}
+
+/** The draft's Crumbs: Home › parent › this page. */
+function hh_crumbs( $parent = null, $light = false, $center = false ) {
+	$c   = $light ? 'text-white/75 hover:text-white' : 'hh-muted hover:text-[#0F52BA]';
+	$sep = '<span aria-hidden="true">›</span>';
+	$out = '<nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-[13.5px] font-medium ' . ( $center ? 'justify-center ' : '' ) . ( $light ? 'text-white/75' : 'hh-muted' ) . '">';
+	$out .= '<a href="' . esc_url( home_url( '/' ) ) . '" class="' . $c . '">Home</a>';
+	if ( $parent ) {
+		$out .= $sep . '<a href="' . esc_url( home_url( $parent[1] ) ) . '" class="' . $c . '">' . esc_html( $parent[0] ) . '</a>';
+	}
+	return $out . $sep . '<span aria-current="page" class="' . ( $light ? 'text-white' : 'hh-ink' ) . '">' . esc_html( hh_h1() ) . '</span></nav>';
+}
+
+/** The draft's SectionHead: mono eyebrow + serif title, optional action on the right. */
+function hh_section_head( $title, $eyebrow = '', $action = '' ) {
+	return '<div class="mb-10 flex flex-wrap items-end justify-between gap-6"><div>'
+		. ( $eyebrow ? '<p class="hh-eyebrow mb-3">' . esc_html( $eyebrow ) . '</p>' : '' )
+		. '<h2 class="hh-title text-[clamp(2rem,3.6vw,3.2rem)]">' . esc_html( $title ) . '</h2></div>' . $action . '</div>';
+}
+
+/**
+ * The draft's Toc: gives each H2 in $html an id and returns [ html, "On this page" nav (or '' under 3 headings) ].
+ * main.js ([data-toc]) highlights the heading being read.
+ */
+function hh_toc( $html ) {
+	$toc  = [];
+	$html = preg_replace_callback( '#<h2>(.*?)</h2>#s', function ( $m ) use ( &$toc ) {
+		$text = wp_strip_all_tags( $m[1] );
+		$id   = sanitize_title( $text );
+		if ( strlen( $text ) < 80 ) {
+			$toc[] = [ $id, $text ];
+		}
+		return '<h2 id="' . esc_attr( $id ) . '">' . $m[1] . '</h2>';
+	}, $html );
+	if ( count( $toc ) < 3 ) {
+		return [ $html, '' ];
+	}
+	$nav = '<nav aria-label="On this page" data-toc class="hh-card p-6"><p class="hh-eyebrow mb-3 !text-[#55627A]">On this page</p><ol class="space-y-0.5">';
+	foreach ( $toc as $i => [ $id, $t ] ) {
+		$nav .= sprintf( '<li><a href="#%s" class="flex gap-3 rounded-xl px-3 py-2 text-[14.5px] transition-colors text-[#2F3A4E] hover:bg-[#E3ECFA] hover:text-[#0F52BA] aria-[current=location]:bg-[#E3ECFA] aria-[current=location]:text-[#0F52BA]"><span class="font-mono text-[11.5px] opacity-60 pt-0.5">%02d</span>%s</a></li>', esc_attr( $id ), $i + 1, esc_html( $t ) );
+	}
+	return [ $html, $nav . '</ol></nav>' ];
+}
+
+/**
+ * The draft's VisitCard: the three branches on sapphire, Plan your visit + call. The draft lists each branch's hours;
+ * those stay hidden until confirmed (HH_CLINIC_DETAILS), so it shows each branch's area instead.
+ */
+function hh_visit_card( $title = 'Visit a Healing Hands clinic' ) {
+	defined( 'HH_CLINIC_DETAILS' ) || define( 'HH_CLINIC_DETAILS', false );
+	$out = '<div class="hh-sapphire rounded-[1.75rem] p-6"><p class="font-serif text-[24px] leading-tight">' . esc_html( $title ) . '</p><ul class="mt-4 space-y-3 text-[14px]">';
+	foreach ( hh_home_data()['clinics'] as $c ) {
+		$out .= '<li class="flex items-start gap-3 border-t border-white/15 pt-3">' . hh_lucide( HH_CLINIC_DETAILS ? 'clock' : 'map-pin', 'mt-0.5 h-4 w-4 shrink-0 text-[#9CC4FF]' )
+			. '<span><b class="font-semibold">' . esc_html( $c['shortName'] ) . '</b><br><span class="text-white/75">' . esc_html( HH_CLINIC_DETAILS ? $c['hours'] : $c['neighbourhood'] ) . '</span></span></li>';
+	}
+	return $out . '</ul>'
+		. '<a href="' . esc_url( home_url( HH_BOOK_URL ) ) . '" class="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-white text-[14px] font-semibold text-[#0B1B3A] transition-transform hover:-translate-y-0.5">Plan your visit ' . hh_lucide( 'arrow-right', 'h-4 w-4' ) . '</a>'
+		. '<a href="tel:+91' . esc_attr( HH_PHONE ) . '" class="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/30 text-[14px] font-semibold text-white hover:border-white">' . hh_lucide( 'phone', 'h-4 w-4' ) . ' 888 444 7808</a></div>';
+}
+
 /** srcset for the theme's resized WebP sets: assets/img/<name>-<w>.webp */
 function hh_srcset( $name, $widths ) {
 	$img = get_template_directory_uri() . '/assets/img/';

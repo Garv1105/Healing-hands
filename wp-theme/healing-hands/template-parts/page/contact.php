@@ -1,26 +1,41 @@
 <?php
-/** Contact (/contact-us/): intro, the three clinics as cards (address, phone, directions, page), then the content. */
-$c = hh_split_content();
+/** Contact (/contact-us/): the draft's ContactPage (pages/templates-clinic.tsx): call / WhatsApp / email, the three branches as cards, then the page's remaining content. */
+$c     = hh_split_content();
+$pages = [ 'jp-nagar' => '/contact-us/jp-nagar-branch/', 'jayanagar' => '/contact-us/jayanagar-branch/', 'btm-layout' => '/contact-us/btm-branch/' ];
+defined( 'HH_CLINIC_DETAILS' ) || define( 'HH_CLINIC_DETAILS', false );
 ?>
 <main id="main">
-	<?php get_template_part( 'template-parts/blocks/hero', null, [ 'lede' => $c['lede'], 'layout' => 'center' ] ); ?>
-	<section class="hh-wrap pb-20">
-		<ul class="grid gap-6 md:grid-cols-3">
-			<?php foreach ( hh_branches() as $b ) : $addr = implode( ' ', $b['address'] ); ?>
-				<li class="flex flex-col overflow-hidden rounded-[1.75rem] border border-border-subtle bg-white/90">
-					<?php echo hh_img( $b['img'], $b['alt'], 'medium_large', 'aspect-[4/3] w-full object-cover' ); ?>
-					<div class="flex flex-1 flex-col p-6">
-						<h2 class="font-serif text-[24px]"><?php echo esc_html( $b['name'] ); ?></h2>
-						<address class="mt-3 flex-1 not-italic text-[15px] leading-relaxed text-text-muted"><?php echo esc_html( $addr ); ?></address>
-						<p class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[14.5px] font-semibold">
-							<a class="text-primary-container" href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>">Call <?php echo esc_html( HH_PHONE_DISPLAY ); ?></a>
-							<a class="text-primary-container" href="<?php echo esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Healing Hands Physiotherapy ' . $addr ) ); ?>" target="_blank" rel="noopener">Directions ↗</a>
-							<a class="text-text-ink hover:text-primary-container" href="<?php echo hh_url( $b['page'] ); ?>">About this clinic →</a>
-						</p>
+	<header class="hh-wrap pt-14 pb-12 lg:pt-20">
+		<div class="hh-enter max-w-[900px]">
+			<?php echo hh_crumbs(); ?>
+			<h1 class="hh-title text-[clamp(3.4rem,8vw,7rem)]"><?php echo esc_html( hh_h1() ); ?></h1>
+			<?php if ( $c['lede'] ) : ?><p class="hh-lede mt-6"><?php echo wp_kses_post( $c['lede'] ); ?></p><?php endif; ?>
+			<div class="mt-9 flex flex-wrap gap-3">
+				<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="hh-btn hh-btn-primary"><?php echo hh_lucide( 'phone', 'h-4 w-4' ); ?> + (91) 888 - 444 - 7808</a>
+				<a href="https://wa.me/<?php echo esc_attr( HH_WHATSAPP ); ?>" target="_blank" rel="noopener noreferrer" class="hh-btn hh-btn-ghost"><?php echo hh_lucide( 'message-circle', 'h-4 w-4' ); ?> WhatsApp</a>
+				<a href="mailto:Healinghandsblr@gmail.com" class="hh-btn hh-btn-ghost">Healinghandsblr@gmail.com</a>
+			</div>
+		</div>
+	</header>
+	<section class="hh-wrap pb-24">
+		<ul class="grid gap-5 lg:grid-cols-3">
+			<?php foreach ( hh_home_data()['clinics'] as $i => $cl ) : $url = home_url( $pages[ $cl['id'] ] ); $maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Healing Hands Advanced Physiotherapy Clinic ' . $cl['address'] ); ?>
+				<li class="hh-reveal hh-card flex flex-col overflow-hidden" style="transition-delay:<?php echo $i * 80; ?>ms">
+					<a href="<?php echo esc_url( $url ); ?>" class="block aspect-[4/3] overflow-hidden bg-[#DDE5F2]"><img src="<?php echo esc_url( home_url( preg_replace( '#^/u/#', '/wp-content/uploads/', $cl['image'] ) ) ); ?>" alt="<?php echo esc_attr( $cl['name'] ); ?>" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"></a>
+					<div class="flex flex-1 flex-col p-7">
+						<h2 class="font-serif text-[28px] leading-tight hh-ink"><a href="<?php echo esc_url( $url ); ?>" class="hover:text-[#0F52BA]"><?php echo esc_html( $cl['name'] ); ?></a></h2>
+						<ul class="mt-5 flex-1 space-y-4 text-[15px]">
+							<li class="flex gap-3"><?php echo hh_lucide( 'map-pin', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><span class="hh-ink"><?php echo esc_html( $cl['address'] ); ?><a href="<?php echo esc_url( $maps ); ?>" target="_blank" rel="noopener noreferrer" class="mt-1.5 flex w-fit items-center gap-1 text-[14px] font-semibold text-[#0F52BA]">Get directions <?php echo hh_lucide( 'arrow-up-right', 'h-3.5 w-3.5' ); ?></a></span></li>
+							<?php if ( HH_CLINIC_DETAILS ) : ?><li class="flex gap-3"><?php echo hh_lucide( 'clock', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><span class="hh-ink"><?php echo esc_html( $cl['hours'] ); ?></span></li><?php endif; ?>
+							<li class="flex gap-3"><?php echo hh_lucide( 'phone', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="hh-ink font-semibold hover:underline underline-offset-4"><?php echo esc_html( $cl['phone'] ); ?></a></li>
+						</ul>
+						<a href="<?php echo esc_url( home_url( HH_BOOK_URL ) ); ?>" class="group hh-btn hh-btn-primary mt-7 w-full">Book at <?php echo esc_html( $cl['shortName'] ); ?> <?php echo hh_lucide( 'arrow-right', 'h-4 w-4 transition-transform group-hover:translate-x-1' ); ?></a>
 					</div>
 				</li>
 			<?php endforeach; ?>
 		</ul>
 	</section>
-	<section class="hh-wrap pb-24"><article class="hh-prose mx-auto max-w-[820px]"><?php echo $c['body']; // filtered content ?></article></section>
+	<?php if ( trim( wp_strip_all_tags( $c['body'] ) ) ) : ?>
+		<section class="hh-wrap pb-24"><article class="hh-article mx-auto max-w-[820px]"><?php echo $c['body']; // filtered content ?></article></section>
+	<?php endif; ?>
 </main>

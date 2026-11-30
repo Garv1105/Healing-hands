@@ -13,6 +13,6 @@ $is_post = 'post' === get_post_type();
 		<?php if ( $is_post && has_post_thumbnail() ) : ?>
 			<figure class="mb-10 overflow-hidden rounded-[1.75rem]"><?php the_post_thumbnail( 'large', [ 'class' => 'w-full h-auto', 'loading' => 'eager', 'fetchpriority' => 'high' ] ); ?></figure>
 		<?php endif; ?>
-		<div class="hh-prose"><?php the_content(); ?></div>
+		<div class="hh-article"><?php the_content(); ?></div>
 	</article>
 </main>

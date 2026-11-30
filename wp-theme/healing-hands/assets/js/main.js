@@ -367,3 +367,25 @@ document.querySelectorAll('[data-testi]').forEach((root) => {
   document.fonts?.ready.then(render);
   addEventListener('resize', render);
 });
+
+// "On this page" ([data-toc], blocks/body.php): highlight the heading in the reading zone, as the draft's useActiveHeading.
+document.querySelectorAll('[data-toc]').forEach((nav) => {
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const hs = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+  const tocIo = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => (a.hash.slice(1) === e.target.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  hs.forEach((h) => tocIo.observe(h));
+});
+// service steps band: the joining line draws in when the band arrives
+document.querySelectorAll('.hh-band-steps').forEach((el) => io.observe(el));
+
+// Branch map (page/branch.php, the draft's MapOnClick): Google Maps loads only when asked for.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-map]');
+  if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = b.dataset.map; f.title = 'Map'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+  f.className = 'h-full w-full';
+  b.replaceWith(f);
+});

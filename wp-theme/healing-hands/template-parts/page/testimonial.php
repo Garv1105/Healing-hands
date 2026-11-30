@@ -8,7 +8,7 @@
 		<h1 class="hh-title text-[clamp(2.2rem,4.6vw,3.6rem)]"><?php echo esc_html( hh_h1() ); ?></h1>
 		<div class="mt-10 flex flex-col gap-8 sm:flex-row sm:items-start">
 			<?php if ( has_post_thumbnail() ) : ?><div class="w-32 shrink-0 overflow-hidden rounded-full"><?php the_post_thumbnail( 'thumbnail', [ 'class' => 'w-full h-auto', 'alt' => '' ] ); ?></div><?php endif; ?>
-			<div class="hh-prose hh-testimonial flex-1 rounded-[2rem] bg-sage-tint p-8"><?php the_content(); ?></div>
+			<div class="hh-article hh-testimonial flex-1 rounded-[2rem] bg-sage-tint p-8"><?php the_content(); ?></div>
 		</div>
 		<?php get_template_part( 'template-parts/blocks/actions' ); ?>
 	</div>

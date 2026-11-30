@@ -36,7 +36,7 @@ function hh_split_content( bool $lift_steps = false ): array {
 		$out['lede'] = $m[1][0];
 		$html        = substr_replace( $html, '', $m[0][1], strlen( $m[0][0] ) );
 	}
-	if ( $lift_steps && preg_match( '#(?:<h2[^>]*>(.*?)</h2>\s*)?(<ol class="hh-steps">.*?</ol>)#s', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+	if ( $lift_steps && preg_match( '#(?:<h2[^>]*>((?:(?!</h2>).)*)</h2>\s*)?(<ol class="hh-steps">.*?</ol>)#s', $html, $m, PREG_OFFSET_CAPTURE ) ) {
 		$out['steps_heading'] = wp_strip_all_tags( $m[1][0] ?? '' );
 		$out['steps']         = $m[2][0];
 		$html                 = substr_replace( $html, '', $m[0][1], strlen( $m[0][0] ) );

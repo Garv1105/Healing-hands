@@ -46,11 +46,14 @@ export function renderBlocks(blocks, opts = {}) {
   let faq = false; // inside an H2 about questions/FAQ: each H3 + its answer becomes <details>
   let open = null; // open <details> answer parts
   let steps = null; // open <ol class="hh-steps">
+  let cards = null; // open <div class="hh-cards"> (consecutive "Lead: text" paragraphs, a card grid as in the draft)
   const closeFaq = () => { if (open) { out.push(`<details class="hh-faq"><summary>${open.q}</summary><div>${open.a.join('')}</div></details>`); open = null; } };
   const closeSteps = () => { if (steps) { out.push(`<ol class="hh-steps">${steps.join('')}</ol>`); steps = null; } };
   const push = (html) => { if (open) open.a.push(html); else out.push(html); };
+  const closeCards = () => { if (cards) { const c = cards; cards = null; push(`<div class="hh-cards">${c.join("")}</div>`); } };
   for (const b of blocks) {
     if (!(b.t === 'p' && b.step)) closeSteps();
+    if (!(b.t === 'p' && b.lead && !b.step)) closeCards();
     if (b.t === 'h') {
       closeFaq();
       if (b.level === 2) faq = /questions|faq/i.test(b.text);
@@ -62,7 +65,7 @@ export function renderBlocks(blocks, opts = {}) {
     } else if (b.t === 'p' && b.step) {
       (steps ||= []).push(`<li class="hh-step" data-step="${b.step}"><p class="hh-step__lead">${I(b.lead)}</p><p>${I(b.text)}</p></li>`);
     } else if (b.t === 'p' && b.lead) {
-      push(`<div class="hh-card"><p class="hh-card__lead">${I(b.lead)}</p><p>${I(b.text)}</p></div>`);
+      (cards ||= []).push(`<div class="hh-card"><p class="hh-card__lead">${I(b.lead)}</p><p>${I(b.text)}</p></div>`);
     } else if (b.t === 'p' && /^["“]/.test(b.text)) {
       push(`<blockquote class="hh-quote"><p>${I(b.text)}</p></blockquote>`);
     } else if (b.t === 'p') {

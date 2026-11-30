@@ -239,5 +239,5 @@ Read this first when continuing. It records everything done so far and everythin
 - [x] 3 header + footer (logo kept, no dark toggle, hub buttons are links)
 - [ ] 4 homepage sections (done: hero, divider, first-visit (CSS crossfade; WebGL melt in step 5), phases, symptoms, therapies, services, clinics (hours/access/lead hidden: HH_CLINIC_DETAILS), team+testimonials, faq (tabs), booking (CF7 in the draft layout; pickers left out, no backend). Checked at 1280. Next: 390 check, then step 5)
 - [ ] 5 3D desktop-only
-- [ ] 6 inner pages
+- [ ] 6 inner pages (done: shared blocks, article CSS, service, therapy, symptom, landing, branch, contact, book, post, hub, faq. Left: team/about/careers, testimonial, archive/search/404, doc pages)
 - [ ] 7 end checks

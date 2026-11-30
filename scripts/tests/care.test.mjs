@@ -11,7 +11,7 @@ for (const [path, topic] of [['/symptoms/back-pain/', /back|sciatica/], ['/servi
   test(`${path}: one H1 and only on-topic reviews`, async () => {
     const doc = await get(path);
     assert.equal(doc.querySelectorAll('h1').length, 1);
-    const names = doc.querySelectorAll('.hh-review').map((li) => li.querySelector('p a, p')?.textContent.trim().split('\n')[0]);
+    const names = doc.querySelectorAll('li.hh-card:has(blockquote.hh-quote)').map((li) => li.querySelector('p a, p')?.textContent.trim().split('\n')[0]);
     assert.ok(names.length > 0, 'has reviews');
     for (const r of related[path].reviews) assert.match(r.topics.join(' '), topic, `${r.name} is on topic`);
   });
@@ -19,8 +19,8 @@ for (const [path, topic] of [['/symptoms/back-pain/', /back|sciatica/], ['/servi
 
 test('service page lifts its steps into the sapphire band', async () => {
   const doc = await get('/services/sports-physiotherapy/');
-  assert.ok(doc.querySelector('.hh-band .hh-steps .hh-step'), 'steps inside the band');
-  assert.ok(!doc.querySelector('.hh-prose .hh-steps'), 'not repeated in the article');
+  assert.ok(doc.querySelector('.hh-sapphire .hh-band-steps .hh-step'), 'steps inside the band');
+  assert.ok(!doc.querySelector('.hh-article .hh-steps'), 'not repeated in the article');
 });
 
 test('therapy page has the switcher with the current therapy marked', async () => {

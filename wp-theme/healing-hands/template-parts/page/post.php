@@ -1,40 +1,54 @@
 <?php
 /**
- * Blog post: breadcrumb, H1, byline (author, date, categories), featured image, the article, tags, a booking card,
- * then up to 2 patient reviews on the post's topic and related posts (inc/related.json).
+ * Blog post: the draft's PostPage (pages/templates-read.tsx): centred header (category chips, H1, byline with reading
+ * time), wide photo, contents rail | 700px column (tags, newer/older) | "Need help with this?" card, then up to 2
+ * on-topic patient reviews and related posts (inc/related.json).
  */
-$cats = get_the_category();
-$tags = get_the_tags() ?: [];
+$cats    = get_the_category();
+$tags    = get_the_tags() ?: [];
+$content = apply_filters( 'the_content', get_the_content() );
+[ $content, $toc ] = hh_toc( $content );
+$minutes = max( 1, (int) round( str_word_count( wp_strip_all_tags( $content ) ) / 200 ) );
+$newer   = get_adjacent_post( false, '', false );
+$older   = get_adjacent_post( false, '', true );
 ?>
 <main id="main">
-	<header class="hh-wrap pt-12 pb-10 lg:pt-16">
-		<div class="mx-auto max-w-[820px]">
-			<nav aria-label="Breadcrumb" class="mb-6 text-[13px] text-text-muted">
-				<a class="hover:text-primary-container" href="<?php echo hh_url( '/' ); ?>">Home</a><span aria-hidden="true"> / </span><a class="hover:text-primary-container" href="<?php echo hh_url( '/blog/' ); ?>">Blog</a>
-				<?php if ( $cats ) : ?><span aria-hidden="true"> / </span><a class="hover:text-primary-container" href="<?php echo esc_url( get_category_link( $cats[0] ) ); ?>"><?php echo esc_html( $cats[0]->name ); ?></a><?php endif; ?>
-			</nav>
-			<h1 class="hh-title text-[clamp(2.2rem,4.6vw,3.8rem)]"><?php echo esc_html( hh_h1() ); ?></h1>
-			<p class="mt-5 text-[14.5px] text-text-muted">
-				By <?php the_author(); ?> · <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
-				<?php if ( get_the_modified_date( 'Y-m-d' ) > get_the_date( 'Y-m-d' ) ) : ?> · Updated <time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date() ); ?></time><?php endif; ?>
+	<header class="hh-wrap pt-14 pb-10 lg:pt-20">
+		<div class="hh-enter mx-auto max-w-[900px] text-center">
+			<?php echo hh_crumbs( $cats ? [ $cats[0]->name, wp_make_link_relative( get_category_link( $cats[0] ) ) ] : [ 'Blogs', '/blog/' ], false, true ); ?>
+			<?php if ( $cats ) : ?>
+				<ul class="mb-6 flex flex-wrap justify-center gap-2"><?php foreach ( $cats as $t ) : ?><li><a href="<?php echo esc_url( get_category_link( $t ) ); ?>" class="hh-chip !min-h-8 text-[13px]"><?php echo esc_html( $t->name ); ?></a></li><?php endforeach; ?></ul>
+			<?php endif; ?>
+			<h1 class="hh-title text-[clamp(2.3rem,4.6vw,4.1rem)]"><?php echo esc_html( hh_h1() ); ?></h1>
+			<p class="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14.5px] hh-muted">
+				<span>By <b class="font-semibold hh-ink"><?php the_author(); ?></b></span>
+				<span aria-hidden="true">·</span><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></time>
+				<?php if ( get_the_modified_date( 'Y-m-d' ) > get_the_date( 'Y-m-d' ) ) : ?><span aria-hidden="true">·</span><span>Updated <time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date( 'j M Y' ) ); ?></time></span><?php endif; ?>
+				<span aria-hidden="true">·</span><span><?php echo (int) $minutes; ?> min read</span>
 			</p>
 		</div>
 	</header>
 	<?php if ( has_post_thumbnail() ) : ?>
-		<figure class="hh-wrap pb-12"><div class="mx-auto max-w-[1040px] overflow-hidden rounded-[2rem]"><?php the_post_thumbnail( 'large', [ 'class' => 'w-full h-auto', 'loading' => 'eager', 'fetchpriority' => 'high' ] ); ?></div></figure>
-	<?php endif; ?>
-	<section class="hh-wrap pb-16">
-		<article class="hh-prose mx-auto max-w-[760px]"><?php the_content(); ?></article>
-		<?php if ( $tags || $cats ) : ?>
-			<ul class="mx-auto mt-10 flex max-w-[760px] flex-wrap gap-2" aria-label="Topics">
-				<?php foreach ( array_merge( $cats, array_slice( $tags, 0, 6 ) ) as $t ) : ?><li><a class="hh-chip" href="<?php echo esc_url( get_term_link( $t ) ); ?>"><?php echo esc_html( $t->name ); ?></a></li><?php endforeach; ?>
-			</ul>
-		<?php endif; ?>
-		<div class="hh-band mx-auto mt-12 max-w-[760px] rounded-[1.75rem] p-7">
-			<p class="font-serif text-[24px] leading-snug">Need help with this?</p>
-			<p class="mt-2 text-[15px] text-white/80">Book an assessment at one of our clinics in JP Nagar, Jayanagar or BTM Layout.</p>
-			<?php get_template_part( 'template-parts/blocks/actions', null, [ 'dark' => true ] ); ?>
+		<div class="hh-enter hh-wrap pb-14" style="animation-delay:.12s">
+			<?php the_post_thumbnail( 'large', [ 'class' => 'mx-auto max-h-[620px] w-full max-w-[1100px] rounded-[2rem] object-cover shadow-[0_50px_100px_-50px_rgba(11,27,58,0.6)]', 'loading' => 'eager', 'fetchpriority' => 'high' ] ); ?>
 		</div>
+	<?php endif; ?>
+	<section class="hh-wrap grid gap-10 pb-20 lg:grid-cols-12">
+		<aside class="hidden lg:col-span-3 lg:block"><div class="sticky top-28"><?php echo $toc; ?></div></aside>
+		<article class="mx-auto w-full max-w-[700px] lg:col-span-6">
+			<div class="hh-article"><?php echo $content; // filtered content ?></div>
+			<?php if ( $tags ) : ?>
+				<div class="mt-14 border-t hh-rule pt-8">
+					<p class="hh-eyebrow mb-4 !text-[#55627A]">Tags</p>
+					<ul class="flex flex-wrap gap-2"><?php foreach ( $tags as $t ) : ?><li><a href="<?php echo esc_url( get_term_link( $t ) ); ?>" class="hh-chip !min-h-8 text-[13px]"><?php echo esc_html( $t->name ); ?></a></li><?php endforeach; ?></ul>
+				</div>
+			<?php endif; ?>
+			<nav aria-label="More posts" class="mt-10 grid gap-4 sm:grid-cols-2">
+				<?php if ( $newer ) : ?><a href="<?php echo esc_url( get_permalink( $newer ) ); ?>" class="hh-card hh-card-link p-5"><span class="flex items-center gap-1.5 text-[13px] font-semibold hh-muted"><?php echo hh_lucide( 'arrow-left', 'h-4 w-4' ); ?> Newer</span><span class="mt-2 block font-serif text-[18px] leading-snug hh-ink"><?php echo esc_html( get_the_title( $newer ) ); ?></span></a><?php endif; ?>
+				<?php if ( $older ) : ?><a href="<?php echo esc_url( get_permalink( $older ) ); ?>" class="hh-card hh-card-link p-5 text-right sm:col-start-2"><span class="flex items-center justify-end gap-1.5 text-[13px] font-semibold hh-muted">Older <?php echo hh_lucide( 'arrow-right', 'h-4 w-4' ); ?></span><span class="mt-2 block font-serif text-[18px] leading-snug hh-ink"><?php echo esc_html( get_the_title( $older ) ); ?></span></a><?php endif; ?>
+			</nav>
+		</article>
+		<aside class="lg:col-span-3"><div class="sticky top-28"><?php echo hh_visit_card( 'Need help with this?' ); ?></div></aside>
 	</section>
-	<?php get_template_part( 'template-parts/blocks/related', null, [ 'posts_title' => 'Keep reading' ] ); ?>
+	<?php get_template_part( 'template-parts/blocks/related', null, [ 'posts_title' => 'Related posts', 'posts_eyebrow' => 'Keep reading' ] ); ?>
 </main>
