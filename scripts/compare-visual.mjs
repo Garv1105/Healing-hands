@@ -37,7 +37,9 @@ for (const p of paths) {
       const shots = [];
       for (const page of [a, b]) {
         const el = await page.$(sel);
-        shots.push(el ? await el.screenshot({ encoding: 'base64' }).catch(() => null) : null);
+        // element screenshots can stall on pinned/sticky sections: give up after 20 s and mark it missing
+        const shot = el ? el.screenshot({ encoding: 'base64' }).catch(() => null) : null;
+        shots.push(await Promise.race([shot, new Promise((r) => setTimeout(() => r(null), 20000))]));
       }
       const v = await browser.newPage();
       await v.setViewport({ width: w * 2 + 24, height: 400 });

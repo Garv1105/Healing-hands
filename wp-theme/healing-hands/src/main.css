@@ -212,3 +212,12 @@
 [data-clinics].is-live [data-clinics-stack] { grid-column: span 8; position: relative; height: 100%; display: block; }
 [data-clinics].is-live [data-clinic-layer] { position: absolute; inset: 0; opacity: 1; transform: none; transition: none; }
 [data-clinics].is-live [data-clinic-photo] { min-height: 0; }
+
+/* Home booking card (home/booking.php): CF7 fields in the draft's underline style, submit as the draft's primary button. */
+.hh-form-line .hh-form { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 640px) { .hh-form-line .hh-form { grid-template-columns: 1fr 1fr; } .hh-form-line .hh-form > p:first-of-type { grid-column: span 2; } .hh-form-line .hh-form > p:last-of-type, .hh-form-line .wpcf7-response-output { grid-column: span 2; } }
+.hh-form-line .hh-form label { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: #55627A; }
+.hh-form-line .hh-form input:not([type=submit]) { margin-top: .25rem; width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(11, 27, 58, .15); border-radius: 0; padding: .5rem 0; font-family: var(--font-sans); font-size: 16px; text-transform: none; letter-spacing: normal; color: #0B1B3A; outline: none; box-shadow: none; transition: border-color .3s; }
+.hh-form-line .hh-form input:not([type=submit]):focus { border-color: #3D7BE0; }
+.hh-form-line .hh-form .wpcf7-submit { width: 100%; margin-top: .5rem; border: 0; border-radius: 9999px; background: #0F52BA; color: #fff; padding: .875rem 1.25rem; font-size: 14.5px; font-weight: 600; cursor: pointer; box-shadow: none; transition: background-color .3s; }
+.hh-form-line .hh-form .wpcf7-submit:hover { background: #0C4499; }
