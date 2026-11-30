@@ -22,7 +22,7 @@ async function shot(base, p, w, file) {
   // scroll through once so reveal-on-scroll content is shown, then back to the top
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
   await new Promise((r) => setTimeout(r, 600));
-  await page.screenshot({ path: file, fullPage: true });
+  await page.screenshot({ path: file, fullPage: true, captureBeyondViewport: false });
   await page.close();
 }
 for (const p of paths) {

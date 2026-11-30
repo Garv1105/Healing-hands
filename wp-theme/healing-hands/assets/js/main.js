@@ -182,3 +182,51 @@ if (faqSearch) {
     if (empty) empty.hidden = shown > 0;
   });
 }
+
+// "Your first visit" (template-parts/home/first-visit.php, from the draft ProcessRipple): scroll-scrubbed acts.
+// Same timeline as the draft in its own units (0 → 2.5 over two viewports of scroll): photo 2 melts in at 0.4–1.15,
+// photo 3 at 1.5–2.25; each act's words light up one by one. Reduced motion / no JS: acts stacked (main.css).
+document.querySelectorAll('[data-ripple]').forEach((root) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('is-live');
+  const imgs = [...root.querySelectorAll('[data-ripple-img]')];
+  const acts = [...root.querySelectorAll('[data-act]')];
+  const steps = [...root.querySelectorAll('[data-step]')];
+  const fill = root.querySelector('[data-step-fill]');
+  const words = acts.map((a) => {
+    const p = a.querySelector('[data-split]');
+    p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="transition-opacity duration-300" style="opacity:.15">${w}</span>`).join(' ');
+    return [...p.children];
+  });
+  const LIGHT = [[0.03, 0.32], [0.4 + 0.41, 0.38], [1.5 + 0.41, 0.38]];
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let ticking = false;
+  const draw = () => {
+    ticking = false;
+    const r = root.getBoundingClientRect();
+    const t = clamp(-r.top / (r.height - innerHeight)) * 2.5;
+    imgs[1].style.opacity = clamp((t - 0.4) / 0.75);
+    imgs[2].style.opacity = clamp((t - 1.5) / 0.75);
+    imgs.forEach((img, k) => { img.style.transform = `scale(${1.04 + 0.025 * t})`; });
+    const active = t < 0.775 ? 0 : t < 1.875 ? 1 : 2;
+    acts.forEach((a, k) => { a.classList.toggle('opacity-0', k !== active); a.classList.toggle('translate-y-9', k > active); a.classList.toggle('-translate-y-9', k < active); });
+    steps.forEach((s, k) => s.classList.toggle('is-active', k === active));
+    fill.style.transform = `scaleX(${clamp(t / 2.25)})`;
+    words.forEach((ws, k) => ws.forEach((w, i) => { w.style.opacity = t >= LIGHT[k][0] + (LIGHT[k][1] * i) / ws.length ? 1 : 0.15; }));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+  draw();
+});
+
+// Hero parallax ([data-parallax="px"]): the draft's restrained 3-layer drift, desktop only, motion allowed.
+const para = [...document.querySelectorAll('[data-parallax]')];
+if (para.length && matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) {
+  const hero = para[0].closest('section');
+  let pt = false;
+  const move = () => {
+    pt = false;
+    const p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
+    para.forEach((el) => { el.style.translate = `0 ${p * el.dataset.parallax}px`; });
+  };
+  addEventListener('scroll', () => { if (!pt) { pt = true; requestAnimationFrame(move); } }, { passive: true });
+}
