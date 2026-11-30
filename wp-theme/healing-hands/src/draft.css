@@ -1,0 +1,351 @@
+/* Copied verbatim from design/ai-studio/src/index.css (approved draft, 30 Nov), minus its @import line (main.css imports Tailwind). */
+
+/* class-based dark mode: <html class="dark"> (toggled in App) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-canvas-ivory: #FBF9F5;
+  --color-surface-cream: #F5F1E9;
+  --color-forest-deep: #0F52BA;
+  --color-forest-rich: #0C4499;
+  --color-eucalyptus: #4F79B8;
+  --color-sage-tint: #E3ECFA;
+  --color-healing-teal: #2F6BD1;
+  --color-mist-blue: #E8F1F4;
+  --color-ink: #0E1A2B;
+  --color-muted: #55627A;
+  --color-border-subtle: #E5E1D8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FBF9F5;
+    color: #0E1A2B;
+    /* no CSS smooth scrolling: Lenis interpolates the scroll (native smooth would fight it) */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid #2F6BD1;
+    outline-offset: 3px;
+  }
+}
+
+/* Selective Biophilic Glassmorphism Surfaces with Accessible Browser Fallbacks */
+.glass-nav-surface {
+  background-color: rgba(251, 249, 245, 0.95);
+  border: 1px solid rgba(227, 236, 250, 0.85);
+  box-shadow:
+    0 14px 36px -12px rgba(15, 42, 92, 0.08),
+    0 2px 8px -2px rgba(31, 91, 196, 0.04);
+}
+
+/* Nav glass: plain blur only. It sits fixed over a full-screen animated canvas, so the backdrop is re-filtered every frame;
+   the old saturate(135%) on top doubled that work (hero measured ~20 fps → ~51 fps on Intel Iris Xe without it). */
+.glass-nav-surface {
+  /* light glass: thinner tint so the blur reads, plus a bright rim + soft shadow to lift it off ivory */
+  background-color: rgba(251, 249, 245, 0.62);
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px -12px rgba(15, 42, 92, 0.18);
+}
+
+.glass-floating-panel {
+  background-color: rgba(251, 249, 245, 0.96);
+  border: 1px solid rgba(193, 205, 228, 0.75);
+  box-shadow:
+    0 18px 42px -12px rgba(15, 42, 92, 0.12),
+    0 4px 12px -2px rgba(31, 91, 196, 0.06);
+}
+
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .glass-floating-panel {
+    background-color: rgba(251, 249, 245, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+.glass-image-overlay {
+  background-color: rgba(251, 249, 245, 0.94);
+  border: 1px solid rgba(227, 236, 250, 0.82);
+  box-shadow: 0 12px 30px -10px rgba(15, 42, 92, 0.14);
+}
+
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .glass-image-overlay {
+    background-color: rgba(251, 249, 245, 0.83);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+/* Gentle Botanical Portrait Treatment -> Natural Color on Hover / Focus */
+.portrait-duotone {
+  filter: sepia(0.14) saturate(0.86) contrast(0.99);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), filter 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .portrait-duotone,
+.group:focus-within .portrait-duotone {
+  filter: sepia(0) saturate(1.03) contrast(1.01);
+}
+
+/* Ambient Surface Elevation Tiers */
+.surface-card-tier1 {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E1D8;
+  box-shadow: 0 8px 32px -8px rgba(15, 42, 92, 0.05);
+}
+
+
+/* ===== Dark theme (Atmospheric Obsidian): text contrast layer =====================================
+   The page sits on the fixed dark wave. Components keep their original light-theme
+   classes; here those colours are remapped to light tones on the dark page, and
+   restored automatically inside light "island" surfaces (cards, glass, inputs). */
+.dark {
+  --ink: #F3F1EA;        /* headings/body  ~15:1 on #0b1411 */
+  --muted: #B9C3D6;      /* secondary copy ~10:1 */
+  --forest: #7FB2FF;     /* accents/links (was forest green) */
+  --teal: #9CC4FF;       /* eyebrows */
+  --sage: #AFC6EA;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent-line: rgba(127, 178, 255, 0.45);
+  text-shadow: 0 1px 14px rgba(14, 22, 38, 0.35);
+}
+.dark :is(
+  [class^="bg-[#FFFFFF]"], [class*=" bg-[#FFFFFF]"],
+  [class^="bg-[#FBF9F5]"], [class*=" bg-[#FBF9F5]"],
+  [class^="bg-[#F5F1E9]"], [class*=" bg-[#F5F1E9]"],
+  [class^="bg-[#ECE8E0]"], [class*=" bg-[#ECE8E0]"],
+  [class^="bg-[#E3ECFA]"], [class*=" bg-[#E3ECFA]"],
+  .glass-nav-surface, .glass-floating-panel, .glass-image-overlay,
+  input, select, textarea
+) {
+  --ink: #0E1A2B;
+  --muted: #55627A;
+  --forest: #0F52BA;
+  --teal: #2F6BD1;
+  --sage: #4F79B8;
+  --line: #E5E1D8;
+  --accent-line: #0F52BA;
+  text-shadow: none;
+}
+
+.dark :is(.text-\[\#0E1A2B\], .text-\[\#0E1A2B\]\/90, .text-\[\#0E1A2B\]\/85) { color: var(--ink); }
+.dark :is(.text-\[\#55627A\], .text-\[\#55627A\]\/65) { color: var(--muted); }
+.dark :is(.text-\[\#0F52BA\], .text-\[\#0F52BA\]\/80, .text-\[\#0F52BA\]\/55) { color: var(--forest); }
+/* navy text (headings, logo) → ivory ink on the dark page; islands restore navy via --ink */
+.dark :is(.text-\[\#0F2A5C\], .text-\[\#0B1B3A\]) { color: var(--ink); }
+.dark .text-\[\#2F6BD1\] { color: var(--teal); }
+.dark .text-\[\#4F79B8\] { color: var(--sage); }
+.dark .border-\[\#E5E1D8\] { border-color: var(--line); }
+.dark :is(.border-\[\#0F52BA\], .border-\[\#4F79B8\]) { border-color: var(--accent-line); }
+
+/* sapphire buttons on the dark page get a faint light-sapphire edge so they don't sink into the background */
+.dark :is([class^="bg-[#0F52BA]"], [class*=" bg-[#0F52BA]"]) {
+  box-shadow: 0 0 0 1px rgba(127, 178, 255, 0.28), 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* section headings on the dark page: ivory → ice-blue gradient, accent spans keep their own colour */
+.dark :is(h1, h2):not(:where(
+  [class^="bg-[#FFFFFF]"], [class*=" bg-[#FFFFFF]"], [class^="bg-[#FBF9F5]"], [class*=" bg-[#FBF9F5]"],
+  [class^="bg-[#F5F1E9]"], [class*=" bg-[#F5F1E9]"], .glass-floating-panel, .glass-image-overlay, footer
+) *) {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #E6EEFB 55%, #B9CDEB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 16px rgba(14, 22, 38, 0.45));
+}
+.dark :is(h1, h2) [class*="text-["] { -webkit-text-fill-color: currentColor; }
+
+/* Scrim over the wave canvas: a soft vignette only. The palette is a mid-dark sage (~5-6/10),
+   so edges deepen gently instead of falling to black; text gets its own glass panel. */
+.wave-scrim { position: absolute; inset: 0; }
+.dark .wave-scrim {
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+}
+@media (max-width: 767px) {
+  .dark .wave-scrim {
+    background: radial-gradient(ellipse 120% 80% at 50% 45%, rgba(7, 11, 20, 0.3) 0%, rgba(0, 0, 0, 0.55) 100%);
+  }
+}
+
+/* Dark theme nav: obsidian glass with a light-sapphire primary button (light theme keeps the ivory nav).
+   Placed after the light-surface rules so it wins over the ivory-surface detection. */
+.dark .nav-surface {
+  --ink: #F3F1EA; --muted: #B9C3D6; --forest: #7FB2FF; --line: rgba(255, 255, 255, 0.08);
+  background-color: rgba(7, 11, 20, 0.78) !important;
+  backdrop-filter: blur(16px); /* plain blur, no saturate(): see .glass-nav-surface */
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(251, 249, 245, 0.06) !important;
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.6);
+}
+.dark .nav-surface :is([class^="bg-[#0F52BA]"], [class*=" bg-[#0F52BA]"]) {
+  background-color: #7FB2FF;
+  color: #0B1B3A; /* navy on light sapphire: ~9:1 */
+  box-shadow: 0 8px 24px -8px rgba(127, 178, 255, 0.45);
+}
+.dark .nav-surface :is([class^="bg-[#0F52BA]"], [class*=" bg-[#0F52BA]"]):hover { background-color: #C9DDFF; }
+html.dark { background-color: #070B14; }
+
+/* ===== Light theme (Etched Ivory): deeper text, per 'Light mode.png' =====
+   The wave is a pale sage whisper, so copy goes near-black for crisp contrast on ivory. */
+html:not(.dark) :is(.text-\[\#0E1A2B\], .text-\[\#0E1A2B\]\/90, .text-\[\#0E1A2B\]\/85) { color: #121A15; }
+html:not(.dark) :is(.text-\[\#55627A\], .text-\[\#55627A\]\/65, .text-\[\#4F5B70\]) { color: #36423B; }
+html:not(.dark) .text-\[\#0F2A5C\] { color: #0B1B3A; }
+
+
+/* ===== Testimonials: smooth 'Read full review' (Testimonials.tsx) =====
+   The quote wrapper's height glides between 4 lines and the full text (Testimonials.tsx, Web Animations API); --hh-fade (a registered property, so it
+   can transition) softly fades the last visible line while collapsed and dissolves as the card opens. */
+@property --hh-fade { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.hh-quote-fade {
+  --hh-fade: 0px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hh-fade)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hh-fade)), transparent);
+  /* height and --hh-fade are animated in JS (Web Animations API) */
+}
+.hh-quote-fade.is-faded { --hh-fade: 2.4em; }
+
+
+/* Process (ripple) header tracker: current step */
+.hh-step.is-active { color: #FBF9F5; text-shadow: 0 0 18px rgba(127, 178, 255, 0.45); }
+
+/* Symptom map: clinical 3D hotspots (positioned by drei <Html>) */
+.hh-hotspot { position: relative; display: grid; place-items: center; width: 30px; height: 30px; cursor: pointer; background: none; border: 0; transition: opacity .25s; }
+.hh-hotspot__ring { position: absolute; inset: 9px; border-radius: 9999px; border: 1.5px solid #2F6BD1; opacity: 0; }
+.hh-hotspot.is-active .hh-hotspot__ring { border-color: #C8673F; animation: hh-pulse 2.6s ease-out infinite; }
+.hh-hotspot__core { width: 9px; height: 9px; border-radius: 9999px; background: #0F52BA; box-shadow: 0 0 0 2px #FFFFFF, 0 1px 4px 2px rgb(27 59 43 / .25); transition: transform .2s, background-color .2s; }
+.hh-hotspot.is-active .hh-hotspot__core { transform: scale(1.3); background: #C8673F; }
+.hh-hotspot:hover .hh-hotspot__core, .hh-hotspot:focus-visible .hh-hotspot__core { transform: scale(1.25); }
+.hh-hotspot:focus-visible { outline: 2px solid #2F6BD1; outline-offset: 2px; border-radius: 9999px; }
+.hh-hotspot__label { position: absolute; left: 30px; white-space: nowrap; font: 600 11px/1 var(--font-sans); color: #0F52BA; background: #FFFFFF; border: 1px solid #E5E1D8; box-shadow: 0 2px 8px rgb(27 59 43 / .1); padding: 6px 9px; border-radius: 9999px; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.hh-hotspot.is-active .hh-hotspot__label, .hh-hotspot:hover .hh-hotspot__label, .hh-hotspot:focus-visible .hh-hotspot__label { opacity: 1; transform: none; }
+@keyframes hh-pulse { 0% { transform: scale(.8); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
+
+/* Services bento: cursor spotlight (fill + border ring follow the pointer; set by SpecializedServices) */
+@media (hover: hover) and (pointer: fine) {
+  .hh-spot::before,
+  .hh-spot::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    opacity: 0; transition: opacity .4s ease;
+  }
+  .hh-spot::before { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(168 230 200 / .16), transparent 45%); }
+  .hh-spot::after {
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(94 139 113 / .75), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .dark .hh-spot::before { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(168 230 200 / .09), transparent 45%); }
+  .dark .hh-spot::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(168 230 200 / .55), transparent 60%); }
+  .hh-spot:hover::before, .hh-spot:hover::after { opacity: 1; }
+}
+
+/* Testimonials: neighbouring cards slightly dimmer in dark mode (centre card is more opaque there too) */
+.dark { --hh-testi-near: 0.58; }
+
+/* Service diagrams: constant 1.25px line weight at any rendered size (vector-effect does not inherit) */
+.hh-diagram * { vector-effect: non-scaling-stroke; }
+
+/* Service diagrams: two-tone medical palette (set per card) + one subtle hover motion each (cards are .group) */
+.hh-diagram { --dg-a: #2F6BD1; --dg-b: #C8673F; --dg-fill: #4F79B8; --dg-fill-o: 0.14; }
+.dark .hh-diagram { --dg-a: #6FC9D6; --dg-b: #F0936B; --dg-fill: #7FB2FF; --dg-fill-o: 0.1; }
+.hh-diagram.dg-on-green { --dg-a: #8FDCE6; --dg-b: #F4A07C; --dg-fill: #7FB2FF; --dg-fill-o: 0.14; }
+.dg-patella { transition: transform .7s cubic-bezier(.22,1,.36,1); transform-box: fill-box; transform-origin: center; }
+.group:hover .dg-patella { transform: translateY(-5px); }
+.dg-signal { stroke-dasharray: 12 120; stroke-dashoffset: 12; opacity: 0; }
+.group:hover .dg-signal { opacity: 1; animation: dg-signal 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes dg-signal { from { stroke-dashoffset: 12; } to { stroke-dashoffset: -100; } }
+.dg-flow { animation: dg-flow 1.6s linear infinite; animation-play-state: paused; }
+.group:hover .dg-flow { animation-play-state: running; }
+@keyframes dg-flow { to { stroke-dashoffset: -22; } }
+.dg-pulse { transform-box: fill-box; transform-origin: 30% 100%; }
+.group:hover .dg-pulse { animation: dg-pulse 1.2s ease-in-out infinite; }
+@keyframes dg-pulse { 50% { transform: scale(1.12); } }
+.dg-draw { stroke-dasharray: 1000; stroke-dashoffset: 0; } /* px dashes: non-scaling strokes ignore pathLength */
+.group:hover .dg-draw { animation: dg-draw 1.6s cubic-bezier(.22,1,.36,1); }
+@keyframes dg-draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .dg-signal, .group:hover .dg-flow, .group:hover .dg-pulse, .group:hover .dg-draw { animation: none; }
+  .group:hover .dg-patella { transform: none; }
+}
+
+/* Inner pages, Bento layout: the sapphire feature card reads in white (Article renders with page-ink classes) */
+.bento-feature :is(p, li, span, strong, h3) { color: rgba(255, 255, 255, 0.88) !important; -webkit-text-fill-color: currentColor; }
+.bento-feature h3 { color: #fff !important; }
+.bento-feature a { color: #C9DDFF !important; }
+.bento-feature li[class*="rounded-full"] { background: rgba(255, 255, 255, 0.12) !important; border-color: rgba(255, 255, 255, 0.22) !important; }
+
+
+/* ===== Inner pages (src/pages/*): shared surfaces, kept here so the templates stay short =====
+   Same palette as the homepage: ivory/obsidian ground, white or #0B1220 cards, sapphire actions, navy serif headings. */
+.hh-wrap { max-width: 1320px; margin-inline: auto; padding-inline: 1.25rem; }
+@media (min-width: 640px) { .hh-wrap { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .hh-wrap { padding-inline: 3rem; } }
+.hh-eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2F6BD1; }
+.dark .hh-eyebrow { color: #9CC4FF; }
+.hh-card { border-radius: 1.75rem; border: 1px solid rgba(15, 42, 92, .08); background: rgba(255, 255, 255, .92); box-shadow: 0 18px 40px -28px rgba(11, 27, 58, .35); }
+.dark .hh-card { border-color: rgba(255, 255, 255, .1); background: rgba(11, 18, 32, .9); box-shadow: 0 18px 40px -28px rgba(0, 0, 0, .7); }
+.hh-card-link { transition: translate .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s cubic-bezier(.16, 1, .3, 1), border-color .3s; }
+.hh-card-link:hover { translate: 0 -2px; box-shadow: 0 26px 60px -30px rgba(15, 82, 186, .5); border-color: rgba(15, 82, 186, .3); }
+.hh-card-link img { transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+.hh-card-link:hover img { transform: scale(1.03); }
+.hh-sapphire { color: #fff; background: linear-gradient(140deg, #1D57BE 0%, #1849A3 50%, #123A84 100%); box-shadow: 0 26px 60px -30px rgba(15, 82, 186, .7); }
+.dark .hh-sapphire { background: linear-gradient(140deg, #163A78 0%, #0C2150 50%, #071433 100%); }
+.hh-chip { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: .35rem .9rem; border-radius: 9999px; border: 1px solid rgba(15, 82, 186, .15); background: rgba(227, 236, 250, .6); font-size: 14px; font-weight: 500; color: #0F2A5C; transition: background-color .2s, border-color .2s, color .2s; }
+.dark .hh-chip { border-color: rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05); color: #EAF1FF; }
+a.hh-chip:hover, button.hh-chip:hover { border-color: #0F52BA; }
+.hh-chip[aria-pressed="true"], .hh-chip[aria-current="page"] { background: #0F52BA; border-color: #0F52BA; color: #fff; }
+.dark .hh-chip[aria-pressed="true"], .dark .hh-chip[aria-current="page"] { background: #7FB2FF; border-color: #7FB2FF; color: #0B1B3A; }
+/* patient testimonials and reviews: Merienda (owner's choice, 29 Nov) */
+.hh-quote { font-family: "Merienda", "Segoe Print", cursive; font-weight: 400; letter-spacing: 0; }
+.hh-title { font-family: var(--font-serif); color: #0F2A5C; letter-spacing: -.02em; line-height: 1.02; text-wrap: balance; }
+.hh-lede { font-size: 18.5px; line-height: 1.65; color: #55627A; max-width: 62ch; }
+.dark .hh-lede { color: #B9C3D6; }
+.hh-prose { font-size: 17.5px; line-height: 1.75; color: #2F3A4E; }
+.dark .hh-prose { color: rgba(251, 249, 245, .85); }
+.hh-muted { color: #55627A; }
+.dark .hh-muted { color: #B9C3D6; }
+.hh-ink { color: #0F2A5C; }
+.dark .hh-ink { color: #EAF1FF; }
+.hh-rule { border-color: rgba(15, 42, 92, .1); }
+.dark .hh-rule { border-color: rgba(255, 255, 255, .1); }
+.hh-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding-inline: 1.6rem; border-radius: 9999px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color .2s, translate .2s, border-color .2s, color .2s; }
+.hh-btn:hover { translate: 0 -2px; }
+.hh-btn:active { translate: 0 0; }
+.hh-btn-primary { background: #0F52BA; color: #fff; }
+.hh-btn-primary:hover { background: #0C4499; }
+.dark .hh-btn-primary { background: #7FB2FF; color: #0B1B3A; }
+.dark .hh-btn-primary:hover { background: #C9DDFF; }
+.hh-btn-ghost { border: 1px solid rgba(15, 42, 92, .15); background: rgba(255, 255, 255, .8); color: #0F2A5C; }
+.hh-btn-ghost:hover { border-color: #0F52BA; }
+.dark .hh-btn-ghost { border-color: rgba(255, 255, 255, .15); background: rgba(255, 255, 255, .05); color: #EAF1FF; }
+/* body map marker (symptom pages) */
+@keyframes hh-ping { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
+.hh-ping::before { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: #0F52BA; animation: hh-ping 2.2s cubic-bezier(.16, 1, .3, 1) infinite; }
+.dark .hh-ping::before { background: #7FB2FF; }
+/* header menus (Navbar.tsx): ivory panel in light mode, obsidian glass in dark */
+.hh-menu { background: rgba(251, 249, 245, .97); border: 1px solid rgba(15, 42, 92, .08); box-shadow: 0 30px 70px -30px rgba(11, 27, 58, .45); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.dark .hh-menu { background: rgba(9, 14, 26, .95); border-color: rgba(255, 255, 255, .08); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .8); text-shadow: none; }
