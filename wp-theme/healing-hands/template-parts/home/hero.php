@@ -89,3 +89,4 @@ $proof = array_merge(
 		</div>
 	</div>
 </section>
+<script>/* desktop 3D spine (src/3d/spine.js): reserve its height now, so the page doesn't jump when it loads */if(matchMedia('(min-width: 1024px) and (pointer: fine)').matches){var h=document.getElementById('top'),a=h.querySelector('[data-spine-anchor]');h.style.minHeight=Math.ceil(a.getBoundingClientRect().bottom-h.getBoundingClientRect().top+28+Math.min(innerHeight*.68,620)+40)+'px'}</script>

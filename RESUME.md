@@ -238,6 +238,6 @@ Read this first when continuing. It records everything done so far and everythin
 - [x] 2 visual-diff harness (scripts/compare-visual.mjs → .local/visual/)
 - [x] 3 header + footer (logo kept, no dark toggle, hub buttons are links)
 - [ ] 4 homepage sections (done: hero, divider, first-visit (CSS crossfade; WebGL melt in step 5), phases, symptoms, therapies, services, clinics (hours/access/lead hidden: HH_CLINIC_DETAILS), team+testimonials, faq (tabs), booking (CF7 in the draft layout; pickers left out, no backend). Checked at 1280. Next: 390 check, then step 5)
-- [ ] 5 3D desktop-only
+- [x] 5 3D desktop-only (30 Nov: vanilla three.js in `src/3d/` (spine, map, melt), built by `npm run 3d` into `assets/js/3d/` (three chunk 145 KB gz, entries 1–14 KB gz); models/HDRI/displacement in `assets/3d/`. main.js loads them only on `(min-width:1024px) and (pointer:fine)`, after `load`: spine on idle, map 300px before view, melt near the first-visit section. An inline script in hero.php reserves the spine's hero height, so no jump. Checked headless (SwiftShader): all three mount, no console errors, map follows chip picks; phones download no 3D. Draft differences: ContactShadows → radial shadow disc, drei Html → projected buttons, GSAP scrub → damped rAF. **Mobile Lighthouse on / is 72–75, and it was already 72 before step 5** (render delay 2 s: style/layout + CSS render-blocking from the step 4/6 homepage port; step 10 had 93). Fix in step 7.)
 - [x] 6 inner pages (done: every page type)
-- [ ] 7 end checks
+- [ ] 7 end checks (first: get mobile Lighthouse on / back to 90+; see step 5 note)

@@ -4,15 +4,18 @@
   "scripts": {
     "build": "tailwindcss -i wp-theme/healing-hands/src/main.css -o wp-theme/healing-hands/assets/css/main.css --minify",
     "watch": "tailwindcss -i wp-theme/healing-hands/src/main.css -o wp-theme/healing-hands/assets/css/main.css --watch",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "3d": "node -e \"require('fs').rmSync('wp-theme/healing-hands/assets/js/3d',{recursive:true,force:true})\" && esbuild wp-theme/healing-hands/src/3d/spine.js wp-theme/healing-hands/src/3d/map.js wp-theme/healing-hands/src/3d/melt.js --bundle --splitting --format=esm --minify --chunk-names=three-[hash] --outdir=wp-theme/healing-hands/assets/js/3d"
   },
   "devDependencies": {
     "@fontsource/merienda": "^5.2.5",
     "@fontsource/playfair-display": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",
     "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.25.12",
     "gsap": "^3.15.1",
     "node-html-parser": "^9.0.6",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0"
   }
 }

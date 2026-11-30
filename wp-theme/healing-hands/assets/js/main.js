@@ -213,6 +213,8 @@ document.querySelectorAll('[data-ripple]').forEach((root) => {
     steps.forEach((s, k) => s.classList.toggle('is-active', k === active));
     fill.style.transform = `scaleX(${clamp(t / 2.25)})`;
     words.forEach((ws, k) => ws.forEach((w, i) => { w.style.opacity = t >= LIGHT[k][0] + (LIGHT[k][1] * i) / ws.length ? 1 : 0.15; }));
+    root.hhT = t;
+    root.hhMelt?.(t); // desktop WebGL melt (src/3d/melt.js), once loaded
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
   draw();
@@ -398,3 +400,18 @@ document.querySelectorAll('[data-team-filter]').forEach((root) => {
     root.querySelectorAll('li[data-group]').forEach((li) => { li.hidden = c.dataset.group !== 'All' && li.dataset.group !== c.dataset.group; });
   }));
 });
+
+// Desktop-only 3D (visual match step 5; src/3d/*.js, built by `npm run 3d` into assets/js/3d/). Phones and touch
+// screens never download it and keep the still images. Any WebGL failure leaves the stills in place.
+if (matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
+  const base = document.querySelector('script[src*="/assets/js/main.js"]').src;
+  const load = (name, ...args) => import(new URL(`3d/${name}.js${new URL(base).search}`, base)).then((m) => m.default(...args)).catch((e) => console.warn('[3D off]', e));
+  const near = (el, margin, fn) => { if (!el) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: margin }); io.observe(el); };
+  addEventListener('load', () => { // never competes with the first paint
+    const hero = document.querySelector('[data-hero-3d]')?.closest('section');
+    if (hero) (window.requestIdleCallback ? requestIdleCallback(() => load('spine', hero), { timeout: 3000 }) : setTimeout(() => load('spine', hero), 1000));
+    const map = document.querySelector('[data-map-3d]');
+    near(map, '300px', () => load('map', map, JSON.parse(map.dataset.conditions), map.dataset.start));
+    near(document.querySelector('[data-ripple].is-live'), '100%', () => load('melt', document.querySelector('[data-ripple]')));
+  });
+}

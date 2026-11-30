@@ -30,7 +30,7 @@ $mst     = $d['stiffness'];
 
 				<div class="relative my-4 h-[420px] sm:h-[500px] overflow-hidden rounded-[1.5rem] border border-[#E5E1D8] bg-[radial-gradient(circle_at_50%_42%,#FFFFFF_0%,#F3EEE5_75%)]">
 					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/body-poster.webp' ); ?>" alt="" aria-hidden="true" width="1800" height="900" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700">
-					<div data-map-3d class="absolute inset-0 opacity-0 transition-opacity duration-700"></div>
+					<div data-map-3d data-start="<?php echo esc_attr( $start ); ?>" data-conditions="<?php echo esc_attr( wp_json_encode( array_map( fn( $c ) => array_intersect_key( $c, array_flip( [ 'id', 'label', 'at', 'side' ] ) ), $conds ) ) ); ?>" class="absolute inset-0 opacity-0 transition-opacity duration-700"></div>
 				</div>
 
 				<div role="tablist" aria-label="Body regions" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-3 border-t border-[#E5E1D8]">
