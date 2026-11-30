@@ -1,24 +1,69 @@
 <?php
-/** "Physiotherapy services in Bangalore": five service rows (draft SpecializedServices.tsx, wording from the live site). */
+/**
+ * "Physiotherapy services in Bangalore": the bento, markup copied from the draft's SpecializedServices.tsx
+ * (visual match step 4). The active card (hovered/focused; Orthopaedic when idle) carries data-on, set by
+ * assets/js/main.js ([data-bento]); every state class below keys off it (data-[on] / group-data-[on]/c).
+ * Diagrams: the draft's ServiceDiagrams rendered to static SVG (inc/diagrams.json, scripts/export-home.mjs).
+ */
+$diagrams = json_decode( file_get_contents( get_template_directory() . '/inc/diagrams.json' ), true );
 $services = [
-	[ 'Orthopaedic Rehabilitation', 'Skeletal & Joint', 'Physiotherapy concerned with the treatment of injuries or disorders of the skeletal system and associated muscles, joints and ligaments.', '/services/orthopedic-physiotherapy-bangalore/' ],
-	[ 'Neurological Care', 'Nerve & Cognitive', "Physiotherapy concerned with the treatment of patients with neurological conditions such as stroke, spinal cord injury, traumatic brain injury and Parkinson's disease.", '/services/neurological-physiotherapy/' ],
-	[ 'Sports & Injury Rehab', 'Athletic Progression', 'Physiotherapy that focuses on the prevention, treatment, and rehabilitation of injuries related to sports and exercise.', '/services/sports-physiotherapy/' ],
-	[ 'Pediatric Care', 'Developmental', 'Pediatric Physiotherapy is a specialized branch of physical therapy that focuses on the unique needs of infants and children.', '/services/pediatric-physiotherapy/' ],
-	[ 'Home Physiotherapy', 'Mobile Recovery', 'We specializes in providing home physiotherapy that helps you regain your strength, mobility & recover in the comfort & convenience of your own home.', '/services/physiotherapy-at-home-near-you-bangalore/' ],
+	[ 'Orthopaedic Rehabilitation', 'Physiotherapy concerned with the treatment of injuries or disorders of the skeletal system and associated muscles, joints and ligaments.', '/services/orthopedic-physiotherapy-bangalore/', 'Skeletal & Joint', 'bone', 'KneeJointDiagram' ],
+	[ 'Neurological Care', "Physiotherapy concerned with the treatment of patients with neurological conditions such as stroke, spinal cord injury, traumatic brain injury and Parkinson's disease.", '/services/neurological-physiotherapy/', 'Nerve & Cognitive', 'brain-circuit', 'NeuronDiagram' ],
+	[ 'Sports & Injury Rehab', 'Physiotherapy that focuses on the prevention, treatment, and rehabilitation of injuries related to sports and exercise.', '/services/sports-physiotherapy/', 'Athletic Progression', 'activity', 'GaitDiagram' ],
+	[ 'Pediatric Care', 'Pediatric Physiotherapy is a specialized branch of physical therapy that focuses on the unique needs of infants and children.', '/services/pediatric-physiotherapy/', 'Developmental', 'baby', 'MotorMilestonesDiagram' ],
+	[ 'Home Physiotherapy', 'We specializes in providing home physiotherapy that helps you regain your strength, mobility & recover in the comfort & convenience of your own home.', '/services/physiotherapy-at-home-near-you-bangalore/', 'Mobile Recovery', 'map-pin', 'HomeRouteDiagram' ],
 ];
+$wave  = [ 0, 2, 1, 2, 3 ];
+$ease  = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
+$fade  = "transition-[opacity,transform,color,background-color] duration-700 {$ease} motion-reduce:transition-none";
+$on    = 'group-data-[on]/c:';
+$shell = 'group group/c relative isolate flex flex-col overflow-hidden rounded-3xl p-7 sm:p-8 min-h-[260px] md:basis-0 md:min-w-0 grow data-[on]:grow-[2] '
+	. "transition-[flex-grow,translate,border-color,box-shadow] duration-700 {$ease} hover:-translate-y-1 focus-visible:-translate-y-1 motion-reduce:transition-none "
+	. 'bg-white/92 border border-[#0B1B3A]/8 shadow-sm hover:border-[#7FB2FF]/60 '
+	. 'data-[on]:border-[#7FB2FF]/45 data-[on]:shadow-[0_26px_60px_-26px_rgba(15,82,186,0.6)] hh-spot';
 ?>
-<section id="services" class="hh-wrap pb-20" aria-labelledby="ss-title">
-	<h2 id="ss-title" class="hh-h2 mb-10">Physiotherapy services in Bangalore</h2>
-	<ul class="flex flex-col gap-4">
-		<?php foreach ( $services as $i => [ $title, $tag, $body, $href ] ) : ?>
-			<li><a class="group grid gap-3 rounded-[1.75rem] border border-border-subtle bg-white/85 p-6 transition-colors hover:border-primary-container sm:grid-cols-12 sm:items-center sm:p-8" href="<?php echo hh_url( $href ); ?>">
-				<span class="text-[13px] font-bold text-primary-container sm:col-span-1"><?php printf( '%02d', $i + 1 ); ?></span>
-				<span class="sm:col-span-4"><span class="block font-serif text-[26px] leading-tight group-hover:text-primary-container"><?php echo esc_html( $title ); ?></span><span class="mt-1 block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-text-muted"><?php echo esc_html( $tag ); ?></span></span>
-				<span class="text-[15.5px] leading-relaxed text-text-muted sm:col-span-6"><?php echo esc_html( $body ); ?></span>
-				<span aria-hidden="true" class="hidden text-right text-[22px] text-primary-container sm:col-span-1 sm:block">→</span>
-			</a></li>
-		<?php endforeach; ?>
-	</ul>
-	<p class="mt-8"><a class="hh-btn-ghost" href="<?php echo hh_url( '/services/' ); ?>">All services →</a></p>
+<section id="services" aria-labelledby="ss-title" class="relative overflow-hidden scroll-mt-28 py-20 sm:py-28">
+	<div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+		<h2 id="ss-title" class="font-serif text-[clamp(2.25rem,4.5vw,3.75rem)] leading-tight text-[#0F2A5C] mb-12">Physiotherapy services in Bangalore</h2>
+
+		<div data-bento class="flex flex-col gap-4">
+			<?php foreach ( [ [ 0, 1 ], [ 2, 3, 4 ] ] as $r => $row ) : ?>
+				<div class="flex flex-col gap-4 md:flex-row <?php echo $r ? 'md:h-[340px]' : 'md:h-[380px]'; ?>">
+					<?php foreach ( $row as $i ) : [ $title, $body, $href, $tag, $icon, $diagram ] = $services[ $i ]; $ortho = 0 === $i; ?>
+						<a href="<?php echo esc_url( home_url( $href ) ); ?>"<?php echo $ortho ? ' data-on' : ''; ?> data-bento-card class="hh-reveal <?php echo $shell; ?>" style="transition-delay:<?php echo $wave[ $i ] * 120; ?>ms">
+							<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(140deg,#1D57BE_0%,#1849A3_50%,#123A84_100%)] <?php echo $fade; ?> opacity-0 <?php echo $on; ?>opacity-100"></span>
+							<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_22%,rgba(127,178,255,0.28),transparent_55%)] <?php echo $fade; ?> opacity-0 <?php echo $on; ?>opacity-100"></span>
+							<?php if ( $ortho ) : ?>
+								<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/knee-joint.webp' ); ?>" alt="" aria-hidden="true" width="800" height="800" loading="lazy" decoding="async" class="pointer-events-none absolute -z-10 right-0 top-0 h-32 w-32 sm:right-2 sm:top-1/2 sm:-translate-y-1/2 sm:h-72 sm:w-72 lg:h-80 lg:w-80 object-contain [mask-image:linear-gradient(to_bottom,transparent_0%,#000_24%,#000_76%,transparent_100%)] <?php echo $fade; ?> opacity-0 <?php echo $on; ?>opacity-100">
+							<?php endif; ?>
+							<?php
+							$dg_cls = "pointer-events-none absolute -z-10 right-3 top-3 w-20 h-20 sm:w-[104px] sm:h-[104px] origin-top-right {$fade} md:hidden xl:block opacity-80 text-[#1E4E9C] "
+								. ( $ortho ? "{$on}opacity-0" : "{$on}md:block {$on}scale-[1.5] {$on}text-[#7FB2FF] {$on}opacity-90" );
+							echo str_replace( '__CLS__', esc_attr( $dg_cls ), $diagrams[ $diagram ] );
+							?>
+
+							<span class="relative inline-flex items-center gap-1.5 self-start rounded-full px-3.5 py-1.5 font-mono text-[11.5px] font-semibold uppercase tracking-[0.12em] <?php echo $fade; ?> bg-[#E3ECFA] text-[#0B1B3A] ring-1 ring-[#0F2A5C]/15 <?php echo "{$on}bg-white/15 {$on}text-white {$on}ring-white/30"; ?>">
+								<span aria-hidden="true">✦</span>
+								<?php echo hh_lucide( $icon, 'w-4 h-4' ); ?>
+								<?php echo esc_html( $tag ); ?>
+							</span>
+
+							<div class="relative mt-auto pt-10">
+								<h3 class="overflow-hidden pb-[0.08em] font-serif text-[clamp(1.5rem,1.9vw,2rem)] leading-[1.1] tracking-[-0.01em] md:w-[13.5rem] <?php echo $fade; ?> text-[#0F2A5C] <?php echo $on; ?>text-white">
+									<span class="block"><?php echo esc_html( $title ); ?></span>
+								</h3>
+								<p class="mt-3 text-[15.5px] leading-relaxed md:w-[25rem] md:max-w-none <?php echo $fade; ?> text-[#2F3A4E] md:opacity-0 md:duration-200 <?php echo "{$on}text-white/85 {$on}md:opacity-100 {$on}md:delay-200 {$on}md:duration-700"; ?>"><?php echo esc_html( $body ); ?></p>
+							</div>
+
+							<div class="relative mt-6 flex items-center justify-end gap-3 font-mono text-[16px] font-semibold tracking-[0.06em] <?php echo $fade; ?> text-[#7A8499] <?php echo $on; ?>text-white/75">
+								<span class="tabular-nums"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
+								<span aria-hidden="true" class="h-px bg-current opacity-35 transition-[width] duration-500 w-8 group-hover:w-12 <?php echo $on; ?>w-12"></span>
+								<?php echo hh_lucide( 'arrow-up-right', 'w-5 h-5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' ); ?>
+							</div>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			<?php endforeach; ?>
+		</div>
+	</div>
 </section>

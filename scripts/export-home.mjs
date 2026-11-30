@@ -12,7 +12,7 @@ const ts = readFileSync(join(root, 'design/ai-studio/src/data/clinicData.ts'), '
 const tmp = join(root, '.local', 'clinicData.mjs');
 writeFileSync(tmp, transformSync(ts, { loader: 'ts', format: 'esm' }).code);
 const d = await import(pathToFileURL(tmp).href);
-const out = { faqs: d.FAQS, regions: d.SYMPTOM_REGIONS, services: d.SERVICES, clinics: d.CLINIC_LOCATIONS, testimonials: d.HH_TESTIMONIALS, team: d.HH_TEAM, conditions: d.CONDITIONS };
+const out = { faqs: d.FAQS, regions: d.SYMPTOM_REGIONS, services: d.SERVICES, clinics: d.CLINIC_LOCATIONS, testimonials: d.HH_TESTIMONIALS, team: d.HH_TEAM, conditions: d.CONDITIONS, stiffness: d.MUSCLE_STIFFNESS };
 writeFileSync(join(root, 'wp-theme/healing-hands/inc/home.json'), JSON.stringify(out));
 console.log(Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v?.length])));
 
@@ -45,3 +45,14 @@ for (const n of used) {
 }
 writeFileSync(join(root, 'wp-theme/healing-hands/inc/icons.json'), JSON.stringify(icons));
 console.log('nav groups', nav.NAV_GROUPS.length, 'icons', Object.keys(icons).length);
+
+// Service diagrams (ServiceDiagrams.tsx) rendered once to static SVG → inc/diagrams.json (className slot: __CLS__)
+const { buildSync } = await import('../design/ai-studio/node_modules/esbuild/lib/main.js');
+const dgOut = join(root, '.local', 'diagrams.mjs');
+buildSync({ entryPoints: [join(root, 'design/ai-studio/src/components/ServiceDiagrams.tsx')], bundle: true, format: 'esm', platform: 'node', jsx: 'automatic', outfile: dgOut, nodePaths: [join(root, 'design/ai-studio/node_modules')] });
+const React = (await import(pathToFileURL(join(root, 'design/ai-studio/node_modules/react/index.js')).href)).default;
+const { renderToStaticMarkup } = (await import(pathToFileURL(join(root, 'design/ai-studio/node_modules/react-dom/server.node.js')).href)).default;
+const dg = await import(pathToFileURL(dgOut).href);
+const diagrams = Object.fromEntries(Object.entries(dg).map(([k, C]) => [k, renderToStaticMarkup(React.createElement(C, { className: '__CLS__' }))]));
+writeFileSync(join(root, 'wp-theme/healing-hands/inc/diagrams.json'), JSON.stringify(diagrams));
+console.log('diagrams', Object.keys(diagrams).join(' '));

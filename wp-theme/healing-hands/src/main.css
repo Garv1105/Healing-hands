@@ -202,3 +202,13 @@
 [data-ripple]:not(.is-live) [data-ripple-stage] > .absolute.z-10 { position: relative; }
 [data-ripple]:not(.is-live) [data-act] { position: relative; opacity: 1; translate: none; padding-block: 2.5rem; }
 [data-ripple]:not(.is-live) [data-step] { color: #FBF9F5; }
+
+/* Clinics (home/clinics.php): stacked by default; pinned card stack when main.js marks [data-clinics] .is-live. */
+[data-clinics]:not(.is-live) [data-clinics-index] { display: none; }
+[data-clinics].is-live [data-clinics-track] { height: 300vh; }
+[data-clinics].is-live [data-clinics-stage] { position: sticky; top: 0; height: 100svh; padding: 6rem 0 2rem; }
+[data-clinics].is-live [data-clinics-grid] { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2.5rem; height: 100%; }
+[data-clinics].is-live [data-clinics-rail] { grid-column: span 4; padding-block: 1rem; }
+[data-clinics].is-live [data-clinics-stack] { grid-column: span 8; position: relative; height: 100%; display: block; }
+[data-clinics].is-live [data-clinic-layer] { position: absolute; inset: 0; opacity: 1; transform: none; transition: none; }
+[data-clinics].is-live [data-clinic-photo] { min-height: 0; }

@@ -230,3 +230,140 @@ if (para.length && matchMedia('(min-width: 768px) and (prefers-reduced-motion: n
   };
   addEventListener('scroll', () => { if (!pt) { pt = true; requestAnimationFrame(move); } }, { passive: true });
 }
+
+// Symptom explorer (home/symptoms.php, from the draft SymptomExplorer): picking a condition shows its region's panel,
+// presses its chip and shows its card. Region buttons pick the region's main condition. window.hhPick is for the 3D map.
+document.querySelectorAll('[data-sx]').forEach((root) => {
+  const regionOf = {};
+  root.querySelectorAll('[data-region-panel]').forEach((p) => p.querySelectorAll('[data-pick]').forEach((b) => { regionOf[b.dataset.pick] = p.dataset.regionPanel; }));
+  const pick = (id) => {
+    const region = regionOf[id];
+    if (!region) return;
+    root.querySelectorAll('[data-region-panel]').forEach((p) => { p.hidden = p.dataset.regionPanel !== region; });
+    root.querySelectorAll('[data-region-btn]').forEach((b) => b.setAttribute('aria-selected', b.dataset.regionBtn === region));
+    root.querySelectorAll('[data-region-panel] [data-pick]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pick === id));
+    root.querySelectorAll('[data-cond-card]').forEach((c) => { c.hidden = c.dataset.condCard !== id; });
+    root.dispatchEvent(new CustomEvent('hh:pick', { detail: id }));
+  };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) pick(b.dataset.pick); });
+  window.hhPick = pick;
+});
+
+// Therapy stack (home/therapies.php, from the draft TherapyStack): while the next sticky card travels from this card's
+// bottom edge up to its own sticky spot (96px), this card scales back and its frosted shade fades in.
+document.querySelectorAll('[data-stack]').forEach((root) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...root.querySelectorAll('[data-stack-card]')];
+  let ticking = false;
+  const draw = () => {
+    ticking = false;
+    const desktop = innerWidth >= 768;
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      const start = 96 + card.offsetHeight, top = next.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (start - top) / (start - 96)));
+      card.style.transform = `scale(${1 - p * (desktop ? 0.1 : 0.05)})`;
+      card.querySelector('[data-stack-shade]').style.opacity = p * (desktop ? 1 : 0.7);
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+  draw();
+});
+
+// Services bento (home/services.php, from the draft SpecializedServices): the hovered/focused card is active
+// (data-on); Orthopaedic when the pointer leaves. The cursor position feeds the .hh-spot light (--mx/--my).
+document.querySelectorAll('[data-bento]').forEach((root) => {
+  const cards = [...root.querySelectorAll('[data-bento-card]')];
+  const set = (c) => cards.forEach((x) => x.toggleAttribute('data-on', x === c));
+  cards.forEach((c) => {
+    c.addEventListener('pointerenter', () => set(c));
+    c.addEventListener('focus', () => set(c));
+    c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`); });
+  });
+  root.addEventListener('pointerleave', () => set(cards[0]));
+});
+
+// Clinics (home/clinics.php, from the draft ClinicLocations): on desktop with room and motion allowed the section pins
+// and each branch card rises over the last, which recedes (scale .94, lift 3%, dim .38), holding still between.
+document.querySelectorAll('[data-clinics]').forEach((root) => {
+  if (!matchMedia('(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)').matches) return;
+  root.classList.add('is-live');
+  const track = root.querySelector('[data-clinics-track]');
+  const layers = [...root.querySelectorAll('[data-clinic-layer]')];
+  const btns = [...root.querySelectorAll('[data-clinic-go]')];
+  const N = layers.length, seg = 1 / (N - 1), HOLD = 0.18;
+  const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+  const span = (v, a, b) => ease((v - a) / (b - a));
+  let ticking = false;
+  const draw = () => {
+    ticking = false;
+    const r = track.getBoundingClientRect();
+    const v = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    layers.forEach((el, i) => {
+      const y = i === 0 ? 0 : 108 * (1 - span(v, (i - 1) * seg, i * seg - seg * HOLD));
+      const out = i === N - 1 ? 0 : span(v, i * seg, (i + 1) * seg - seg * HOLD);
+      el.style.transform = `translateY(${y}%) scale(${1 - 0.06 * out})`;
+      el.querySelector('[data-clinic-lift]').style.transform = `translateY(${-3 * out}%)`;
+      el.querySelector('[data-clinic-dim]').style.opacity = 0.38 * out;
+    });
+    const active = Math.min(N - 1, Math.round(v * (N - 1)));
+    btns.forEach((b, i) => (i === active ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+  };
+  btns.forEach((b, i) => b.addEventListener('click', () => {
+    const top = track.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (track.offsetHeight - innerHeight) * (i / (N - 1)), behavior: 'smooth' });
+  }));
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+  draw();
+});
+
+// Team grid (home/team.php, from the draft TeamGrid): the highlighted doctor follows hover and focus.
+document.querySelectorAll('[data-team]').forEach((ul) => {
+  const items = [...ul.children];
+  const set = (li) => items.forEach((x) => x.toggleAttribute('data-on', x === li));
+  items.forEach((li) => { li.addEventListener('mouseenter', () => set(li)); li.addEventListener('focus', () => set(li)); });
+});
+
+// Testimonials (home/team.php, from the draft Testimonials): one sliding row; the centre card is active, its two
+// neighbours show at 0.9 / 65%. Quotes clamp to 4 lines with "Read full review" where text is actually cut off.
+document.querySelectorAll('[data-testi]').forEach((root) => {
+  const cards = [...root.querySelectorAll('[data-testi-card]')];
+  const dots = [...root.querySelectorAll('[data-testi-dot]')];
+  const n = cards.length;
+  let active = 1, open = false;
+  const lines4 = (c) => Math.round((parseFloat(getComputedStyle(c.querySelector('blockquote')).lineHeight) || 27) * 4);
+  const render = () => {
+    cards.forEach((c, i) => {
+      let d = i - active;
+      if (d > n / 2) d -= n;
+      if (d <= -n / 2) d += n;
+      const on = d === 0, near = Math.abs(d) === 1;
+      c.style.transform = `translateX(calc(${d} * var(--step))) scale(${on ? 1.05 : 0.9})`;
+      c.style.opacity = on ? 1 : near ? 0.65 : 0;
+      c.style.zIndex = on ? 20 : near ? 10 : 0;
+      c.toggleAttribute('data-on', on);
+      c.toggleAttribute('data-near', near);
+      c.setAttribute('aria-hidden', !on);
+      const wrap = c.querySelector('[data-testi-wrap]'), q = wrap.firstElementChild, more = c.querySelector('[data-testi-more]');
+      const full = q.scrollHeight, short = lines4(c), clipped = full > short + 1;
+      const isOpen = on && open;
+      wrap.style.height = clipped ? `${isOpen ? full : short}px` : '';
+      wrap.classList.toggle('is-faded', clipped && !isOpen);
+      more.hidden = !(on && clipped);
+      more.textContent = isOpen ? 'Show less' : 'Read full review';
+      more.setAttribute('aria-expanded', isOpen);
+    });
+    dots.forEach((b, i) => b.setAttribute('aria-current', i === active));
+  };
+  const go = (i) => { open = false; active = ((i % n) + n) % n; render(); };
+  cards.forEach((c, i) => c.addEventListener('click', (e) => {
+    if (e.target.closest('[data-testi-more]')) { open = !open; render(); return; }
+    if (c.hasAttribute('data-near')) go(i);
+  }));
+  root.querySelectorAll('[data-testi-step]').forEach((b) => b.addEventListener('click', () => go(active + +b.dataset.testiStep)));
+  dots.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  render();
+  document.fonts?.ready.then(render);
+  addEventListener('resize', render);
+});
