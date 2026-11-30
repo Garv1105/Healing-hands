@@ -27,7 +27,7 @@ $alt    = $hero ? ( $hero['alt'] ?: hh_h1() ) : '';
 		</div>
 	<?php endif; ?>
 <?php else : ?>
-	<section class="hh-wrap grid items-center gap-12 pt-14 pb-20 lg:grid-cols-12 lg:pt-20">
+	<section class="hh-wrap grid items-center gap-12 overflow-x-clip pt-14 pb-20 lg:grid-cols-12 lg:pt-20">
 		<div class="hh-enter lg:col-span-7">
 			<?php echo hh_crumbs( $parent ); ?>
 			<?php if ( ! empty( $args['eyebrow'] ) ) : ?><p class="hh-eyebrow mb-5"><?php echo esc_html( $args['eyebrow'] ); ?></p><?php endif; ?>
