@@ -2,7 +2,7 @@
 // Static copy of the LOCAL WordPress site (http://localhost:8080) for a shareable preview.
 // Every page from the draft's site index + home, plus every local asset they (and their CSS) reference.
 // Absolute localhost URLs become root-relative. Pages get noindex; robots.txt blocks crawlers (no duplicate content).
-import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 const BASE = 'http://localhost:8080';
 const out = process.argv[2];
@@ -43,6 +43,8 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: 4 }, worker));
 console.log('pages', pages.length - failed.length, 'failed', failed.length);
+// desktop 3D (assets/js/main.js imports these at runtime, so no page references them)
+for (const d of ['assets/js/3d', 'assets/3d']) for (const f of readdirSync(join(root, 'wp-theme/healing-hands', d))) assets.add(`/wp-content/themes/healing-hands/${d}/${f}`);
 // assets (CSS adds fonts/images found inside it)
 const queue = [...assets];
 while (queue.length) {
