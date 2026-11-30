@@ -19,6 +19,15 @@ function hh_related( ?string $path = null ): array {
 	return $data[ $path ?? hh_path() ] ?? [ 'reviews' => [], 'posts' => [] ];
 }
 
+/** The post's topic hub ['url', 'label'] or null (inc/hubs.json, made by scripts/export-hubs.mjs from the SEO audit's cluster plan). */
+function hh_hub( ?string $path = null ): ?array {
+	static $data = null;
+	if ( null === $data ) {
+		$data = json_decode( (string) file_get_contents( __DIR__ . '/hubs.json' ), true ) ?: [];
+	}
+	return $data[ $path ?? hh_path() ] ?? null;
+}
+
 /**
  * The page content (after the_content filters), split for the templates:
  * hero = first <figure class="hh-hero-img"> (src, alt), lede = first paragraph before any heading,

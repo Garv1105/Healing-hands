@@ -10,6 +10,21 @@ $conds   = $d['conditions'];
 $start   = 'back-pain';
 $active  = array_values( array_filter( $conds, fn( $c ) => $c['id'] === $start ) )[0] ?? $conds[0];
 $mst     = $d['stiffness'];
+// "Often treated with" names → their pages: crawlable links from the map to the money pages (SEO audit: geo.md fix 4, cluster.md CA-1)
+$svc_url = [
+	'Neurological Physiotherapy'         => '/services/neurological-physiotherapy/',
+	'Orthopaedic Physiotherapy'          => '/services/orthopedic-physiotherapy-bangalore/',
+	'Manual Therapy'                     => '/therapies/manual-therapy/',
+	'Posture Correction'                 => '/services/ergonomics-posture-correction/',
+	'Ergonomics & Posture Correction'    => '/services/ergonomics-posture-correction/',
+	'Therapeutic Exercise'               => '/therapies/therapeutic-exercise/',
+	'Dry Needling'                       => '/therapies/dry-needling-therapy/',
+	'Pain Management'                    => '/services/pain-management/',
+	'Strength & Conditioning'            => '/services/strength-and-conditioning/',
+	'Pre & Post Surgical Rehabilitation' => '/services/pre-post-surgical-rehabilitation/',
+	'Sports Physiotherapy'               => '/services/sports-physiotherapy/',
+	'Kinesiology Taping'                 => '/therapies/kinesiology-taping/',
+];
 ?>
 <section id="symptoms" data-sx class="scroll-mt-28 py-18 sm:py-24 border-y border-white/5">
 	<div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -42,7 +57,7 @@ $mst     = $d['stiffness'];
 				<p class="mt-4 text-[12px] leading-[1.55] text-[#55627A]">
 					<strong class="font-semibold text-[#0E1A2B]"><?php echo esc_html( $mst['label'] ); ?>:</strong>
 					<?php echo esc_html( $mst['text'] ); ?>
-					<a href="<?php echo esc_url( hh_fix_url( $mst['url'] ) ); ?>" class="font-semibold text-[#2F6BD1] hover:underline whitespace-nowrap">Know More</a>
+					<a href="<?php echo esc_url( hh_fix_url( $mst['url'] ) ); ?>" class="font-semibold text-[#2F6BD1] hover:underline">Read our muscle stiffness guide</a>
 				</p>
 			</div>
 
@@ -67,7 +82,7 @@ $mst     = $d['stiffness'];
 									<div data-cond-card="<?php echo esc_attr( $c['id'] ); ?>"<?php echo $c['id'] === $active['id'] ? '' : ' hidden'; ?> class="rounded-2xl bg-[#FBF9F5] border border-[#E5E1D8] p-5">
 										<p class="text-[14px] font-semibold text-[#0E1A2B]"><?php echo esc_html( $c['label'] ); ?></p>
 										<p class="mt-1.5 text-[14px] leading-[1.6] text-[#55627A]"><?php echo esc_html( $c['original']['text'] ); ?></p>
-										<a href="<?php echo esc_url( hh_fix_url( $c['original']['url'] ) ); ?>" class="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[#2F6BD1] hover:underline">Know More <?php echo hh_lucide( 'arrow-up-right', 'w-3.5 h-3.5' ); ?></a>
+										<a href="<?php echo esc_url( hh_fix_url( $c['original']['url'] ) ); ?>" class="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[#2F6BD1] hover:underline">Read our <?php echo esc_html( strtolower( $c['label'] ) ); ?> guide <?php echo hh_lucide( 'arrow-up-right', 'w-3.5 h-3.5' ); ?></a>
 									</div>
 								<?php endforeach; ?>
 							</div>
@@ -95,7 +110,7 @@ $mst     = $d['stiffness'];
 						<div class="mt-8 pt-6 border-t border-[#E5E1D8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 							<div class="text-[13px] text-[#55627A]">
 								<span>Often treated with: </span>
-								<strong class="font-semibold text-[#0E1A2B]"><?php echo esc_html( $r['recommendedServiceName'] ); ?></strong>
+								<?php echo implode( ' · ', array_map( fn( $n ) => isset( $svc_url[ $n ] ) ? '<a href="' . esc_url( home_url( $svc_url[ $n ] ) ) . '" class="font-semibold text-[#0E1A2B] underline decoration-[#4F79B8]/40 underline-offset-2 hover:text-[#0F52BA]">' . esc_html( $n ) . '</a>' : '<strong class="font-semibold text-[#0E1A2B]">' . esc_html( $n ) . '</strong>', explode( ' · ', $r['recommendedServiceName'] ) ) ); ?>
 							</div>
 							<a href="#book" class="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0F52BA] text-[#FBF9F5] px-6 py-3 text-[13px] font-semibold whitespace-nowrap shrink-0 hover:bg-[#0C4499] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer">
 								<span>Book <?php echo esc_html( $r['shortLabel'] ); ?> Assessment</span>

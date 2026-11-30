@@ -95,6 +95,12 @@ Read this first when continuing. It records everything done so far and everythin
 - Blog posts done (6): stages-of-osteoarthritis, world-arthritis-day-2021, 5-tips-for-bike-riders, 3-best-ways-to-prevent-lower-back-pain, 8-tips-to-sleep-better-at-night, harmful-effects-of-cold-drinks. The user asked for 5-6 only for now; 58 left in the table below.
 - Still waiting from the clinic: the clinician-wise list (qualifications + branch), verified Google rating/review count, patient count.
 
+## SEO-audit content round (30 Nov, later): done, committed, NOT pushed to local WP yet
+- Copy files: 4 symptom pages treatment-first + Bangalore H1s; 10 therapy pages get "Where it fits" links; About gets credentials + links; 19 blog posts rewritten or fixed (all 10 "keep-improve" posts plus 9 flagged ones). Details and every title/H1 change: diary entry "30 Nov 2026 (2)". Status per page: `docs/content/AUDIT.md`.
+- Theme: "Part of our guide to …" hub box on posts (`inc/hubs.json` from `node scripts/export-hubs.mjs`), tag chips removed from posts, homepage map links are descriptive and service names link to their pages.
+- New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
+- Next: `node scripts/wp-push.mjs` to load the new copy into the local WordPress copy, then the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
+
 ## To do next, in this order
 1. **Run the smoke test** (dev server on :3000: `cd design/ai-studio && npx vite --port=3000 --strictPort --host=0.0.0.0`, in the background):
    - Command: `MSYS_NO_PATHCONV=1 node scripts/smoke.mjs > <scratchpad>/smoke.log 2>&1; echo exit=$?`.

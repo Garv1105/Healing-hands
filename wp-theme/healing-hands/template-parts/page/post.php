@@ -1,11 +1,10 @@
 <?php
 /**
  * Blog post: the draft's PostPage (pages/templates-read.tsx): centred header (category chips, H1, byline with reading
- * time), wide photo, contents rail | 700px column (tags, newer/older) | "Need help with this?" card, then up to 2
+ * time), wide photo, contents rail | 700px column (hub box, newer/older; no tag links: tags are noindex per the SEO audit) | "Need help with this?" card, then up to 2
  * on-topic patient reviews and related posts (inc/related.json).
  */
 $cats    = get_the_category();
-$tags    = get_the_tags() ?: [];
 $content = apply_filters( 'the_content', get_the_content() );
 [ $content, $toc ] = hh_toc( $content );
 $minutes = max( 1, (int) round( str_word_count( wp_strip_all_tags( $content ) ) / 200 ) );
@@ -37,11 +36,11 @@ $older   = get_adjacent_post( false, '', true );
 		<aside class="hidden lg:col-span-3 lg:block"><div class="sticky top-28"><?php echo $toc; ?></div></aside>
 		<article class="mx-auto w-full max-w-[700px] lg:col-span-6">
 			<div class="hh-article"><?php echo $content; // filtered content ?></div>
-			<?php if ( $tags ) : ?>
-				<div class="mt-14 border-t hh-rule pt-8">
-					<p class="hh-eyebrow mb-4 !text-[#55627A]">Tags</p>
-					<ul class="flex flex-wrap gap-2"><?php foreach ( $tags as $t ) : ?><li><a href="<?php echo esc_url( get_term_link( $t ) ); ?>" class="hh-chip !min-h-8 text-[13px]"><?php echo esc_html( $t->name ); ?></a></li><?php endforeach; ?></ul>
-				</div>
+			<?php if ( $hub = hh_hub() ) : // spoke → hub link (SEO audit, cluster plan) ?>
+				<a href="<?php echo esc_url( home_url( $hub['url'] ) ); ?>" class="hh-card hh-card-link mt-12 flex items-center justify-between gap-4 p-5">
+					<span><span class="block text-[13px] font-semibold hh-muted">Part of our guide to</span><span class="mt-1 block font-serif text-[20px] leading-snug hh-ink"><?php echo esc_html( $hub['label'] ); ?></span></span>
+					<?php echo hh_lucide( 'arrow-right', 'h-5 w-5 shrink-0 text-[#0F52BA]' ); ?>
+				</a>
 			<?php endif; ?>
 			<nav aria-label="More posts" class="mt-10 grid gap-4 sm:grid-cols-2">
 				<?php if ( $newer ) : ?><a href="<?php echo esc_url( get_permalink( $newer ) ); ?>" class="hh-card hh-card-link p-5"><span class="flex items-center gap-1.5 text-[13px] font-semibold hh-muted"><?php echo hh_lucide( 'arrow-left', 'h-4 w-4' ); ?> Newer</span><span class="mt-2 block font-serif text-[18px] leading-snug hh-ink"><?php echo esc_html( get_the_title( $newer ) ); ?></span></a><?php endif; ?>
