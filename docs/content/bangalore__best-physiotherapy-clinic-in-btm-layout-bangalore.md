@@ -40,7 +40,8 @@ What to wear: comfortable clothes that let us see and move the area, such as sho
 The BTM Layout team, as listed on [our team page](https://hhphysio.com/our-team/), is below.
 - **Dr Anindya Deb**, Consultant Physiotherapist, BTM Layout Branch
 - **Dr Jane Caryn Lobo**, Consultant Physiotherapist, BTM Layout Branch
-Our founder, **Dr Vinayak Jyoti**, and our Chief Physiotherapist, **Dr Iba K**, lead the team across all three clinics. If you would prefer to see a female physiotherapist, mention it when you book.
+- **Dr Karthik Vasan**, Consultant Physiotherapist, BTM Layout Branch
+Our founder, **Dr Vinayak Jyoti**, and our Chief Physiotherapist, **Dr Iba K**, who consults at all three clinics, lead the team. If you would prefer to see a female physiotherapist, mention it when you book.
 ## How your recovery is planned
 Every plan moves through four phases. You move on only when you are ready, so you always know where you are and what comes next. [See the four phases in full](https://hhphysio.com/#phases).
 - **Settle**: calm the pain and keep you moving safely.

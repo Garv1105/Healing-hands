@@ -39,6 +39,7 @@ The JP Nagar team, as listed on [our team page](https://hhphysio.com/our-team/),
 - **Dr Vinayak Jyoti**, Founder and Director of Healing Hands Advanced Physiotherapy Clinic
 - **Dr Sreelakshmi Subash**, Consultant Physiotherapist, JP Nagar Branch
 - **Dr Divya Chandraprakash**, Consultant Physiotherapist, JP Nagar Branch
+- **Dr Iba K**, Chief Physiotherapist & Operations Manager, consults at all three clinics
 If you would prefer to see a female physiotherapist, mention it when you book.
 ## How your recovery is planned
 Every plan moves through four phases, and you move on only when you are ready. [See the four phases in full](https://hhphysio.com/#phases).

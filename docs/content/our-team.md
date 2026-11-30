@@ -21,6 +21,8 @@ Director of Healing Hands Advanced Physiotherapy Clinic
 
 Chief Physiotherapist & Operations Manager
 
+Consults at JP Nagar, Jayanagar and BTM Layout
+
 ![Dr Sreelakshmi Subash](https://hhphysio.com/wp-content/uploads/2025/08/Dr-Sreelakshmi-Subash.jpg)
 
 #### Dr Sreelakshmi Subash
@@ -39,12 +41,6 @@ Consultant Physiotherapist of JP Nagar Branch
 
 Consultant Physiotherapist of Jayanagar Branch
 
-![Dr KARTHIK VASAN](https://hhphysio.com/wp-content/uploads/2026/05/Dr.-KARTHIK-VASAN.webp)
-
-#### Dr KARTHIK VASAN
-
-Consultant Physiotherapist of Jayanagar Branch
-
 ![Dr Anindya Deb](https://hhphysio.com/wp-content/uploads/2025/03/Anindya-Deb-Consultant-Physiotherapist-JP-Nagar.webp)
 
 #### Dr Anindya Deb
@@ -57,17 +53,17 @@ Consultant Physiotherapist of BTM Layout Branch
 
 Consultant Physiotherapist of BTM Layout Branch
 
+![Dr KARTHIK VASAN](https://hhphysio.com/wp-content/uploads/2026/05/Dr.-KARTHIK-VASAN.webp)
+
+#### Dr KARTHIK VASAN
+
+Consultant Physiotherapist of BTM Layout Branch
+
 ![Dr Mitali Baruah](https://hhphysio.com/wp-content/uploads/2026/05/Dr-Mitali-Baruah.webp)
 
 #### Dr Mitali Baruah
 
 Consultant Physiotherapist of Jayanagar Branch
-
-![Dr Paul Vimalraj](https://hhphysio.com/wp-content/uploads/2025/03/Dr-Paul-Vimalraj-Homecare-Physio.webp)
-
-#### Dr Paul Vimalraj
-
-Home Care Physiotherapist - Bangalore
 
 ![Dr Baijnath Agrawal - Consultant Physician](https://hhphysio.com/wp-content/uploads/2021/11/Dr-Baijnath-Agrawal.webp)
 

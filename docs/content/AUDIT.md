@@ -37,9 +37,9 @@ Legend: ✅ copy file written in `docs/content/` · ⏳ kept as is for now · �
 | `/about-us/` | page | ✅ | |
 | `/advanced-physiotherapy-pain-relief-wellness/` | post | ✅ | |
 | `/bangalore/` | hub | ✅ | |
-| `/bangalore/best-physiotherapy-clinic-in-btm-layout-bangalore/` | branch | ✅ | |
-| `/bangalore/best-physiotherapy-clinic-in-jayanagar-bangalore/` | branch | ✅ | |
-| `/bangalore/best-physiotherapy-clinic-in-jp-nagar-bangalore/` | branch | ✅ | |
+| `/bangalore/best-physiotherapy-clinic-in-btm-layout-bangalore/` | branch | ✅ | 30 Nov: Dr Karthik Vasan added (moved from Jayanagar); Dr Iba consults at all 3 |
+| `/bangalore/best-physiotherapy-clinic-in-jayanagar-bangalore/` | branch | ✅ | 30 Nov: Dr Karthik Vasan moved to BTM; Dr Iba consults at all 3 |
+| `/bangalore/best-physiotherapy-clinic-in-jp-nagar-bangalore/` | branch | ✅ | 30 Nov: Dr Iba added to the list (consults at all 3) |
 | `/best-exercises-for-sciatica-pain-relief/` | post | ✅ | |
 | `/best-ways-to-remember-your-physiotherapy-exercise-routine/` | post | ✅ | |
 | `/book-appointment/` | page | ✅ | |
@@ -56,7 +56,7 @@ Legend: ✅ copy file written in `docs/content/` · ⏳ kept as is for now · �
 | `/importance-of-good-posture/` | post | ✅ | |
 | `/knee-pain-physiotherapy/` | page | ✅ | |
 | `/national-doctors-day-2021-history-and-significance/` | post | ✅ | |
-| `/our-team/` | page | ✅ | |
+| `/our-team/` | page | ✅ | 30 Nov: Karthik → BTM, Iba at all 3 branches (the filter shows her under each), Paul removed |
 | `/physiotherapy-can-prevent-surgery/` | post | ✅ | |
 | `/privacy-policy/` | page | ✅ | |
 | `/services/` | hub | ✅ | |
@@ -145,3 +145,8 @@ Legend: ✅ copy file written in `docs/content/` · ⏳ kept as is for now · �
 | `/why-you-should-exercise-daily/` | post | ⏳ | "keep": unchanged; linked to its hub by the theme box; clinician review still open |
 | `/world-osteoporosis-day-causes-prevention-physiotherapy-treatment/` | post | ⏳ | "keep": unchanged; linked to its hub by the theme box; clinician review still open |
 | `/blog/`, `/blog/page/N/`, 5 category archives, 8 legacy 301 URLs | archive / redirect | ➖ | Nothing to edit |
+
+## Clinic's website updates (30 Nov 2026)
+Done on the local copy, logged in `REDESIGN-DIARY.md` "30 Nov 2026 (3)": doctor and branch changes (rows above), homepage "Treatments we use" in 4 category cards, homepage services in the clinic's order (8), Services menu in 5 groups + Home Care, Symptoms menu with 12 items + "Book an assessment".
+
+**Still to write (no page yet; the menu points at the closest existing page):** symptom pages for Shoulder Pain, Hip Pain, Ankle and Foot Pain, Muscle/Joint/Sports Injuries, Post-Surgery Pain and Stiffness, Numbness/Tingling/Weakness, Balance and Walking Difficulties, Posture-Related Pain, Work-Related Pain and Strain; a Preventive Physiotherapy service page.

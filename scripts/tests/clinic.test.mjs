@@ -27,5 +27,5 @@ test('FAQ page: at least 20 accordion questions and a search box', async () => {
 
 test('team page lists the roster names word for word', async () => {
   const text = parse(await raw('/our-team/')).textContent;
-  for (const n of ['Dr Vinayak Jyoti', 'Dr Sreelakshmi Subash', 'Dr Anindya Deb', 'Dr Mitali Baruah', 'Dr Jane Caryn Lobo', 'Dr Paul Vimalraj', 'Dr Baijnath Agrawal']) assert.ok(text.includes(n), n);
+  for (const n of ['Dr Vinayak Jyoti', 'Dr Sreelakshmi Subash', 'Dr Anindya Deb', 'Dr Mitali Baruah', 'Dr Jane Caryn Lobo', 'Dr KARTHIK VASAN', 'Dr Baijnath Agrawal']) assert.ok(text.includes(n), n);
 });

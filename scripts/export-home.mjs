@@ -34,6 +34,8 @@ for (const dir of ['components', 'pages']) {
     if (m) m[1].split(',').map((s) => s.trim().split(/\s+as\s+/)[0]).filter(Boolean).forEach((n) => n !== 'type' && used.add(n));
   }
 }
+// icons used only by the PHP templates (homepage treatments + services, 30 Nov 2026)
+['Hand', 'Dumbbell', 'Sparkles', 'Zap', 'HeartPulse', 'PersonStanding', 'Armchair', 'Shield'].forEach((n) => used.add(n));
 const icons = {};
 for (const n of used) {
   const kebab = n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Za-z])(\d)/g, '$1-$2').toLowerCase();

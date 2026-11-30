@@ -118,20 +118,19 @@ function hh_why_us() {
 	];
 }
 
-/** "Our Team" (original homepage, same order, names, roles, photos and alt text). */
+/** "Our Team" (original homepage order). Client update 30 Nov 2026: Karthik → BTM, Iba at all 3 branches, Paul removed. */
 function hh_doctors() {
 	$u = '/wp-content/uploads/';
 	return [
 		[ 'Dr Vinayak Jyoti', '', $u . '2026/10/Dr-Vinayak-Jyoti-Director-of-Healing-Hands-Advanced-Physiotherapy-Clinic.jpg', 'Dr Vinayak Jyoti - Director of Healing Hands Advanced Physiotherapy Clinic' ],
-		[ 'Dr Iba K.', 'Chief Physiotherapist & Operations Manager', $u . '2025/08/WhatsAppImage2025-08-15at8.46.30AM-ezgif.com-resize.jpg', 'Dr Iba - Chief Physiotherapist & Operations Manager' ],
+		[ 'Dr Iba K.', 'Chief Physiotherapist & Operations Manager. Consults at JP Nagar, Jayanagar & BTM', $u . '2025/08/WhatsAppImage2025-08-15at8.46.30AM-ezgif.com-resize.jpg', 'Dr Iba - Chief Physiotherapist & Operations Manager' ],
 		[ 'Dr Sreelakshmi Subash', 'Consultant Physiotherapist - JP Nagar Branch', $u . '2025/08/Dr-Sreelakshmi-Subash.jpg', 'Dr Sreelakshmi Subash - Consultant Physiotherapist JP Nagar Branch' ],
 		[ 'Dr Divya Chandraprakash', 'Consultant Physiotherapist JP Nagar Branch', $u . '2025/11/DrDivyaChandraprakash-ezgif.com-resize.jpg', '' ],
 		[ 'Dr Anindya Deb', 'Consultant Physiotherapist - BTM Branch', $u . '2025/03/Anindya-Deb-Consultant-Physiotherapist-JP-Nagar.webp', 'Dr Anindya Deb - Consultant Physiotherapist BTM Branch' ],
 		[ 'Dr Mitali Baruah', 'Consultant Physiotherapist - Jayanagar Branch', $u . '2026/05/Dr-Mitali-Baruah.webp', 'Dr Mitali Baruah - Consultant Physiotherapist - Jayanagar Branch' ],
 		[ 'Dr Samhitha P S', 'Consultant Physiotherapist - Jayanagar Branch', $u . '2025/08/Dr-Samitha-P-S.webp', 'Dr Samitha P S - Consultant Physiotherapist Jayanagar' ],
-		[ 'Dr. KARTHIK VASAN', 'Consultant Physiotherapist - Jayanagar Branch', $u . '2026/05/Dr.-KARTHIK-VASAN.webp', '' ],
+		[ 'Dr. KARTHIK VASAN', 'Consultant Physiotherapist - BTM Branch', $u . '2026/05/Dr.-KARTHIK-VASAN.webp', '' ],
 		[ 'Dr. Jane Caryn Lobo', 'Consultant Physiotherapist - BTM Branch', $u . '2026/05/Dr.-Jane-Caryn-Lobo.webp', 'Dr. Jane Caryn Lobo - Consultant Physiotherapist - BTM Branch' ],
-		[ 'Dr Paul Vimalraj', 'Home Care Physiotherapist - Bangalore', $u . '2025/03/Dr-Paul-Vimalraj-Homecare-Physio.webp', 'Dr Paul Vimalraj, Home Care Physiotherapist - Healing Hands Home Care, Bangalore' ],
 		[ 'Dr Baijnath Agrawal', 'Consultant Physician (Ayur). Ex Medical Officer RKMTBS, Ranchi', $u . '2021/11/Dr-Baijnath-Agrawal.webp', 'Dr Baijnath Agrawal - Consultant Physician (Ayur)' ],
 	];
 }

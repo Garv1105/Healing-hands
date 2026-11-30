@@ -38,9 +38,8 @@ What to wear: loose, comfortable clothes, such as shorts for knee and hip proble
 ## Who you'll see at Jayanagar
 The Jayanagar team, as listed on [our team page](https://hhphysio.com/our-team/), is below.
 - **Dr Samhitha P S**, Consultant Physiotherapist, Jayanagar Branch
-- **Dr Karthik Vasan**, Consultant Physiotherapist, Jayanagar Branch
 - **Dr Mitali Baruah**, Consultant Physiotherapist, Jayanagar Branch
-Our founder, **Dr Vinayak Jyoti**, and our Chief Physiotherapist, **Dr Iba K**, lead the team across all three clinics. If you would prefer to see a female physiotherapist, mention it when you book.
+Our founder, **Dr Vinayak Jyoti**, and our Chief Physiotherapist, **Dr Iba K**, who consults at all three clinics, lead the team. If you would prefer to see a female physiotherapist, mention it when you book.
 ## How your recovery is planned
 Every plan moves through four phases, and you move on only when you are ready. [See the four phases in full](https://hhphysio.com/#phases).
 - **Settle**: calm the pain and keep you moving safely.

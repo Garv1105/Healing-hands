@@ -397,7 +397,7 @@ document.querySelectorAll('[data-team-filter]').forEach((root) => {
   const chips = [...root.querySelectorAll('button[data-group]')];
   chips.forEach((c) => c.addEventListener('click', () => {
     chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
-    root.querySelectorAll('li[data-group]').forEach((li) => { li.hidden = c.dataset.group !== 'All' && li.dataset.group !== c.dataset.group; });
+    root.querySelectorAll('li[data-group]').forEach((li) => { li.hidden = c.dataset.group !== 'All' && !li.dataset.group.split('|').includes(c.dataset.group); });
   }));
 });
 

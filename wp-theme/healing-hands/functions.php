@@ -181,3 +181,28 @@ function hh_booking_attrs() {
 
 // Archive headings read "Back Pain", not "Category: Back Pain".
 add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+
+/**
+ * Security headers on every page WordPress serves (SEO audit 28 Nov: only upgrade-insecure-requests was set).
+ * HSTS starts short (5 min) and only over HTTPS; raise to max-age=31536000 a week after launch (diary, Part 4).
+ */
+add_action( 'send_headers', function () {
+	header_remove( 'X-Powered-By' );
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	header( 'X-Frame-Options: SAMEORIGIN' );
+	if ( is_ssl() ) {
+		header( 'Strict-Transport-Security: max-age=300' );
+	}
+} );
+
+/** Curated /llms.txt (theme file) instead of Yoast's auto one (5 pages, JP Nagar only). Turn Yoast's llms.txt off at launch. */
+add_action( 'init', function () {
+	if ( '/llms.txt' === strtok( $_SERVER['REQUEST_URI'] ?? '', '?' ) ) {
+		header_remove( 'X-Powered-By' );
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Content-Type-Options: nosniff' );
+		readfile( __DIR__ . '/llms.txt' );
+		exit;
+	}
+}, 0 );

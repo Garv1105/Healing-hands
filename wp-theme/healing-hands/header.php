@@ -93,6 +93,13 @@ $underline = function ( $active ) {
 									<span class="text-[15px] font-semibold <?php echo $here ? '' : 'hh-ink'; ?>"><?php echo esc_html( $l['label'] ); ?></span>
 									<?php if ( ! empty( $l['note'] ) ) : ?><span class="text-[13px] <?php echo $here ? 'text-white/80' : 'hh-muted'; ?>"><?php echo esc_html( $l['note'] ); ?></span><?php endif; ?>
 								</a>
+								<?php if ( ! empty( $l['children'] ) ) : ?>
+									<ul class="mb-2 ml-4 border-l hh-rule pl-2">
+										<?php foreach ( $l['children'] as $ch ) : ?>
+											<li><a href="<?php echo esc_url( $ch['href'] ); ?>"<?php echo $path === $ch['href'] ? ' aria-current="page"' : ''; ?> class="flex min-h-8 items-center rounded-lg px-2 text-[13.5px] hh-muted hover:bg-[#0F52BA]/8 hover:text-[#0F52BA]"><?php echo esc_html( $ch['label'] ); ?></a></li>
+										<?php endforeach; ?>
+									</ul>
+								<?php endif; ?>
 							</li>
 						<?php endforeach; ?>
 					</ul>
@@ -112,7 +119,10 @@ $underline = function ( $active ) {
 						<ul class="grid gap-0.5 px-2 pb-2 pt-1 sm:grid-cols-2">
 							<?php foreach ( array_merge( $g['links'], $g['extra'] ) as $l ) : $here = $path === $l['href']; ?>
 								<li>
-									<a href="<?php echo esc_url( $l['href'] ); ?>"<?php echo $here ? ' aria-current="page"' : ''; ?> class="flex min-h-11 items-center rounded-lg px-3 text-[14.5px] <?php echo $here ? 'bg-[#0F52BA] text-white' : 'hh-muted hover:bg-[#0F52BA]/8'; ?>"><?php echo esc_html( $l['label'] ); ?></a>
+									<a href="<?php echo esc_url( $l['href'] ); ?>"<?php echo $here ? ' aria-current="page"' : ''; ?> class="flex min-h-11 items-center rounded-lg px-3 text-[14.5px] <?php echo $here ? 'bg-[#0F52BA] text-white' : ( empty( $l['children'] ) ? 'hh-muted' : 'font-semibold hh-ink' ) . ' hover:bg-[#0F52BA]/8'; ?>"><?php echo esc_html( $l['label'] ); ?></a>
+									<?php foreach ( $l['children'] ?? [] as $ch ) : ?>
+										<a href="<?php echo esc_url( $ch['href'] ); ?>" class="ml-3 flex min-h-11 items-center border-l hh-rule px-3 text-[14px] hh-muted hover:bg-[#0F52BA]/8"><?php echo esc_html( $ch['label'] ); ?></a>
+									<?php endforeach; ?>
 								</li>
 							<?php endforeach; ?>
 						</ul>

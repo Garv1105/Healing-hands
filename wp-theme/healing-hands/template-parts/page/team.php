@@ -12,12 +12,14 @@ foreach ( $m as $x ) {
 	preg_match_all( '#<span>(.*?)</span>#s', $x[4], $ls );
 	$lines    = $ls[1];
 	$t        = wp_strip_all_tags( implode( ' ', $lines ) );
-	$group    = preg_match( '/JP Nagar/i', $t ) ? 'JP Nagar' : ( preg_match( '/Jayanagar/i', $t ) ? 'Jayanagar' : ( preg_match( '/BTM/i', $t ) ? 'BTM Layout' : ( preg_match( '/Home Care/i', $t ) ? 'Home care' : 'Leadership & specialists' ) ) );
+	// a person can work at several branches (Dr Iba: all three), so the filter groups are a list
+	$group    = array_keys( array_filter( [ 'JP Nagar' => '/JP Nagar/i', 'Jayanagar' => '/Jayanagar/i', 'BTM Layout' => '/BTM/i' ], fn( $re ) => preg_match( $re, $t ) ) )
+		?: [ preg_match( '/Home Care/i', $t ) ? 'Home care' : 'Leadership & specialists' ];
 	$people[] = [ 'img' => $x[1], 'alt' => $x[2], 'name' => $x[3], 'lines' => $lines, 'group' => $group ];
 }
 $intro  = false === $first ? '' : substr( $c['body'], 0, $first );
 $after  = preg_replace( '#<figure class="hh-person">.*?</figure>#s', '', false === $first ? $c['body'] : substr( $c['body'], $first ) );
-$groups = array_values( array_unique( array_merge( [ 'All' ], array_column( $people, 'group' ) ) ) );
+$groups = array_values( array_unique( array_merge( [ 'All' ], ...array_column( $people, 'group' ) ) ) );
 ?>
 <main id="main">
 	<header class="hh-wrap grid gap-10 pt-14 pb-12 lg:grid-cols-12 lg:pt-20">
@@ -39,7 +41,7 @@ $groups = array_values( array_unique( array_merge( [ 'All' ], array_column( $peo
 			</div>
 			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 				<?php foreach ( $people as $k => $p ) : ?>
-					<li data-group="<?php echo esc_attr( $p['group'] ); ?>" class="hh-reveal hh-card group overflow-hidden" style="transition-delay:<?php echo ( $k % 4 ) * 50; ?>ms">
+					<li data-group="<?php echo esc_attr( implode( '|', $p['group'] ) ); ?>" class="hh-reveal hh-card group overflow-hidden" style="transition-delay:<?php echo ( $k % 4 ) * 50; ?>ms">
 						<div class="aspect-[4/5] overflow-hidden bg-[#DDE5F2]">
 							<img src="<?php echo esc_url( $p['img'] ); ?>" alt="<?php echo esc_attr( $p['alt'] ); ?>" loading="lazy" decoding="async" class="h-full w-full object-cover object-top grayscale transition-[filter,transform] duration-700 group-hover:scale-[1.03] group-hover:grayscale-0">
 						</div>

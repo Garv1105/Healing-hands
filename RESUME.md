@@ -99,7 +99,15 @@ Read this first when continuing. It records everything done so far and everythin
 - Copy files: 4 symptom pages treatment-first + Bangalore H1s; 10 therapy pages get "Where it fits" links; About gets credentials + links; 19 blog posts rewritten or fixed (all 10 "keep-improve" posts plus 9 flagged ones). Details and every title/H1 change: diary entry "30 Nov 2026 (2)". Status per page: `docs/content/AUDIT.md`.
 - Theme: "Part of our guide to …" hub box on posts (`inc/hubs.json` from `node scripts/export-hubs.mjs`), tag chips removed from posts, homepage map links are descriptive and service names link to their pages.
 - New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
-- Next: `node scripts/wp-push.mjs` to load the new copy into the local WordPress copy, then the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
+- Pushed to the local WordPress copy on 30 Nov (round below). Next: the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
+
+## Clinic updates + live-site fixes (30 Nov, latest): done, pushed to local WP, committed
+- Doctors: Dr Karthik → BTM, Dr Iba at all 3 branches (team filter supports several branches), Dr Paul removed.
+- Homepage: "Treatments we use" = 4 category cards (`template-parts/home/therapies.php`); services bento = 8 in the clinic's order (`services.php`).
+- Menus (`design/ai-studio/src/data/siteNav.ts` → `node scripts/export-home.mjs` → `inc/nav.json`): Services = 5 groups with `children` + Home Care; Symptoms = 12 items + "Book an assessment". `header.php` renders `children` on desktop and mobile.
+- SEO audit "other live-site fixes": all 3 built. Security headers + curated `/llms.txt` live in the theme (`functions.php`, `llms.txt`); the one-hop https redirect is `docs/launch/htaccess-redirect.conf`. Launch checklist items 15–17 in the diary.
+- Pipeline reminder: after editing `docs/content/*.md`, run `cd design/ai-studio && node scripts/build-site.mjs` BEFORE `node scripts/wp-push.mjs --local` (wp-push reads `public/content/*.json`).
+- **Open:** write symptom pages for the 9 new Symptoms-menu items that point at stand-ins (list in `docs/content/AUDIT.md`), and a Preventive Physiotherapy service page; then repoint `siteNav.ts`. Not tested beyond PHP lint and curl (you asked for no deep tests or screenshots).
 
 ## To do next, in this order
 1. **Run the smoke test** (dev server on :3000: `cd design/ai-studio && npx vite --port=3000 --strictPort --host=0.0.0.0`, in the background):

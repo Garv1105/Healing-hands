@@ -19,7 +19,13 @@ function hh_nav() {
 	static $nav = null;
 	if ( null === $nav ) {
 		$nav = json_decode( file_get_contents( __DIR__ . '/nav.json' ), true );
-		$fix = function ( $l ) { $l['href'] = hh_fix_url( $l['href'] ); return $l; };
+		$fix = function ( $l ) use ( &$fix ) {
+			$l['href'] = hh_fix_url( $l['href'] );
+			if ( ! empty( $l['children'] ) ) {
+				$l['children'] = array_map( $fix, $l['children'] );
+			}
+			return $l;
+		};
 		foreach ( $nav['groups'] as &$g ) {
 			$g['links'] = array_map( $fix, $g['links'] );
 			$g['extra'] = array_map( $fix, $g['extra'] ?? [] );
