@@ -236,6 +236,17 @@ The story of the hhphysio.com redesign, from beginning to end, with an exact rec
   - **Loading:** the skeleton downloads when the browser is idle after the map is ready, or on the first zoom-in. The first load is unchanged.
   - **Body mesh repair 3:** about 50 inward-facing triangles from Tripo were flipped (`prep-body.mjs`), because they showed as holes once the skin was see-through.
   - Credit is covered by the footer line.
+- **Our Team, now a three-column sapphire card grid on the homepage (after `design/Reference Images/Our Team 2.png`):**
+  - **Layout:** three cards per row from 768px (2 on small tablets, 1 on phones), with as many rows as there are doctors.
+  - **Each card:** a monochrome square portrait, a serif name over two lines, and two muted lines for role and branch. The hovered or focused card turns full colour with a sapphire glow and a light-sapphire line (`src/components/TeamGrid.tsx`).
+  - **Palette:** sapphire blue (`#0F52BA` family), for this section only; the rest of the site stays green. Light mode is a pale-blue version.
+  - **Content:** the real 11-person team, verbatim. The heading is "Our Team", not the reference's "Specialists".
+  - **Replaced:** the pinned "cinematic scroll" track, along with its GSAP code and `.hh-cine` CSS; it's recoverable from git. The per-card "Book Now" buttons went with it. Testimonials are unchanged. `team-grid.html` still previews the grid on its own.
+- **Hero spine stays sharp when zoomed (your request):**
+  - **Cause:** the canvas resolution was read once at load (`devicePixelRatio`, capped at 2×), so browser zoom and pinch-zoom only stretched the image.
+  - **Fix:** `useZoomAwareDpr` in `KineticWave.tsx` tracks browser zoom (a re-armed resolution media query) and pinch-zoom (`visualViewport.scale`). It renders at density × zoom, rounded to 0.25 steps and capped at 3× desktop / 2.5× touch, and the GTAO pass re-sizes with it.
+  - **Verified:** at 250% the canvas renders at a true 2.5× (845×2684 for 338×1074).
+  - **Cost:** only while zoomed; the canvas is narrow and renders on demand.
 - **Deployed to Vercel (14 Nov 2026, 17:03 IST):** production at https://healing-hands-psi.vercel.app (deployment `healing-hands-io95daefk`). Ready, all new assets served, `X-Robots-Tag: noindex, nofollow` and `robots.txt` still blocking search engines. This is the AI Studio draft only, **not hhphysio.com**. The code is still not committed or pushed to the `Healing-Hands-Draft` GitHub repo.
 - **Booking, replaced with the "Dynamic Sanctuary Pass" (your brief):**
   - **Layout:** a 60/40 split.
@@ -304,6 +315,147 @@ The story of the hhphysio.com redesign, from beginning to end, with an exact rec
   - Cards "assemble" once on scroll-in, in a diagonal wave from the featured card. Each unfolds from its top-left corner while easing up from 96% scale, and its title rises out of a mask a beat later.
   - On hover (mouse and trackpad only), a soft mint light and a brighter border ring follow the cursor (`.hh-spot` in `index.css`).
   - Reduced motion shows both sections as they are.
+
+### 26 Nov 2026: bento, locations and spine (AI Studio draft, not the real site)
+- **Services bento, the hovered card becomes the active one (your request):**
+  - Whichever card you hover or focus widens inside its row (flex-grow 1 → 2, animated) and takes the active look. Orthopaedic is active again when the pointer leaves the grid.
+  - The active look is now your chosen **sapphire** (`#0F52BA` family, as in Our Team), replacing the forest gradient. Light mode uses a brighter sapphire and dark mode uses the Our Team gradient `#163A78 → #071433`, with `#7FB2FF` accents.
+  - Desktop rows: [Ortho][Neuro] / [Sports][Pediatric][Home]. Phones stack the cards. File: `SpecializedServices.tsx`.
+- **Founder profile: REMOVED from the page (your request).** `FounderProfile.tsx` is kept, unused. **To undo:** put `<FounderProfile />` back above `<TeamAndOutcomes />` in `App.tsx`.
+- **Clinic locations, a scroll-synced card stack (your request):**
+  - The section pins. Each screen of scroll brings the next branch card up over the previous one, which shrinks a little and dims on the same scroll range. Each card rests for a moment before the next one arrives.
+  - A branch index on the left (01 JP Nagar / 02 Jayanagar / 03 BTM Layout) follows the card in view, and clicking a name scrolls to that card. Sapphire accents.
+  - Phones, short screens (under 700px tall) and reduced motion: the three cards simply stack, with no pinning. The tab switcher is gone. File: `ClinicLocations.tsx`.
+- **Hero spine, more realistic, with a scroll-following shine (your request):**
+  - **Light mode:** real bone, warm ivory with a waxy sheen, a thin clearcoat and slight subsurface warmth. The discs are a separate, glossier, slightly blue translucent cartilage.
+  - **Dark mode (your follow-up): the forest-green stone is back**, made more realistic. It's like polished stone: a wet clearcoat that catches the light, a faint mint sheen on the edges, and discs a shade deeper and glossier so each vertebra reads as its own piece.
+  - The part of the spine in view gets a soft moving spotlight and a rim glow that slide down as you scroll. The glow is mint and stronger in dark mode, and warm in light mode. File: `KineticWave.tsx` (`FocusLight`, `withFocusShine`).
+  - **Bone surface detail:** fine grain, small pores and colour mottling, generated in the shader in model space (the mesh has no UVs) and bump-lit so the grain catches light. Bone is the strongest, the discs smoother, the dark stone polished.
+  - **Lighting:** the studio reflections are now Poly Haven's CC0 "Brown Photostudio 02" (large soft softboxes; `public/hdri/brown_photostudio_02_1k.hdr`). The old "Studio Small 09" file is removed.
+  - **Dark-mode glow:** a slightly inflated halo shell around the spine, brightest on the stretch in view.
+  - **Not done, needs your input:** a scanned or sculpted spine model. A good one comes from a licensed source (Sketchfab CC-BY, TurboSquid and the like) and needs your account and a licence check.
+- **Sapphire is now the main colour of the whole draft (your request):**
+  - Forest green became sapphire `#0F52BA` for buttons, fills and borders and navy `#0F2A5C` / `#0B1B3A` for text. Mint accents became light sapphire `#7FB2FF`. The ivory neutrals stay, and so does the dark-mode spine stone (your earlier request). 21 files were recoloured.
+  - **Green version kept for comparison:** a frozen copy is in `design/ai-studio-green/` (it shares `node_modules` with the main copy and is gitignored), running at **http://localhost:3001**.
+  - **Dark-mode readability fix (your report):** after the recolour, navy text sat on the dark page and the nav button was sapphire on light blue. Navy text now turns ivory in dark mode, the nav button is navy on light sapphire (about 9:1), and the dark-mode secondary tones and heading gradient are retuned to ice-blue.
+- **Background lab (draft, your request):** five physiotherapy-born page backgrounds plus the current wave, switchable live with the "Background" pill bottom-left (or `?bg=`; the choice is remembered). Komorebi and Breath were dropped as too generic (your feedback). The options:
+  - **Range of Motion:** goniometer protractors with 5° and 15° ticks; an arm sweeps through flexion and the measured angle fills in sapphire.
+  - **Gait Lab:** motion-capture markers on a walking leg (hip, knee, ankle) with fading trajectory trails.
+  - **Fascia:** myofascial fibres with a sliding sheen, relaxing as you scroll.
+  - **Pressure Map:** pressure-plate isobars with a travelling load point.
+  - **Ultrasound:** a dot field with a therapeutic-ultrasound ripple every 4 s, centred on the mouse (it follows the pointer like a probe) or on the spine on touch screens.
+
+  Each is one full-screen shader over the same ivory or obsidian base, frozen under reduced motion. File: `Backgrounds.tsx`. **At launch:** keep the chosen background and delete the switcher.
+  - **Four more, after research** (ui-ux-pro-max, plus physio sites such as Medbridge's motion-capture overlays and Sword Health's sensor feedback):
+    - **Posture Grid:** a posture-assessment chart. A plumb line follows the mouse, and five landmarks (ear, shoulder, hip, knee, ankle) align as you scroll.
+    - **Biofeedback:** EMG channels whose bursts follow how fast you scroll.
+    - **Tissue Healing:** chaotic scar-tissue fibres at the top of the page realign into parallel collagen by the bottom.
+    - **Kinetic Chain:** a joint-node mesh that the mouse pulls taut.
+  - The switcher is now a compact "Background" dropdown, bottom-left.
+- **Services bento shake fixed (your report):** the title size animated and the text re-wrapped on every frame while a card's width changed. Rows now have fixed heights, the text blocks fixed widths, and the title one size. The description fades in on the active card (and out first), so only widths animate.
+- **10 inner pages redesigned (draft, your request):** About Us, Orthopedic, Sports, Physiotherapy at Home, Back Pain, Knee Pain, Dry Needling, Our Team, Contact Us, and the Jayanagar branch.
+  - **Content:** word for word from `original-site/pages`, converted by `scripts/build-pages.mjs` into `src/data/pages.json`. Images are copied to `public/pages/`. Duplicate image captions and the site-wide sidebar and footer are dropped.
+  - **Template:** `src/pages/InnerPage.tsx`, at the live URLs (for example `/services/sports-physiotherapy/`). It has a hero (breadcrumb, H1, opening paragraph, actions, photo), the article with a sticky "On this page" panel and branch card, related posts, and the full booking flow (prefilled for branch and symptom pages). Contact Us adds the clinic card stack. Long condition lists become chip clouds with "Show all".
+  - **Navigation:** a draft "Pages" menu, bottom-left, on every page. Homepage links to these pages now stay local.
+  - **Four layout options (your request), switchable live with the "Layout" dropdown** (or `?layout=`; remembered). All four use the same verbatim content:
+    - **Editorial:** the hero with a photo, the article and a sticky side panel.
+    - **Guide:** a full-width photo hero with the title over it, then the page as numbered chapters with a sticky reading rail that fills as you read.
+    - **Split:** a pinned photo half that crossfades to each section's image while the article scrolls beside it.
+    - **Bento:** a centred headline, a wide photo, then every section as a card in a dense grid. The first card is sapphire, long lists span the full width and photos get their own tiles.
+  - Files: `src/pages/layouts.tsx`, `blocks.tsx` (shared renderers) and `LayoutPicker.tsx`.
+- **v1 drafts zipped for sharing:** `design/healing-hands-drafts-v1.zip` (2.3 MB). Unzip and open `index.html`. Fonts and the video need internet.
+
+### 28 Nov 2026: every page redesigned (AI Studio draft, not the real site)
+- **Drafts cleared (your request):** the 19 HTML drafts, their build scripts and the v1 zip were deleted (~20 MB). Kept for ideas: `design/drafts/02-where-does-it-hurt.html`, `design/drafts/06-motion.html`, `design/drafts-v2/04-motion-study.html` (with only the files they use).
+- **Ports:** :3000 runs this draft (`design/ai-studio`), :3001 the green copy. The process on :3000 was another project's Next.js server (`FMD - Copymd-replay`); it was stopped.
+- **Homepage crash fixed:** the draft showed a blank page in Chrome. The clinic card stack (`ClinicLocations.tsx`) gave Motion scroll ranges below 0 and above 1, which the browser's native scroll timeline rejects. The first and last cards now use [0, 1] (their values never change). Same fix in the green copy.
+- **Live site re-scraped** (read-only): 494 URLs, no new pages since 2 Nov; 86 files changed slightly (mostly image URLs now ending in .webp).
+- **All 435 inner pages redesigned**, each page type with its own design in the homepage's style (sapphire, Playfair + Plus Jakarta, obsidian/ivory, glass cards). Full rationale, research sources and the type → design table: `design/ai-studio/PAGES.md`.
+  - Types: 13 services, 10 therapies, 4 symptoms, 64 blog posts, 305 archives (blog pages, categories, tags, authors), 4 hubs, 6 branch pages, About, Team, Contact, Book, FAQ, 5 testimonials, Careers, 12 ad landing pages, 6 plain pages.
+  - **Content:** word for word from `original-site/pages`, converted by `scripts/build-site.mjs` into one JSON per page (`public/content/`) and `src/data/site-index.json`; 175 images copied to `public/u/`. Same URLs and page titles as live.
+  - **Layout options kept on 3 pages only (your request):** About Us, Sports Physiotherapy, Back Pain. "Layout" pill: Designed (default) / Editorial / Guide / Split / Bento.
+  - **Navigation:** inner pages get real page links (Services, Therapies, Symptoms, Clinics, Team, Blog); the footer gets a Pages column and links to the three branch pages; the draft "Pages" menu is now a site map.
+  - **Added (UI labels only, no new claims):** eyebrows ("Service 07 / 13", "Condition guide", "How we work", "In this guide"), reading time, "Get directions" (Google Maps search), "Show map" (map loads only on click), FAQ search, team branch filter, "Book at <branch>", WhatsApp buttons, newer/older post links, related posts.
+  - **Moved:** the live "Our Approach" numbered steps on service pages are shown in a sapphire band above the article (same words).
+  - **Removed:** the address / phone / email block on branch pages (the facts card shows the same details); the banner line "Best Physiotherapy Clinic in Bangalore - …" is no longer used as the symptom pages' opening (it stays in the body).
+- **Test:** `node scripts/smoke.mjs` opens every URL and checks no script errors, no broken same-site files, one H1, and the live page title.
+- **Found by the test, fixed:** with WebGL unavailable (blocked GPU, some phones), the whole draft went blank: three.js throws and React unmounted the page. A small `WebGLBoundary` now wraps the background, hero spine, symptom map (its poster image stays) and process section (dark backdrop stays), so only the 3D layer drops out. The smoke test runs with WebGL off to keep checking this.
+- **Favicon:** the original site icon (`original-site/brand/cropped-logo-32x32.jpg`, 180px for Apple) was added; the draft had none.
+
+### 28 Nov 2026: SEO audit of the live site (read-only, nothing changed)
+- **Tool:** Claude SEO plugin (12 specialist agents) + today's crawl (494 URLs) + live sitemaps. Report: `hhphysio.com-audit/report/index.html` (published as a private artifact), findings per area in `hhphysio.com-audit/findings/`, a verdict for every URL in `findings/url-verdicts.json`.
+- **Score ~54/100.** Why 494 URLs: ~150 real pages; the rest are 232 tag archives (201 with one post), 37 categories, pagination, thin extras, 48 dead URLs and 10 redirects.
+- **Critical:** Kivihealth JP Nagar-only schema on 431 pages; branch menu links go through 2-hop redirects; 49 broken URLs (old /blog/<cat>/<post>/ links, a sitemap URL that ends in 404); unsafe health claims (Applied Physiology, Chiropractor, back-pain red flags); no clinician authorship; broken booking shortcode on the home-physio page.
+- **Drift baseline** of 131 live content pages stored by the plugin: run `/seo drift compare` after launch.
+- **PageSpeed (measured with your API key, 8 pages):** mobile performance 93–100 (LiteSpeed delays AdSense/GTM until first interaction, so lab scores flatter the site); real users: LCP 2.6 s (needs improvement), first byte 1.5 s; desktop CLS fails on Contact Us (0.67), Book Appointment (0.40), Our Team (0.31), Sports (0.28); accessibility 76–85. Score ~54/100. Key stored in `~/.config/claude-seo/google-api.json` (outside the repo).
+- **Search Console (connected 28 Nov via a read-only service account, property https://hhphysio.com/):** 3,011 clicks in 16 months (~190/month, slowly falling). ~80% go to home, the 3 branch pages, the 3 contact-branch pages and Book Appointment. Tags and categories: 0 clicks. 46 of 65 posts: 0 clicks. Contact-branch pages earn 302 clicks, so their noindex verdict was reversed to keep.
+- **Jayanagar warning:** Google kept the old redirecting URL `/bangalore/physiotherapy-clinic-in-jayanagar-bangalore/` for 16 months (309 clicks, #1 for "physiotherapy clinic in jayanagar") and switched to the `best-…` URL on 24 Nov 2026, which ranks ~38. Fix the menu/FAQ links to the new URL and recheck in 2–4 weeks.
+- **Reserve with Google** sends visitors to `/book-appointment/?rwg_token=…`: the redesign must keep that URL working with query strings.
+- **Not connected:** GA4 (no property ID).
+
+### 28 Nov 2026: first SEO fixes applied to the LIVE site (your go-ahead)
+Done through a WordPress Application Password (admin, REST API; key file outside the repo). Every item was saved before editing in `hhphysio.com-audit/live-changes/before/` so it can be restored exactly; scripts in `hhphysio.com-audit/live-changes/`.
+- **Redirects (Redirection plugin):**
+  - #4–#6: old `/physiotherapy-clinic-in-bangalore/…` URLs now go in one hop to `/bangalore/best-physiotherapy-clinic-in-<branch>-bangalore/` (were 2 hops).
+  - #14: orthopaedic URL → `/services/orthopedic-physiotherapy-bangalore/` (was 2 hops).
+  - #1–#2: black-fungus URLs → `/what-is-black-fungus-or-mucormycosis/` (pointed at a 404).
+  - #10: disabled (not deleted); `/dos-and-donts-for-home-quarantine/` is live again (it pointed at a 404).
+  - New: `/therapies/what-is-dry-needling/` → `/therapies/dry-needling-therapy/`.
+  - New regex: `/blog/(category|tag|author|testimonial)/…` → the real archive; `/blog/<category>/<post>/` → `/<post>/` (query strings dropped; `/blog/` and `/blog/page/N/` untouched). Tested on 146 old URLs: 145 land on live pages, the last one is the restored quarantine post.
+  - A first version of the regex mishandled `?query` and briefly returned 404 (as before the fix) for about 2 minutes; corrected and re-verified.
+- **Links:** footer widget "Our Branches" (text-5) and the `/bangalore/` page now link straight to the final branch URLs (were redirect chains; this is the Jayanagar fix).
+- **Yoast:** the 3 thank-you pages set to noindex (verified `noindex, follow`).
+- **Booking:** the removed booking plugin's raw `[CP_APP_HOUR_BOOKING]` code on 5 pages (Physiotherapy at Home, Knee Pain Physiotherapy, Physiotherapy Near Me, Neck & Back Pain, Virtual Appointment) replaced with a "Book Appointment" link to `/book-appointment/` (your choice).
+- **Health check after:** all 436 live URLs return 200 with complete pages and no PHP errors; PHP 8.2.36, WordPress 7.1.5, MariaDB 11.8; no plugin, theme or version was changed. Site Health warnings that were already there: automatic updates disabled in wp-config (`WP_AUTO_UPDATE_CORE` false) and an authorization-header note.
+- **Still to do by hand:** LiteSpeed → Purge All (clears a few cached 404s from testing); ~~Yoast → Settings → Categories & tags → Tags → "Show tags in search results" off~~ (done by you, 28–29 Nov); revoke the `claude-seo-fixes` Application Password when the fixes are finished. Kivihealth schema stays until launch (hard-coded in the current theme).
+
+### 29 Nov 2026: patient-journey copy on the top pages (AI Studio draft, not the real site)
+You approved the content plan (approach B, spec `docs/superpowers/specs/2026-11-28-patient-journey-content-design.md`) and shared the ChatGPT chat. The chat confirmed the direction: a patient voice, the phases (with **Protect** in place of Settle after surgery, as on the live post-surgery landing page), condition and treatment names kept explicit, FAQs, and no unconfirmed figures.
+- **How it works:** the new wording for each page lives in `docs/content/<page>.md` (same format as `original-site/pages/`). `scripts/build-site.mjs` reads that file instead of the scrape when it exists. Every other page keeps the original wording.
+- **Facts not yet confirmed** (hours, access, fees, cancellation notice, home-visit areas and more) are written as `[[FACT:key|neutral wording]]`. The draft shows the neutral wording with a dotted underline. The list, with candidate values and two conflicts (2015 vs 2017; 2 h vs 4 h notice), is in `docs/content/FACTS.md`.
+- **Changed titles, H1s and metas (old → new; restore from here if rankings drop):**
+  - Homepage title: "Top Physiotherapists in Bangalore | Best Physiotherapy Clinic in Bengaluru" → "Physiotherapy Clinic in Bangalore | Healing Hands Physio". H1: "Best Physiotherapy Clinic in Bangalore" → "Physiotherapy in Bangalore that starts with what you want back." Meta: "We provide Quality Physiotherapy Treatment & Chiropractic Adjustments in Bangalore. Call us Now or Visit us to make an appointment." → new.
+  - Home physio title: "Physiotherapy at Home Near You in Bangalore: Healing Hands Home Care" → "Physiotherapy at Home in Bangalore | Healing Hands". H1 kept. Meta new.
+  - Contact-branch titles: "BTM Branch - Healing Hands Advanced Physiotherpay Clinic" and "Jayanagar Branch - … Physiotherpay Clinic" → "…Physiotherapy Clinic" (typo only; JP Nagar was already correct). H1 added (none before): "Healing Hands BTM Layout / JP Nagar / Jayanagar branch". Metas new.
+  - Book Appointment: title kept; H1 added (none before): "Book an appointment"; meta new.
+  - Branch pages ×3, Our Team, Sports Massage, /home-physiotherapy/: **titles and H1s kept exactly**; metas new (old values are in `original-site/pages/`).
+- **New body copy:** the 3 branch pages (plan your visit, what we help with, first visit, who you'll see, four phases, a branch-tagged Google review quoted word for word from the live landing pages, FAQ), the 3 contact-branch pages, Book Appointment, Physiotherapy at Home, /home-physiotherapy/ (now a short "Book a home visit" page that points to the main home-physio page), Our Team (roster unchanged) and Sports Massage.
+- **Removed claims:** Sports Massage "Eliminate Toxins"; branch-page "certified / state-of-the-art / world-class / cure"; the draft homepage's invented figures (18,400+ patients, 96.4% recovery, "60 min with an MPT lead", "garden rooms", Clinical Pilates), the symptom map's "recovery horizon" and "mobility benchmark" figures, and the quick-booking promise of "a confirmation SMS within 10 minutes" (now "we will call to confirm").
+- **Homepage (draft components):** new hero, "Your first visit" story (Listen → Assess → Plan, replacing "Why Us"), a new **four-phases** section (`CarePhases.tsx`, the site's own phase wording), plainer section headings, a new 10-question FAQ (the original 12 stay on `/faq-page/`), and "Book an appointment" in place of "Book 60-Min Assessment" everywhere.
+- **Renderer:** FAQ sections (an H2 containing "questions") show as accordions; FAQ answers on the homepage support fact slots.
+- **Not done yet:** the symptom-map region texts are still the draft's technical wording (next: rewrite them in plain words); FAQPage and per-branch MedicalClinic schema come with the WordPress port. The branch facts card still shows hours from the landing pages, while the body copy uses neutral wording until you confirm them.
+
+### 29 Nov 2026 (2): audit pages rewritten, reviews per topic, Merienda (AI Studio draft, not the real site)
+Your requests: rewrite the symptom-map text; audit and edit every page the SEO audit keeps; use Merienda for testimonials; show only related reviews and posts on each page. **Paused halfway at your request. To continue, see `RESUME.md`.**
+- **Symptom map:** all 10 body regions rewritten in plain words (`clinicData.ts` `SYMPTOM_REGIONS`). Removed: the invented "typical recovery horizon" and "mobility benchmark" figures, and the services the clinic doesn't offer ("Clinical Pilates", "Sports Biomechanics"). Each region now names the live site's real services.
+- **Merienda:** now used for every patient quote (homepage testimonial cards, testimonial pages, review cards, quote paragraphs). It's loaded from Google Fonts on the draft; self-host it at the WP port.
+- **Related reviews and posts:** `src/data/related.ts` collects the 15 real quotes on the live site, word for word: the 5 testimonial pages, the homepage and knee-page testimonials, and the 9 Google reviews on the landing pages. Each is tagged by topic and branch.
+  - Service, therapy, symptom and landing pages show only matching reviews ("In their own words") and matching blog posts.
+  - Branch pages show that branch's reviews. Blog posts show up to 2 reviews on the same topic.
+  - The single quotes in the branch copy were removed, since the component shows them.
+- **32 more pages rewritten** (`docs/content/`):
+  - 12 services and the hub;
+  - 9 therapies and the hub;
+  - 4 symptom guides and the hub;
+  - /bangalore/, About, FAQ, Contact, Careers.
+  - **Titles kept.** All metas are new.
+  - **H1 changes (old → new):**
+    - pain management, balance, strength, geriatric, ergonomics, pre/post surgical, chiropractor, applied physiology, ultrasound, symptoms hub, About, FAQ: (none) → new H1 (see each copy file);
+    - sports: (none) → "Sports Physiotherapy in Bangalore";
+    - neurological: "What is Neurological Physiotherapy?" → "Neurological Physiotherapy";
+    - electrotherapy: "What is Electrotherapy Modalities?" → "What are Electrotherapy Modalities?";
+    - cold laser: "What is Cold Laser Therapy (Therapeutic Laser/ Cold Laser)?" → "What is Cold Laser Therapy?";
+    - services: "Services" → "Physiotherapy Services";
+    - neck pain and muscle stiffness: two H1s → one.
+- **Audit fixes:**
+  - The back-pain red flags (bladder or bowel, fever, weight loss) moved under "see a doctor urgently".
+  - "Cure", "releases toxins", "boosts immunity", "anxiety and depression" (cupping) and the unsourced laser specs were removed.
+  - Every therapy page now states contraindications and how strong the evidence is.
+  - Every care page gained an FAQ and safe red-flag lines.
+- **Owner decisions defaulted (overrule any):**
+  - **Applied Physiology:** rewritten as a gentle complementary relaxation therapy (muscle testing, acupressure, reflexology). The disease-treatment, detox, chakra, flower-essence, tuning-fork and genealogy claims were removed.
+  - **Chiropractor Treatment:** rewritten as physiotherapist-led spinal manipulation and mobilisation. The title is kept for search; X-ray and nutrition claims were removed.
+- **Not done yet:** the blog posts (64), the virtual appointment page, /knee-pain-physiotherapy/ and the privacy policy meta. The smoke test hasn't been rerun since this round. All of it is listed in `RESUME.md`.
 
 ---
 
@@ -409,6 +561,35 @@ Original: `original-site/pages/home.md`. New: `wp-theme/healing-hands/front-page
 | AdSense / Google Tag Manager | Unchanged | Loaded by the WPCode plugin, not the theme, so they stay on live unless you decide otherwise. Turned off only on the local copy. |
 | Fonts and colours | **REPLACED** | Stitch design: Playfair Display + Plus Jakarta Sans, forest green and ivory. This is design, not content. |
 
+### 29 Nov 2026 (3): clinic facts confirmed, 3 core pages, first 6 blog posts (AI Studio draft, not the real site)
+Your requests: do the remaining core pages and only 5–6 blog posts for now (tests at the end); apply the clinic's confirmed facts (owner email and the "package policies" Google Doc, 29 Nov).
+- **Confirmed facts applied** (`docs/content/FACTS.md` updated):
+  - **Fees:** ₹500 (Consultant Physiotherapist) / ₹800 (Specialist, Senior Consultant, Orthopaedic Surgeon) for consultation + assessment; treatment charged separately. Now on the 3 branch pages, Book, FAQ page and the homepage FAQ.
+  - **Cancellation:** 2 hours' notice (the old FAQ's "4 hours" is gone). Full cancellation and package policy added to `/book-appointment/`, with two new FAQ-page questions (late cancellation, package validity).
+  - **Since 2017:** homepage trust strip, About (lede and meta), founder bio. 2015 (old schema) is wrong.
+  - **Homepage trust strip:** the four proof tiles are now 4.9★ Google rating, 980+ reviews, 12,000+ patients and Since 2017. Rating, reviews and patients stay as dotted "to verify" slots until checked against Google and clinic records. **Removed:** the tiles "3 clinics", "No referral", "1 clear plan", "4 phases" (that content is still elsewhere on the page).
+  - **Home physiotherapy:** about 7–10 km around the clinics, dedicated home-care team; the clinic's suggested paragraph added to the home-physio service page. **Removed:** naming Dr Paul Vimalraj as the home-visit lead (in the copy and the team FAQ), since branch and role assignments aren't confirmed yet. His roster entry is unchanged.
+  - **Qualifications:** Dr Vinayak Jyoti's confirmed list added to `/our-team/`, plus a general line on the team's BPT/MPT degrees. No other individual profiles until the clinic sends the list.
+  - **Alternate phone 890 415 9259:** footer, Contact and Book pages.
+- **Core pages:**
+  - `/virtual-physiotherapy-appointment/`: H1 (none) → "Virtual Physiotherapy Appointment"; the `[CP_APP_HOUR_BOOKING]` shortcode replaced by call, WhatsApp and booking-page steps; who it suits, red flags, FAQ. Title kept; new meta.
+  - `/knee-pain-physiotherapy/`: light edit; links to `/symptoms/knee-pain/` instead of repeating it. **Removed:** the unverifiable "Why choose us" tiles ("highly trained & certified", "Faster Recovery"), "cure", the booking shortcode and the branch/therapy/service lists. Title and H1 kept; new meta.
+  - `/privacy-policy/`: meta description added (none → new). Body unchanged.
+- **Blog posts (6 of 64):** osteoarthritis stages, World Arthritis Day, bike riders, lower back pain, sleep, cold drinks. Each has an answer-first intro, a "when to see a physiotherapist" section, safe red flags (where pain is discussed), internal links, an FAQ and a new meta. Bylines and dates kept.
+  - **Claims fixed:** "physio can slow OA progression" (now: manages symptoms and function), "40% of people worldwide have arthritis" (removed), and on the cold-drinks post the unsupported claims (benzene "in bottles", "one can a week to reduce cancer risk", "one can a day causes high blood pressure", vitamin washout in an hour) replaced with cautious, sourced wording. "Cure" removed.
+  - **Title change:** World Arthritis Day: "World Arthritis Day 2021: Arthritis – Causes, Prevention & Treatment" → "World Arthritis Day: Arthritis – Causes, Prevention & Treatment" (same for the H1). URL unchanged.
+  - "Also Read" links now point at the current URLs instead of the old `/blog/…` paths.
+- **Still open:** 58 blog posts, the AUDIT.md status table, the smoke test. MedicalClinic schema doesn't exist yet; at the WP port use `foundingDate` 2017 and both phone numbers.
+
+### 30 Nov 2026: homepage made lighter, background and layout pickers removed (AI Studio draft, not the real site)
+Your requests: make the landing page lighter before the WordPress port; keep the kinetic wave background; remove the background and layout options; keep the lab locally only, not migrated.
+- **Hero photos:** the two Stitch hero JPGs (1.2 MB + 0.9 MB) are now responsive WebP (`public/img/`, 46–235 KB per size) with `srcset`, width/height, `fetchpriority="high"` and a homepage-only preload.
+- **Branch cards:** **replaced** the Stitch stock photos with the real branch photos from hhphysio.com (JP Nagar, Jayanagar, BTM).
+- **Removed:** the unused Stitch placeholders (the fake specialists "Dr Kavitha Rao / Arjun Menon / Meera Nair", the recovery-stage data and 9 JPGs, about 7.6 MB).
+- **3D lighting:** the desktop studio HDR was downsampled 1024×512 → 512×256 (1.6 MB → 0.5 MB, about 0.3 MB compressed).
+- **Backgrounds:** the wave is now the only background. The background switcher (homepage) and layout switcher (3 inner pages) were **removed** from the draft. They survive only as a local lab: `npm run dev`, then `?lab` (homepage background picker; layout picker on `/services/sports-physiotherapy/`). Production builds don't include them, and they are **not part of the WordPress migration** (`src/lab.ts`).
+- **Left for the WordPress port:** about 470 KB of compressed JavaScript (React, three.js, motion, GSAP, Lenis). The vanilla PHP theme removes this by design.
+
 ---
 
 ## Part 3: Open decisions (need your answer)
@@ -416,26 +597,27 @@ Original: `original-site/pages/home.md`. New: `wp-theme/healing-hands/front-page
 2. **© 2023:** keep it, or show the current year?
 3. **thejointpro.com footer link:** keep or remove?
 4. **Hero image:** keep the clinic photo, or bring back the original banner?
-5. **Opening hours and Google rating:** not on the original site. Add them only if you provide them.
+5. **Opening hours:** not on the original site. Add them only if you provide them. (Google rating: provided 29 Nov, shown as a slot until verified.)
 6. **AdSense on a clinic site:** keep or remove? It slows pages and can show competitors' ads.
 
 ---
 
 ## Part 4: Launch checklist (grows as work continues)
-- [ ] Fresh hPanel backup.
-- [ ] Upload `wp-theme/healing-hands/` and activate it.
-  - Includes self-hosted GSAP 3.15.1 + ScrollTrigger (`assets/js/vendor/`, ~46 KB gzipped, homepage only) for the Our Team section. GSAP is free to use under its standard licence.
-- [ ] Deactivate Click to Chat. The theme has its own WhatsApp button.
-- [ ] Fix the old blog links. In **Redirection → Add new**, Regex ON:
-  - Source: `^/blog/(?!page/)(?:[^/]+/)+([^/]+)/?$`
-  - Target: `/$1/`
-  - Type: 301
-- [ ] Update Contact Form 7 (5.4.2 has security holes) and WPBakery.
-- [ ] Check Appearance → Menus → Primary.
-- [ ] Purge LiteSpeed.
-- [ ] Re-crawl with `node scripts/crawl-original.mjs` and compare against `original-site/`.
-- [ ] Submit the sitemap in Search Console.
-- [ ] Delete the Vercel preview project `healing-hands` (https://healing-hands-psi.vercel.app). It is noindex, but it shouldn't outlive launch.
+**Only on the owner's "it's launch time". Nothing below has been done on live.** Order matters.
+1. [ ] Owner sign-off on the local site (http://localhost:8080) and on the open items: unconfirmed facts in `docs/content/FACTS.md`, trust figures (`HH_TRUST`), 3D extras (not ported), Applied Physiology / Chiropractor decisions.
+2. [ ] Content freeze for 1–2 days (no new posts or page edits on live).
+3. [ ] Fresh hPanel backup (files + database).
+4. [ ] Write the live mode of `scripts/wp-push.mjs` (REST + Application Password, GET-and-backup before every write) and review it with the owner; rehearse with `node scripts/wp-push.mjs --live --dry-run`.
+5. [ ] Upload `wp-theme/healing-hands/` (includes the built CSS, fonts, images, `inc/related.json`, `inc/home.json`) and activate it. Rollback = re-activate Physio-qt.
+6. [ ] Run the live content push (55 pages: new copy, H1s, Yoast descriptions, 5 Yoast title changes listed by the dry run; page-builder pages rebuilt). Rollback = `--restore` from the live backups.
+7. [ ] Deactivate WPBakery and SiteOrigin (only after step 6, so no page shows raw builder code). Deactivate Click to Chat (the theme has its own WhatsApp button).
+8. [ ] Update Contact Form 7 (5.4.2 has known security holes); submit the "Get a Call Back" form once and confirm the email and the thank-you redirect.
+9. [ ] Check Appearance → Menus → Primary (the theme skips redirect hops anyway).
+10. [ ] LiteSpeed → Purge All.
+11. [ ] `node scripts/check-local.mjs --base=https://hhphysio.com` (titles, metas, canonicals, one H1, no shortcodes) and `node scripts/crawl-original.mjs` to compare with `original-site/`.
+12. [ ] Google PageSpeed Insights on /, a service page, a branch page and a post (local Lighthouse with compression: home 93, others 95–99).
+13. [ ] Search Console: submit the sitemap; check the Jayanagar branch URL again after 2–4 weeks.
+14. [ ] Revoke the `claude-seo-fixes` Application Password when done; delete the Vercel preview project `healing-hands`.
 
 ---
 
@@ -454,3 +636,24 @@ Original: `original-site/pages/home.md`. New: `wp-theme/healing-hands/front-page
 | 2026-11-02 | README: added AI Studio draft, diary pointer and Vercel preview notes | `README.md` |
 | 2026-11-13 | Services restyled as a dark glassmorphic bento (text-only cards; service photos dropped from the cards, content unchanged) | `template-parts/home/services.php`, `assets/css/main.css` |
 | 2026-11-13 | Our Team: pinned "cinematic scroll" track with centre focus (GSAP + ScrollTrigger, desktop only; swipe row on phones) | `template-parts/home/team.php`, `assets/js/team.js`, `assets/js/vendor/`, `src/main.css`, `functions.php`, `package.json` |
+| 2026-11-28 | Drafts deleted (3 kept for reference); live site re-scraped | `design/drafts*`, `original-site/` |
+| 2026-11-28 | AI Studio draft: homepage crash fixed (clinic stack scroll ranges) | `design/ai-studio*/src/components/ClinicLocations.tsx` |
+| 2026-11-28 | AI Studio draft: all 435 inner pages redesigned by page type; 3 pages keep layout options; smoke test | `design/ai-studio/` (`scripts/build-site.mjs`, `scripts/smoke.mjs`, `src/pages/*`, `PAGES.md`) |
+| 2026-11-28 | AI Studio draft: WebGL failure no longer blanks the page (error boundary); original favicon added | `src/components/WebGLBoundary.tsx`, `App.tsx`, `HeroSection.tsx`, `SymptomExplorer.tsx`, `ProcessRipple.tsx`, `index.html` |
+| 2026-11-28 | SEO audit of the live site (read-only) with the Claude SEO plugin; report + per-URL verdicts | `hhphysio.com-audit/` |
+| 2026-11-28 | LIVE: redirect fixes, footer + /bangalore/ branch links, thank-you noindex, 5 broken booking shortcodes → Book Appointment link (all backed up; 436 URLs verified) | hhphysio.com via REST; `hhphysio.com-audit/live-changes/` |
+| 2026-11-29 | AI Studio draft: patient-journey copy for the homepage + 11 top pages (approach B); copy files, facts register, FAQ accordions, four-phases section; invented draft figures removed | `docs/content/`, `design/ai-studio/scripts/build-site.mjs`, `src/pages/*`, `src/components/{HeroSection,ProcessRipple,CarePhases,SymptomExplorer,TherapyStack,SpecializedServices,ClinicLocations,TeamGrid,Testimonials,FaqSection,QuickBookingModal}.tsx`, `src/data/clinicData.ts`, `index.html` |
+| 2026-11-29 | AI Studio draft: symptom-map copy, Merienda for patient quotes, topic-matched reviews and posts (`src/data/related.ts`), 32 more audit-kept pages rewritten (services, therapies, symptoms, hubs, About, FAQ, Contact, Careers); paused, see `RESUME.md` | `docs/content/`, `design/ai-studio/src/{data/related.ts,data/clinicData.ts,pages/*,components/SymptomExplorer.tsx,components/Testimonials.tsx,index.css}`, `index.html` |
+| 2026-11-29 | AI Studio draft: clinic facts confirmed (fees, 2-hour cancellation + package policy, since 2017, trust strip, home-care radius, founder qualifications, alternate phone); virtual-appointment, knee landing, privacy meta; 6 blog posts rewritten | `docs/content/`, `design/ai-studio/src/{components/HeroSection,components/FounderProfile,components/SiteFooter}.tsx`, `src/data/clinicData.ts` |
+| 2026-11-30 | AI Studio draft: hero photos → responsive WebP + preload, real branch photos on the location cards, Stitch placeholder images/data removed, HDR downsampled, background + layout pickers removed (local `?lab` only, not migrated) | `design/ai-studio/{public/img,public/hdri,src/lab.ts,src/App.tsx,src/pages/InnerPage.tsx,src/pages/LayoutPicker.tsx,src/components/{HeroSection,SanctuaryImage,KineticWave}.tsx,src/data/clinicData.ts,index.html}` |
+| 2026-11-30 | WP theme port Task 1–2 (local only): local crawl checker; sapphire tokens; page types like the draft; one H1 per page (H1s inside old content become H2); every page renders via an article fallback; internal links skip redirects; alternate phone in the footer | `scripts/check-local.mjs`, `scripts/tests/`, `tailwind.config.js`, `wp-theme/healing-hands/` |
+| 2026-11-30 | WP theme port Task 3 (local only): content-push script renders the new copy (53 pages) and rebuilds 6 page-builder pages from the scrape into local WordPress, H1 in `_hh_h1`, Yoast title only where changed, new metas; every page backed up first, `--restore` tested. **Replaced:** the removed booking plugin's code with a "Book Appointment" link (same as live, 28 Nov). Merienda self-hosted; YouTube loads on click | `scripts/wp-content.mjs`, `scripts/wp-push.mjs`, `scripts/wp/push.php`, `wp-theme/healing-hands/` |
+| 2026-11-30 | WP theme port Task 4 (local only): designed service, therapy, symptom, landing and hub templates (sapphire steps band, therapy switcher, body figure, guide index, contents card); patient reviews and blog posts matched to each page's topic with the draft's own rules (quotes word for word) | `scripts/export-related.mjs`, `wp-theme/healing-hands/{inc/care.php,inc/related.json,template-parts/page,template-parts/blocks}` |
+| 2026-11-30 | WP theme port Task 5 (local only): branch pages with address card (both phones, directions link), visit steps band and that branch's reviews; contact page with the three clinics; booking page with the original CF7 "Get a Call Back" form (thank-you redirect kept) and the cancellation/package policy; FAQ page as searchable accordions; team, about and careers | `wp-theme/healing-hands/template-parts/page/{branch,contact,book,faq,team,about,careers}.php`, `assets/js/main.js` |
+| 2026-11-30 | WP theme port Task 6 (local only): blog post template (byline with date and "updated" date, topic chips, booking card, up to 2 on-topic reviews, related posts), testimonial pages (quote in Merienda, verbatim), archive headings without the "Category:" prefix | `wp-theme/healing-hands/template-parts/page/{post,testimonial}.php`, `functions.php` |
+| 2026-11-30 | WP theme port Task 7 batch 1 (local only): homepage hero (the draft H1 and lede, responsive WebP photos with preload), "Your first visit", the four phases, the 10 homepage FAQs and "Plan your visit" with the original CF7 form. Proof strip shows only confirmed items ("Since 2017", "No referral"); rating/reviews/patients appear once verified (`HH_TRUST`). **Removed** from the homepage: the earlier theme's About, Why Us and News sections (not in the approved draft) | `wp-theme/healing-hands/{front-page.php,template-parts/home/,inc/home.json,inc/data.php,inc/care.php,functions.php}`, `scripts/export-home.mjs` |
+| 2026-11-30 | WP theme port Task 7 batch 2 (local only): symptom finder (10 regions as accordions beside the body figure; 2D, the 3D map is still an open decision), "Treatments we use", "Physiotherapy services in Bangalore", the three clinics (real photos and addresses; hours and access left out until confirmed), the team roster and patient testimonials (verbatim, Merienda). **Changed:** the cupping card text drops "releasing the toxins" and "most effective", as on the rewritten cupping page. **Removed:** the GSAP team animation and its scripts (no animation libraries left) | `wp-theme/healing-hands/template-parts/home/`, `assets/img/{team,therapies}/`, `functions.php` |
+| 2026-11-30 | WP theme port Task 8 (local only): the kinetic wave background as plain WebGL2 (3.7 KB gzipped, same shaders as the draft's light theme), on every page, starting after load; still frame under reduced motion; none without WebGL2 | `wp-theme/healing-hands/assets/js/wave.js`, `functions.php` |
+| 2026-11-30 | WP theme port Task 9 (local only): MedicalClinic schema for each branch (real address, both phones, founded 2017, linked to the Organization; JP Nagar coordinates only; no opening hours until confirmed); Yoast Organization gets phone, email and founding year. The wrong Kivihealth "JP Nagar" block is gone (it was hard-coded in the old theme) | `wp-theme/healing-hands/inc/schema.php` |
+| 2026-11-30 | WP theme port Task 10 (local only): speed pass (jQuery and form code only on form pages and never render-blocking, form-plugin CSS replaced by theme styles, wave starts on first interaction, icon boxes fixed, body font `optional`: local Lighthouse mobile 92–96 on inner pages, home 84 → 93 with compression like LiteSpeed; CLS 0); floating Book bar hides over page heroes; homepage Yoast title/meta added to the push; `--live --dry-run` launch rehearsal; launch checklist rewritten. **Fixed:** 9 copy files edited on 29 Nov had Windows line endings, so their header (URL, meta…) showed as body text in the draft and locally; both build scripts now normalise line endings and the crawler flags any leak | `wp-theme/healing-hands/`, `scripts/`, `design/ai-studio/scripts/build-site.mjs`, `docs/content/home.md` |
+| 2026-11-30 | WP visual match, steps 1–4 (local only; the owner said the first port looked "way too different" from the approved draft; option b: 3D on desktop only). Theme CSS moved to Tailwind v4 with the draft's own stylesheet copied in (`src/draft.css`), so templates now reuse the draft's exact classes. Header, footer, support hub and every homepage section were **rebuilt from the draft's markup**: hero, divider, first visit (scroll-scrubbed acts; WebGL melt still to come), four phases, symptom explorer (still body image; 3D map still to come), therapy card stack, services bento with the draft's diagrams, pinned clinic stack, team grid, sliding testimonials, tabbed FAQ, booking. **Kept on purpose:** original logo instead of the draft's wordmark; no dark-mode toggle; trust figures (rating, reviews, patients) still hidden until verified; clinic hours, access and lead clinician hidden until confirmed (`HH_CLINIC_DETAILS`). **Changed:** booking uses the real CF7 form (name, email, phone) in the draft layout, because the draft's branch, date and time pickers had no backend; the support hub buttons call the clinic and open the booking page; the floating Book/WhatsApp pill is **replaced** by the draft's support hub; the paper grain is **removed** (not in the draft) | `wp-theme/healing-hands/`, `scripts/export-home.mjs`, `scripts/compare-visual.mjs`, `package.json` |
