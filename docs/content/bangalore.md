@@ -18,6 +18,6 @@ All three clinics share one number for calls and WhatsApp: [888 444 7808](tel:+9
 ### Do all clinics offer the same treatments?
 Most treatments are available at every clinic. Tell us what you need when you book and we will suggest the best clinic and physiotherapist.
 ### What are your opening hours?
-[[FACT:hours-all|We are open six days a week, mornings and evenings. Call to confirm today's hours at your nearest clinic.]]
+JP Nagar and Jayanagar open Monday to Saturday, 8 AM to 1 PM and 5 PM to 9 PM. BTM Layout is open 8 AM to 9 PM without a break.
 ### Do I need an appointment?
 It is best to book, so a physiotherapist has time set aside for you. You can call or WhatsApp, even on the same day.

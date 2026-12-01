@@ -11,7 +11,7 @@ Everything you need to reach our JP Nagar clinic on Sarakki Main Road: the addre
 ## Getting here
 Address: 64/2, Sarakki Main Road, Sarakki Nagar 1st Phase, JP Nagar, Bengaluru, Karnataka 560078.
 Landmark: On Sarakki Main Road, in Sarakki Nagar, JP Nagar 1st Phase. Tap "Get directions" above to open the route in Google Maps.
-Opening hours: [[FACT:hours-jp|Open six days a week. Call to confirm today's hours.]]
+Opening hours: Open Monday to Saturday, 8 AM to 1 PM and 5 PM to 9 PM.
 Getting in: [[FACT:access-jp|If stairs or walking are difficult, tell us when you book and we will plan your arrival with you.]]
 ## Get in touch
 Phone and WhatsApp: [888 444 7808](tel:+918884447808), the same number for all three clinics. We reply on WhatsApp with available times and directions.

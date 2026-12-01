@@ -12,7 +12,7 @@ Looking for the best physiotherapy clinic in JP Nagar? Healing Hands JP Nagar is
 ![Exercise area of a Physiotherapy clinic](https://hhphysio.com/wp-content/uploads/2022/08/JP-Nagar-New.jpg)
 ## Plan your visit to JP Nagar
 Healing Hands JP Nagar is at 64/2, Sarakki Main Road, Sarakki Nagar 1st Phase, JP Nagar, Bengaluru 560078. Call or WhatsApp [888 444 7808](tel:+918884447808) to book, or use the booking form on this page and we will call you back.
-Opening hours: [[FACT:hours-jp|Open six days a week, mornings and evenings. Call to confirm today's hours.]]
+Opening hours: Open Monday to Saturday, 8 AM to 1 PM and 5 PM to 9 PM.
 Getting in: [[FACT:access-jp|Tell us when you book if stairs or walking are difficult, and we will plan your arrival with you.]]
 Languages: [[FACT:languages|Tell us which language you are most comfortable in when you book.]]
 Close to: JP Nagar 1st to 6th Phase, Sarakki, Banashankari, Kumaraswamy Layout, Jayanagar and Bannerghatta Road. If you are further away, call us and we will suggest the easiest clinic.

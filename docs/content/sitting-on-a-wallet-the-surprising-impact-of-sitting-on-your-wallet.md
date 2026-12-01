@@ -17,6 +17,13 @@ Think about how many hours you spend sitting each day – whether it’s at your
 3. Circulation Issues: Sitting on a wallet can also impede proper blood circulation. The pressure from the wallet can restrict blood flow to the legs and feet, leading to numbness and discomfort.
 4. Muscle Imbalances: The body is a finely tuned machine, and even small disruptions can throw it off balance. Sitting on a wallet regularly can lead to muscle imbalances. The muscles on one side of your buttocks may become tighter and stronger, while those on the other side could become weaker and overstretched. This muscle imbalance can contribute to hip, back, and even knee pain.
 5. Back Pain: Perhaps the most noticeable impact of sitting with a wallet in your pocket is the potential for back pain. As your spine adjusts to accommodate the wallet’s presence, it can strain the muscles, ligaments, and discs in your back. Over time, this strain can lead to chronic back pain, making even simple activities a source of discomfort.
+## What happens in your pelvis and back
+- Your pelvis rises on the side of the wallet, and your lower back bends towards it to keep you balanced.
+- Your mid back curves the other way so your eyes stay level.
+- Muscles on the wallet side, such as the quadratus lumborum, shorten and work less efficiently.
+- This adds stress to the sacroiliac joint on that side.
+- On the other side, the pelvic muscles lengthen while the mid-back muscles tighten and ache.
+- The small muscles that steady your spine get overstretched, so you tire sooner when sitting.
 ## Breaking the Habit
 Now that we understand the potential impacts of sitting on a wallet, how can we break this habit and mitigate its effects on our health?
 1. Empty Your Back Pocket: The simplest solution is to empty your back pocket before sitting down. Place your wallet on a nearby surface, like a desk or table, to ensure you’re not sitting on it.
@@ -28,4 +35,9 @@ Now that we understand the potential impacts of sitting on a wallet, how can we 
 It’s fascinating how such a seemingly minor habit can have far-reaching impacts on our health. Sitting with a wallet in your back pocket might appear harmless, but the cumulative effects over time can lead to postural imbalances, nerve compression, circulation issues, muscle imbalances, and back pain. By making small changes in our habits, such as emptying our back pockets and prioritizing proper seating, we can protect our bodies from these potential issues. Remember, it’s the little things we do every day that contribute to our overall well-being.
 ## When to see a physiotherapist
 If moving your wallet hasn't eased buttock or leg pain within a couple of weeks, have it checked. Read about [back pain physiotherapy in Bangalore](https://hhphysio.com/symptoms/back-pain/), including the symptoms that need a doctor urgently.
-Also Read: [What happens in your pelvis and back when you sit on a wallet](https://hhphysio.com/wallet-in-back-pocket-causes-health-issues/)
+
+## Questions about wallets and back pain
+### Can a wallet really cause sciatica?
+Sitting on a thick wallet for long periods can irritate the sciatic nerve in the buttock and cause sciatica-like pain. It usually settles once you stop.
+### How long does it take to feel better?
+Mild pain often eases within days to a few weeks of moving the wallet. Pain that lingers needs an assessment, and numbness around the groin, loss of bladder or bowel control or worsening leg weakness needs a doctor urgently.

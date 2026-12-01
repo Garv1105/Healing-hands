@@ -641,6 +641,28 @@ Your request: write the 9 missing symptom pages, replace the About Us wording wi
 - **Name check:** you wrote "Vikas Jyoti"; the site, team page and About all say **Dr Vinayak Jyoti**, so that is what is used.
 - **Pushed:** build-site → export-related/home/seo → CSS → `wp-push --local`: 84 pages updated, 9 created, 2 unpublished. Checked with curl only (new pages 200 with one H1 and the reviewer; retired URLs 301; About renders the new copy). No deep tests or screenshots.
 
+### 1 Dec 2026 (2): verified Google figures and hours, homepage trust row, glass bars, All Clinics cards, testimonial arrows, contact photo, Contact Form 7, merged posts (local copy; live untouched)
+Your request, in order. Nothing was pushed to Vercel or live; checked with curl only (no screenshots, no long tests).
+- **Diploma restored:** "Diploma in Applied Physiology (Professional Kinesiology)" is back under Dr Vinayak Jyoti on the team page.
+- **Google figures (read from Google Maps' own embed, 1 Dec):** 4.9★ at all three clinics; JP Nagar 431, Jayanagar 231, BTM 353 reviews (1,015). **Coordinates** added to the schema for Jayanagar (12.9293187, 77.5822431) and BTM (12.9135886, 77.6031917); JP Nagar's old ones were about 1.9 km off and are **replaced** (12.9141945, 77.5789806).
+- **Opening hours (from hhphysio.com's own pages):** JP Nagar and Jayanagar Mon–Sat 8 AM – 1 PM and 5 PM – 9 PM; BTM Mon–Sat 8 AM – 9 PM. Now **shown** on branch, contact, clinic cards and the side "Visit" card, added to the schema (`openingHoursSpecification`), and the 8 "call to confirm hours" placeholders in branch/contact/Bangalore copy are **replaced** with the real hours. Clinical-lead and access notes stay hidden (unconfirmed).
+- **Not added:** star-rating markup (`aggregateRating`). Google ignores self-published ratings for local businesses and can penalise it.
+- **Homepage trust row:** "No referral" **removed**; **added** "4.9★ Google rating at all three clinics", "1,000+ Google reviews…", "12,000+ Patients helped…" before "Since 2017". The small "No referral needed" line under the hero buttons is unchanged.
+- **Top bar and therapy sub-menu:** less see-through, so scrolling text no longer collides (scrolled header 62% → 90% opaque with stronger blur; at top 60% → 80%; therapy switcher 84% → 94%).
+- **All Clinics (`/bangalore/`):** the card grid is **replaced** with three full clinic cards stacked one under another, the same card as the homepage (shared `template-parts/blocks/clinic-card.php`).
+- **Testimonials:** the big quote is now a row of all 5 testimonials with **left/right arrows**, a "1 / 5" counter and swipe. One H1 per page is kept.
+- **Contact Us:** JP Nagar's photo was missing because it doubles as the page's featured image and was lifted out of the text; **put back** above its section.
+- **Contact Form 7:** 5.4.2 → **6.1.7** on the local copy (old version saved in `.local/plugin-backup/`). 6.2.x needs PHP 8.3; the site (and live) runs 8.2. Both forms render; a real submit and the thank-you redirect are still to be tried.
+- **Overlapping posts merged (6 retired, one-hop 301 each; kept as drafts, restorable).** Survivors chosen by Search Console traffic; each keeps its URL, title and byline and gained the other posts' useful points:
+  - `/wallet-in-back-pocket-causes-health-issues/` → `/sitting-on-a-wallet-…/` (**added** pelvis/back mechanics and FAQ)
+  - `/how-to-reach-10000-steps-a-day/` → `/what-are-the-benefits-of-walking-10000-steps-a-day/` (**added** "How to reach 10,000 steps")
+  - `/importance-of-good-posture/`, `/good-or-bad-posture-…/`, `/posture-matters-…/` → `/the-importance-of-good-posture-how-physiotherapy-…/` (**added** good and poor posture signs, self-check, standing routine, sitting). The audit's cluster note suggested `/importance-of-good-posture/` as primary; it had 56 impressions against 501, so the other was kept.
+  - `/the-hidden-dangers-of-poor-posture-…/` → `/how-poor-posture-causes-neck-pain-…/` (**added** wider effects, urgent warning signs, links)
+  - **Dropped** as unsupported: posture "increases serotonin", wallet "restricts circulation" extras, "live a pain-free life".
+  - Kept separate (different intent): desk-job posture, posture and mental health.
+  - Links in other pages to retired URLs are rewritten to the survivor at build time.
+
+
 
 
 ---
@@ -664,7 +686,7 @@ Your request: write the 9 missing symptom pages, replace the About Us wording wi
 5. [ ] Upload `wp-theme/healing-hands/` (includes the built CSS, fonts, images, `inc/related.json`, `inc/home.json`) and activate it. Rollback = re-activate Physio-qt.
 6. [ ] Run the live content push (55 pages: new copy, H1s, Yoast descriptions, 5 Yoast title changes listed by the dry run; page-builder pages rebuilt). Rollback = `--restore` from the live backups.
 7. [ ] Deactivate WPBakery and SiteOrigin (only after step 6, so no page shows raw builder code). Deactivate Click to Chat (the theme has its own WhatsApp button).
-8. [ ] Update Contact Form 7 (5.4.2 has known security holes); submit the "Get a Call Back" form once and confirm the email and the thank-you redirect.
+8. [ ] Update Contact Form 7 on live to **6.1.7** (done locally 1 Dec; 6.2.x needs PHP 8.3, so upgrade PHP first if you want it); submit the "Get a Call Back" form once and confirm the email and the thank-you redirect.
 9. [ ] Check Appearance → Menus → Primary (the theme skips redirect hops anyway).
 10. [ ] LiteSpeed → Purge All.
 11. [ ] `node scripts/check-local.mjs --base=https://hhphysio.com` (titles, metas, canonicals, one H1, no shortcodes) and `node scripts/crawl-original.mjs` to compare with `original-site/`.
@@ -676,6 +698,7 @@ Your request: write the 9 missing symptom pages, replace the About Us wording wi
 17. [ ] Check the security headers on https://hhphysio.com/ (`curl -sI`); a week later, if nothing broke, raise HSTS in `functions.php` to `max-age=31536000`.
 18. [ ] The live content push must **create** the 9 new symptom pages (children of /symptoms/) and **unpublish** `/services/chiropractor-treatment/` and `/services/applied-physiology/` (the theme then 301s them). The local `wp-push` already does both; build the same into the live mode (step 4). Then submit the sitemap so Google finds the 9 new URLs.
 19. [ ] Each credited clinician (Dr Vinayak Jyoti, Dr Iba K, Dr Baijnath Agrawal) confirms the pages credited to them in `inc/clinicians.php`.
+20. [ ] The live content push must also **unpublish the 6 merged posts** in `docs/content/retired.json` (theme 301s them). Re-check the homepage review figures against Google that week.
 
 ---
 
@@ -722,3 +745,4 @@ Your request: write the 9 missing symptom pages, replace the About Us wording wi
 | 2026-11-30 | SEO-audit content round (copy files + theme, local only): 4 symptom pages treatment-first with Bangalore H1s, 10 therapy pages linked to symptoms/services/branches, About credentials + links, homepage map descriptive links, "Part of" hub box on every post (no tag chips), 19 blog posts rewritten or fixed (unsafe claims, dated titles, keyword stuffing, sciatica credit). All title/H1 changes listed in the 30 Nov (2) entry | `docs/content/`, `wp-theme/healing-hands/inc/hubs.json`, `inc/care.php`, `template-parts/page/post.php`, `template-parts/home/symptoms.php`, `scripts/export-hubs.mjs`, `scripts/derive-copy.mjs` |
 | 2026-11-30 | Clinic's updates (local only): Dr Karthik → BTM, Dr Iba at all 3 branches, Dr Paul removed; "Treatments we use" → 4 category cards; homepage services → 8 in the clinic's order; Services menu → 5 groups with sub-items + Home Care; Symptoms menu → 12 patient-worded items + Book an assessment. Live-site fixes built for launch: security headers, curated llms.txt, one-hop https redirect block. `wp-push --local` run | `docs/content/our-team.md`, 3 branch copy files, `clinicData.ts`, `siteNav.ts`, `scripts/export-home.mjs`, theme `header.php`, `functions.php`, `llms.txt`, `inc/*.json`, `inc/draft.php`, `inc/data.php`, `template-parts/home/{therapies,services}.php`, `template-parts/page/team.php`, `assets/js/main.js`, `docs/launch/htaccess-redirect.conf` |
 | 2026-12-01 | 9 new symptom pages; About Us replaced with the owner's text; smooth in-page scrolling; Chiropractic + Applied Physiology pages retired (unpublished + 301) and every mention removed; clinician review credits on all posts and care pages (byline, reviewer box, `reviewedBy` schema). `wp-push --local` run | `docs/content/symptoms__*.md` (9 new), `about-us.md`, `symptoms.md`, `retired.json`, branch/manual-therapy/spine-day/posture/near-me copy files, `our-team.md`, `scripts/wp-content.mjs`, `scripts/wp/push.php`, `scripts/wp-push.mjs`, `scripts/export-seo.mjs`, theme `inc/clinicians.php`, `inc/seo.json`, `inc/related.json`, `inc/nav.json`, `inc/data.php`, `functions.php`, `llms.txt`, `src/main.css`, `template-parts/page/{about,post,team}.php`, `template-parts/blocks/body.php`; draft `build-site.mjs`, `related.ts`, `siteNav.ts` |
+| 2026-12-01 | Google rating/review figures, coordinates and hours verified and published; homepage trust row; more opaque header and therapy sub-menu; All Clinics as stacked full cards; testimonial arrows; JP Nagar contact photo; Contact Form 7 6.1.7; founder diploma restored; 6 overlapping posts merged with 301s. Local only | theme `inc/{data,schema,draft}.php`, `template-parts/{blocks/clinic-card,home/{hero,clinics},page/{hub,testimonial,contact,branch}}.php`, `header.php`, `assets/js/main.js`, `src/draft.css`, `inc/{seo,related}.json`, 4 merged copy files, branch/contact/Bangalore copy, `our-team.md`, `retired.json`, `FACTS.md`, `scripts/export-seo.mjs`, draft `build-site.mjs` |

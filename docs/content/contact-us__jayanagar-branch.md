@@ -11,7 +11,7 @@ Everything you need to reach our Jayanagar clinic in 4th Block: the address, a l
 ## Getting here
 Address: #54, 7th B Main Road, Jayanagar 4th Block, Bengaluru, Karnataka 560011.
 Landmark: Opposite the Ganesha Temple and near Cauvery Emporium, on 7th B Main Road. Tap "Get directions" above to open the route in Google Maps.
-Opening hours: [[FACT:hours-jaya|Open six days a week. Call to confirm today's hours.]]
+Opening hours: Open Monday to Saturday, 8 AM to 1 PM and 5 PM to 9 PM.
 Getting in: [[FACT:access-jaya|If stairs or walking are difficult, tell us when you book and we will plan your arrival with you.]]
 ## Get in touch
 Phone and WhatsApp: [888 444 7808](tel:+918884447808), the same number for all three clinics. We reply on WhatsApp with available times and directions.

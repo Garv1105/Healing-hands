@@ -15,11 +15,15 @@ const HH_PHONE_ALT_DISPLAY = '890 415 9259';
 const HH_EMAIL         = 'HealingHandsBLR@gmail.com';
 const HH_WHATSAPP      = '918884447808';              // Click to Chat plugin setting
 /**
- * Homepage trust figures. The clinic gave estimates on 29 Nov 2026 (about 4.9★, 980+ Google reviews, 12,000+ patients)
- * but asked for them to be verified first: fill a value in (e.g. '4.9★' => 'Google rating across our three clinics')
- * only once checked against the live Google profile and clinic records. Empty = not shown.
- */
-const HH_TRUST = [];
+ * Homepage trust row (value => label), shown before "Since 2017". Checked 1 Dec 2026: Google Maps shows 4.9 at all
+ * three clinics with 431 (JP Nagar) + 231 (Jayanagar) + 353 (BTM) = 1,015 reviews; "12,000+ patients" is the owner's
+ * About Us text. Re-check the review figures now and then.
+ * */
+const HH_TRUST = [
+	'4.9★'    => 'Google rating at all three clinics',
+	'1,000+'  => 'Google reviews from patients across Bangalore',
+	'12,000+' => 'Patients helped back to work, sport and daily life',
+];
 const HH_BOOK_URL      = '/book-appointment/';        // original "Book Now" target
 const HH_YOUTUBE_ID    = 'l7ARrWEA1jM';               // "Expert Physiotherapists" video
 const HH_LOGO          = '/wp-content/uploads/2021/01/logo-straight-min-e1626264330426.png'; // original logo, 360x90

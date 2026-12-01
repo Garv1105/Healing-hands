@@ -1,7 +1,7 @@
 <?php
 /**
  * Branch (/bangalore/best-…/ and /contact-us/<branch>/): the draft's BranchPage (pages/templates-clinic.tsx): the
- * clinic's facts card (address, directions, phone; hours hidden until confirmed), a photo mosaic, the map on click,
+ * clinic's facts card (address, directions, phone; hours), a photo mosaic, the map on click,
  * the article (its photos moved to the mosaic), the branch's own reviews, then "Inside the clinic" for extra photos.
  */
 $c    = hh_split_content();
@@ -31,7 +31,7 @@ $maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Heal
 			<div class="hh-card mt-9 p-7">
 				<ul class="space-y-4 text-[15px]">
 					<li class="flex gap-3"><?php echo hh_lucide( 'map-pin', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><address class="not-italic hh-ink"><?php echo esc_html( $cl['address'] ); ?><a href="<?php echo esc_url( $maps ); ?>" target="_blank" rel="noopener noreferrer" class="mt-1.5 flex w-fit items-center gap-1 text-[14px] font-semibold text-[#0F52BA]">Get directions <?php echo hh_lucide( 'arrow-up-right', 'h-3.5 w-3.5' ); ?></a></address></li>
-					<?php if ( HH_CLINIC_DETAILS ) : ?><li class="flex gap-3"><?php echo hh_lucide( 'clock', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><span class="hh-ink"><?php echo esc_html( $cl['hours'] ); ?></span></li><?php endif; ?>
+					<li class="flex gap-3"><?php echo hh_lucide( 'clock', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><span class="hh-ink"><?php echo esc_html( $cl['hours'] ); ?></span></li>
 					<li class="flex gap-3"><?php echo hh_lucide( 'phone', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><span><a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="hh-ink font-semibold hover:underline underline-offset-4"><?php echo esc_html( $cl['phone'] ); ?></a><span class="hh-muted"> · </span><a href="tel:+91<?php echo esc_attr( HH_PHONE_ALT ); ?>" class="hh-muted hover:underline underline-offset-4"><?php echo esc_html( HH_PHONE_ALT_DISPLAY ); ?></a></span></li>
 				</ul>
 				<div class="mt-7 flex flex-wrap gap-3 border-t hh-rule pt-6">

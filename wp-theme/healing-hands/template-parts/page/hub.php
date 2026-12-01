@@ -22,7 +22,15 @@ $n        = count( $children );
 			<?php endif; ?>
 		</div>
 	</header>
-	<?php if ( $children ) : ?>
+	<?php if ( 'bangalore' === $key ) : $clinics = hh_home_data()['clinics']; // All Clinics: one full card per branch, stacked ?>
+		<section class="hh-wrap space-y-8 pb-24" aria-label="Our clinics">
+			<?php foreach ( $clinics as $i => $cl ) : ?>
+				<div class="hh-reveal">
+					<?php get_template_part( 'template-parts/blocks/clinic-card', null, [ 'c' => $cl, 'i' => $i, 'n' => count( $clinics ), 'book' => home_url( HH_BOOK_URL ) ] ); ?>
+				</div>
+			<?php endforeach; ?>
+		</section>
+	<?php elseif ( $children ) : ?>
 		<section class="hh-wrap pb-24">
 			<ul class="grid auto-rows-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
 				<?php foreach ( $children as $i => $ch ) : $big = 0 === $i && $n > 4; $img = hh_card_img( $ch ); $desc = get_post_meta( $ch->ID, '_yoast_wpseo_metadesc', true ); ?>

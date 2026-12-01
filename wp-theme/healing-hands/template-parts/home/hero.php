@@ -2,14 +2,13 @@
 /**
  * Homepage hero: markup copied from the draft's HeroSection.tsx (visual match step 4). The page's only H1.
  * The 3D spine mounts into [data-hero-3d] on desktop only (step 5); phones keep the photos.
- * Trust figures (rating, reviews, patients) show only once confirmed (HH_TRUST in inc/data.php); "Since 2017" is confirmed.
+ * Trust row: HH_TRUST (inc/data.php: Google rating, reviews, patients) plus "Since 2017".
  */
 $img   = get_template_directory_uri() . '/assets/img/';
 $proof = array_merge(
 	array_filter( HH_TRUST ),
 	[
-		'Since 2017'  => 'Physiotherapy in JP Nagar, Jayanagar and BTM Layout, plus home visits',
-		'No referral' => 'Book directly. You don’t need a diagnosis to come in',
+		'Since 2017' => 'Physiotherapy in JP Nagar, Jayanagar and BTM Layout, plus home visits',
 	]
 );
 ?>

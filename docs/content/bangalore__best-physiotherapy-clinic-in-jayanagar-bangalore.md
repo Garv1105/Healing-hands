@@ -13,7 +13,7 @@ Looking for the best physiotherapy clinic in Jayanagar? You'll find Healing Hand
 ![Healing Hands Advanced Physiotherapy Clinic - Jayanagar Branch,, Workout Area](https://hhphysio.com/wp-content/uploads/2021/07/Jayanagar-Branch-Workout-Area-Healing-Hands-Advanced-Physiotherapy-Clinic.webp)
 ## Plan your visit to Jayanagar
 Healing Hands Jayanagar is at #54, 7th B Main Road, 4th Block, Jayanagar, Bengaluru 560011, opposite the Ganesha Temple and near Cauvery Emporium. Call or WhatsApp [888 444 7808](tel:+918884447808) to book, or use the booking form on this page and we will call you back.
-Opening hours: [[FACT:hours-jaya|Open six days a week, mornings and evenings. Call to confirm today's hours.]]
+Opening hours: Open Monday to Saturday, 8 AM to 1 PM and 5 PM to 9 PM.
 Getting in: [[FACT:access-jaya|Tell us when you book if steps are difficult, and we will explain exactly how to get in.]]
 Languages: [[FACT:languages|Tell us which language you are most comfortable in when you book.]]
 Close to: Jayanagar 1st to 9th Block, Basavanagudi, South End Circle, Banashankari and JP Nagar. If you are further away, call us and we will tell you which clinic is easiest to reach.

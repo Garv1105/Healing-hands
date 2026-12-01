@@ -10,10 +10,10 @@ Spec: `docs/superpowers/specs/2026-11-28-patient-journey-content-design.md` §9.
 
 | Key | Candidate value (not yet confirmed) | Source | Status |
 |---|---|---|---|
-| `hours-jp` | Mon–Sat 8 AM – 1 PM, 5 PM – 9 PM | landing pages | to confirm |
-| `hours-jaya` | Mon–Sat 8 AM – 1 PM, 5 PM – 9 PM | landing pages | to confirm |
-| `hours-btm` | Mon–Sat 8 AM – 9 PM, no break | landing pages | to confirm |
-| `hours-all` | Monday to Saturday from 8 AM, evening slots until 9 PM | landing pages | to confirm |
+| `hours-jp` | Mon–Sat 8 AM – 1 PM, 5 PM – 9 PM | hhphysio.com landing pages, owner 1 Dec 2026 | **confirmed, filled in** |
+| `hours-jaya` | Mon–Sat 8 AM – 1 PM, 5 PM – 9 PM | hhphysio.com landing pages, owner 1 Dec 2026 | **confirmed, filled in** |
+| `hours-btm` | Mon–Sat 8 AM – 9 PM, no break | hhphysio.com landing pages, owner 1 Dec 2026 | **confirmed, filled in** |
+| `hours-all` | Monday to Saturday from 8 AM, evening slots until 9 PM | hhphysio.com landing pages, owner 1 Dec 2026 | **confirmed, filled in** |
 | `access-jp` | Ground floor, no stairs | landing pages | to confirm |
 | `access-jaya` | A few steps down (lower ground floor) | landing pages | to confirm |
 | `access-btm` | First floor, with lift | landing pages | to confirm |
@@ -47,3 +47,12 @@ Spec: `docs/superpowers/specs/2026-11-28-patient-journey-content-design.md` §9.
 ## Owner-stated 1 Dec 2026 (About Us text)
 - Patients helped: "more than 12,000" (now on About Us; homepage `HH_TRUST` still empty until verified).
 - Hours: "Open Monday to Saturday from 8 AM, with evening slots till 9 PM" (now on About Us). Candidate for `hours-all`; per-branch slots still unconfirmed.
+
+## Google Maps check, 1 Dec 2026
+| Clinic | Rating | Reviews | Latitude, longitude |
+|---|---|---|---|
+| JP Nagar | 4.9 | 431 | 12.9141945, 77.5789806 |
+| Jayanagar | 4.9 | 231 | 12.9293187, 77.5822431 |
+| BTM Layout | 4.9 | 353 | 12.9135886, 77.6031917 |
+
+Total 1,015 reviews. Shown on the homepage as "4.9★" and "1,000+". The old JP Nagar coordinates (12.8978624, 77.5845084) were about 1.9 km off and are replaced.

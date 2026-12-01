@@ -28,6 +28,15 @@ Walking 10000 steps a day can also increase your energy levels and reduce feelin
 Walking 10000 steps a day can also improve your sleep quality. Walking can help regulate your sleep-wake cycle, making it easier to fall asleep and stay asleep. Studies have shown that regular walking can improve sleep quality and reduce the risk of sleep disorders such as insomnia.
 ## Conclusion:
 In conclusion, walking 10000 steps a day has numerous benefits for overall health and well-being. It can improve cardiovascular health, aid in weight management, reduce the risk of chronic diseases, improve mental health, increase energy levels, and improve sleep quality. By incorporating walking into your daily routine, you can enjoy these benefits and improve your overall quality of life.
+## How to reach 10,000 steps a day
+10,000 steps is a popular daily target rather than an official guideline, and any increase in your steps helps. Start from what you manage now and add a little each week.
+- Track your steps with your phone, a pedometer or a fitness band.
+- Take the stairs instead of the lift where you can.
+- Walk or cycle to work, or get off the bus or metro a stop early.
+- Set an hourly reminder to get up and walk for a few minutes.
+- Take a short walk at lunch, perhaps with colleagues.
+- Park a little farther away.
+- Walk during phone calls at home or in the office, never while crossing or walking beside traffic.
+- Set small goals, such as 5,000 and then 7,500 steps, and notice when you reach them.
 ## If walking hurts
 If knee, hip or back pain is what keeps your step count down, physiotherapy can help you walk further with less pain. See [knee pain physiotherapy in Bangalore](https://hhphysio.com/symptoms/knee-pain/).
-Also Read: [How to reach 10000 steps a day](https://hhphysio.com/how-to-reach-10000-steps-a-day/)

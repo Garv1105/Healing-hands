@@ -76,6 +76,7 @@ Our team also includes a Consultant Physician (Ayur), Dr Baijnath Agrawal, for p
 ## Qualifications
 ### Dr Vinayak Jyoti (PT), Founder and Clinical Director
 - Bachelor of Physiotherapy (BPT)
+- Diploma in Applied Physiology (Professional Kinesiology)
 - Certified Manual Therapist
 - Certified Dry Needling Therapist
 - Cupping Therapy

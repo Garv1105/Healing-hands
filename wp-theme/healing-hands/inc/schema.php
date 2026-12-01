@@ -3,15 +3,15 @@
  * Structured data (plan Task 9; JSON-LD from hhphysio.com-audit/findings/schema.md).
  * - Yoast's Organization gets the phone numbers, email and founding year (2017, confirmed by the clinic 29 Nov 2026).
  * - One MedicalClinic per branch, linked to that Organization: all three on the homepage and /bangalore/,
- *   one on each branch page. Real addresses only; JP Nagar is the only branch with confirmed coordinates, and opening
- *   hours stay out until the clinic confirms them (docs/content/FACTS.md).
+ *   one on each branch page. Coordinates from Google Maps and hours from the clinic's live pages (1 Dec 2026).
+ *   No aggregateRating: Google ignores self-published ratings for local businesses.
  * The old Kivihealth block that called every page "JP Nagar" was hard-coded in the Physio-qt theme, so it is gone.
  */
 
 const HH_CLINICS_SCHEMA = [
-	'btm'       => [ 'Healing Hands Advanced Physiotherapy Clinic, BTM Layout', '/bangalore/best-physiotherapy-clinic-in-btm-layout-bangalore/', 'No. 22, 7th Cross, 1st B Main Rd, near Canara Bank Colony, BTM 2nd Stage', '560076', null ],
-	'jayanagar' => [ 'Healing Hands Advanced Physiotherapy Clinic, Jayanagar', '/bangalore/best-physiotherapy-clinic-in-jayanagar-bangalore/', '#54, 7th B Main Rd, Opp. Ganesha Temple, near Cauvery Emporium, Jayanagar 4th Block', '560011', null ],
-	'jpnagar'   => [ 'Healing Hands Advanced Physiotherapy Clinic, JP Nagar', '/bangalore/best-physiotherapy-clinic-in-jp-nagar-bangalore/', '64/2, Sarakki Main Rd, Sarakki Nagar 1st Phase, JP Nagar', '560078', [ 12.8978624, 77.5845084 ] ],
+	'btm'       => [ 'Healing Hands Advanced Physiotherapy Clinic, BTM Layout', '/bangalore/best-physiotherapy-clinic-in-btm-layout-bangalore/', 'No. 22, 7th Cross, 1st B Main Rd, near Canara Bank Colony, BTM 2nd Stage', '560076', [ 12.9135886, 77.6031917 ] ],
+	'jayanagar' => [ 'Healing Hands Advanced Physiotherapy Clinic, Jayanagar', '/bangalore/best-physiotherapy-clinic-in-jayanagar-bangalore/', '#54, 7th B Main Rd, Opp. Ganesha Temple, near Cauvery Emporium, Jayanagar 4th Block', '560011', [ 12.9293187, 77.5822431 ] ],
+	'jpnagar'   => [ 'Healing Hands Advanced Physiotherapy Clinic, JP Nagar', '/bangalore/best-physiotherapy-clinic-in-jp-nagar-bangalore/', '64/2, Sarakki Main Rd, Sarakki Nagar 1st Phase, JP Nagar', '560078', [ 12.9141945, 77.5789806 ] ],
 ];
 
 /** One MedicalClinic node. */
@@ -27,6 +27,10 @@ function hh_clinic_node( string $key ): array {
 		'telephone'          => [ '+91-888-444-7808', '+91-890-415-9259' ],
 		'medicalSpecialty'   => 'PhysicalTherapy',
 		'foundingDate'       => '2017',
+		'openingHoursSpecification' => array_map(
+			fn( $t ) => [ '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => [ 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ], 'opens' => $t[0], 'closes' => $t[1] ],
+			'btm' === $key ? [ [ '08:00', '21:00' ] ] : [ [ '08:00', '13:00' ], [ '17:00', '21:00' ] ]
+		),
 		'address'            => [ '@type' => 'PostalAddress', 'streetAddress' => $street, 'addressLocality' => 'Bengaluru', 'addressRegion' => 'Karnataka', 'postalCode' => $zip, 'addressCountry' => 'IN' ],
 	];
 	if ( $geo ) {

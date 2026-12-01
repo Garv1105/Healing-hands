@@ -1,6 +1,10 @@
 <?php
 /** Contact (/contact-us/): the draft's ContactPage (pages/templates-clinic.tsx): call / WhatsApp / email, the three branches as cards, then the page's remaining content. */
 $c     = hh_split_content();
+// the page's first photo (JP Nagar's) is lifted out of the text as a hero this template never shows: put it back
+if ( $c['hero'] ) {
+	$c['body'] = preg_replace( '#(<h2[^>]*>J\.?P\.? Nagar[^<]*</h2>)#i', '$1<figure><img src="' . esc_url( $c['hero']['src'] ) . '" alt="' . esc_attr( $c['hero']['alt'] ) . '" loading="lazy" decoding="async"></figure>', $c['body'], 1 );
+}
 $pages = [ 'jp-nagar' => '/contact-us/jp-nagar-branch/', 'jayanagar' => '/contact-us/jayanagar-branch/', 'btm-layout' => '/contact-us/btm-branch/' ];
 defined( 'HH_CLINIC_DETAILS' ) || define( 'HH_CLINIC_DETAILS', false );
 ?>
@@ -26,7 +30,7 @@ defined( 'HH_CLINIC_DETAILS' ) || define( 'HH_CLINIC_DETAILS', false );
 						<h2 class="font-serif text-[28px] leading-tight hh-ink"><a href="<?php echo esc_url( $url ); ?>" class="hover:text-[#0F52BA]"><?php echo esc_html( $cl['name'] ); ?></a></h2>
 						<ul class="mt-5 flex-1 space-y-4 text-[15px]">
 							<li class="flex gap-3"><?php echo hh_lucide( 'map-pin', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><span class="hh-ink"><?php echo esc_html( $cl['address'] ); ?><a href="<?php echo esc_url( $maps ); ?>" target="_blank" rel="noopener noreferrer" class="mt-1.5 flex w-fit items-center gap-1 text-[14px] font-semibold text-[#0F52BA]">Get directions <?php echo hh_lucide( 'arrow-up-right', 'h-3.5 w-3.5' ); ?></a></span></li>
-							<?php if ( HH_CLINIC_DETAILS ) : ?><li class="flex gap-3"><?php echo hh_lucide( 'clock', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><span class="hh-ink"><?php echo esc_html( $cl['hours'] ); ?></span></li><?php endif; ?>
+							<li class="flex gap-3"><?php echo hh_lucide( 'clock', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><span class="hh-ink"><?php echo esc_html( $cl['hours'] ); ?></span></li>
 							<li class="flex gap-3"><?php echo hh_lucide( 'phone', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="hh-ink font-semibold hover:underline underline-offset-4"><?php echo esc_html( $cl['phone'] ); ?></a></li>
 						</ul>
 						<a href="<?php echo esc_url( home_url( HH_BOOK_URL ) ); ?>" class="group hh-btn hh-btn-primary mt-7 w-full">Book at <?php echo esc_html( $cl['shortName'] ); ?> <?php echo hh_lucide( 'arrow-right', 'h-4 w-4 transition-transform group-hover:translate-x-1' ); ?></a>

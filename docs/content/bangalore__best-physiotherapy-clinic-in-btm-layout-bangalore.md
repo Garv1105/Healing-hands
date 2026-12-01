@@ -14,7 +14,7 @@ Looking for the best physiotherapy clinic in BTM Layout? Our BTM clinic is on 7t
 ![BTM Layout Branch - Healing Hands Advanced Physiotherapy Clinic](https://hhphysio.com/wp-content/uploads/2021/07/Healing-Hands-Advanced-Physiotherapy-Clinic-BTM-Branch.webp)
 ## Plan your visit to BTM Layout
 Healing Hands BTM Layout is at No. 22, 7th Cross, 1st B Main Road, BTM 2nd Stage, Bengaluru 560076, near Canara Bank Colony. Call or WhatsApp [888 444 7808](tel:+918884447808) to book, or use the booking form on this page and we will call you back.
-Opening hours: [[FACT:hours-btm|Open six days a week. Call to confirm today's hours.]]
+Opening hours: Open Monday to Saturday, 8 AM to 9 PM without a break.
 Getting in: [[FACT:access-btm|Tell us when you book if stairs are difficult, and we will tell you exactly how to reach the clinic.]]
 Languages: [[FACT:languages|Tell us which language you are most comfortable in when you book.]]
 Close to: BTM 1st and 2nd Stage, Madiwala, HSR Layout, Koramangala and Bannerghatta Road. If you are further away, call us and we will tell you which of our three clinics is easiest to reach.
@@ -51,7 +51,7 @@ Every plan moves through four phases. You move on only when you are ready, so yo
 After surgery, the first phase is **Protect** instead of Settle: we follow your surgeon's precautions and start safe early movement.
 ## Questions about the BTM Layout clinic
 ### Can I come before or after work?
-Yes. Tell us the time that suits you when you book. [[FACT:hours-btm|Call to check today's morning and evening slots.]]
+Yes. Tell us the time that suits you when you book. Open Monday to Saturday, 8 AM to 9 PM without a break.
 ### Is the clinic easy to reach if stairs are hard for me?
 [[FACT:access-btm|Tell us when you book and we will explain exactly how to get in, or suggest the clinic that is easiest for you.]] Physiotherapy at home is another option.
 ### Do I need a doctor's referral?

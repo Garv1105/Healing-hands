@@ -101,7 +101,14 @@ Read this first when continuing. It records everything done so far and everythin
 - New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
 - Pushed to the local WordPress copy on 30 Nov (round below). Next: the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
 
-## 1 Dec round (latest): done, pushed to local WP, committed
+## 1 Dec round 2 (latest): done, pushed to local WP, committed
+- Google (1 Dec): 4.9★; 431/231/353 reviews; coordinates + hours in schema and on pages (`docs/content/FACTS.md`). Homepage trust row = `HH_TRUST` (inc/data.php) + Since 2017.
+- Header/therapy sub-menu more opaque; `/bangalore/` = stacked clinic cards (`blocks/clinic-card.php`); testimonial arrows (`main.js [data-slide]`); contact JP Nagar photo; founder diploma restored.
+- Contact Form 7 6.1.7 locally (6.2.x needs PHP 8.3). **Still to try: one real form submit + thank-you redirect.**
+- 6 overlapping posts merged (`docs/content/retired.json`).
+- Next: owner review; launch checklist (diary Part 4, 20 steps). Open: Preventive Physiotherapy page, 36 or so "keep" posts' freshness pass, home-visit fee and access facts, mobile Lighthouse 90+, end checks.
+
+## 1 Dec round 1: done, pushed to local WP, committed
 - 9 new symptom pages (copy files `docs/content/symptoms__*.md`; `build-site.mjs` builds copy-only pages; `wp-push` creates missing pages flagged `create`). Menu, hub, llms.txt point at them.
 - About Us = owner's text (1 Dec). Smooth in-page scrolling (`src/main.css`).
 - Chiropractic + Applied Physiology retired: `docs/content/retired.json` (path → 301 target) drives build-site (left out), export-seo (301s), wp-push (unpublish). Every mention removed.

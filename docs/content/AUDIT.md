@@ -170,3 +170,14 @@ Done on the local copy, logged in `REDESIGN-DIARY.md` "30 Nov 2026 (3)": doctor 
 | `/good-or-bad-posture-your-path-to-a-pain-free-and-confident-life/` | post | ✅ | Copy file derived; "or chiropractor" removed |
 | `/physiotherapy-near-me/`, `/physiotherapist-near-me/`, `/physiotherapy-clinic-near-me/` | landing (noindex) | ✅ | Copy files derived; "Chiropractic Therapy" removed |
 | All posts + care pages | E-E-A-T | ✅ | Reviewed-by credit (Vinayak / Iba / Baijnath), see `inc/clinicians.php`; clinicians must confirm |
+
+## 1 Dec 2026 (2): merges and fixes
+| Page | Kind | Status | Notes |
+|---|---|---|---|
+| `/sitting-on-a-wallet-the-surprising-impact-of-sitting-on-your-wallet/` | post | ✅ merged into | Absorbed the 2022 wallet post |
+| `/what-are-the-benefits-of-walking-10000-steps-a-day/` | post | ✅ merged into | Absorbed "how to reach" |
+| `/the-importance-of-good-posture-how-physiotherapy-can-help-in-posture-correction/` | post | ✅ merged into | Absorbed 3 "why posture matters" posts |
+| `/how-poor-posture-causes-neck-pain-and-back-pain-and-how-to-prevent-it/` | post | ✅ merged into | Absorbed "hidden dangers" |
+| `/wallet-in-back-pocket-causes-health-issues/`, `/how-to-reach-10000-steps-a-day/`, `/importance-of-good-posture/`, `/good-or-bad-posture-your-path-to-a-pain-free-and-confident-life/`, `/posture-matters-simple-steps-to-look-feel-and-live-younger/`, `/the-hidden-dangers-of-poor-posture-and-its-impact-on-your-body/` | post | ➖ retired | One-hop 301 to the survivor |
+| Branch, contact, `/bangalore/` pages | clinic | ✅ | Real opening hours; coordinates in schema |
+

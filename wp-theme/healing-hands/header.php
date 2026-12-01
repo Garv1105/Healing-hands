@@ -32,7 +32,7 @@ $underline = function ( $active ) {
 	</div>
 
 	<div data-nav-bar class="relative mx-auto transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-3 sm:pt-4">
-		<div data-nav-surface class="nav-surface flex items-center justify-between gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[#FBF9F5]/60 backdrop-blur-md border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-full px-2 py-2.5">
+		<div data-nav-surface class="nav-surface flex items-center justify-between gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[#FBF9F5]/80 backdrop-blur-md border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-full px-2 py-2.5">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="Healing Hands home" class="shrink-0 hover:opacity-85 transition-opacity">
 				<img class="h-8 sm:h-9 w-auto" src="<?php echo esc_url( home_url( HH_LOGO ) ); ?>" alt="<?php echo esc_attr( HH_LOGO_ALT ); ?>" width="360" height="90" fetchpriority="high">
 			</a>

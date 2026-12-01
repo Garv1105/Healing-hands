@@ -5,7 +5,7 @@ const bar = document.getElementById("scroll-progress-bar");
 const navBar = document.querySelector("[data-nav-bar]");
 const navSurface = document.querySelector("[data-nav-surface]");
 const BAR = { top: "max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-3 sm:pt-4", scrolled: "max-w-[1260px] px-3 sm:px-5 pt-2 sm:pt-2.5" };
-const SURF = { top: "bg-[#FBF9F5]/60 backdrop-blur-md border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-full px-2 py-2.5", scrolled: "glass-nav-surface rounded-full px-5 sm:px-7 py-2.5 sm:py-3" };
+const SURF = { top: "bg-[#FBF9F5]/80 backdrop-blur-md border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-full px-2 py-2.5", scrolled: "glass-nav-surface rounded-full px-5 sm:px-7 py-2.5 sm:py-3" };
 let scrolled = null;
 const onScroll = () => {
   const el = document.documentElement;
@@ -74,6 +74,18 @@ document.querySelectorAll('[data-scroll]').forEach((btn) => btn.addEventListener
   const list = document.querySelector(btn.dataset.scroll);
   list.scrollBy({ left: btn.dataset.dir * list.clientWidth * 0.8, behavior: 'smooth' });
 }));
+
+// Testimonials: arrows (and swipe) move one full slide, wrapping at both ends; the counter follows.
+document.querySelectorAll('[data-slide]').forEach((btn) => btn.addEventListener('click', () => {
+  const list = document.querySelector(btn.dataset.slide);
+  const n = list.children.length;
+  const to = (Math.round(list.scrollLeft / list.clientWidth) + Number(btn.dataset.dir) + n) % n;
+  list.scrollTo({ left: to * list.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
+document.querySelectorAll('[data-slide-count]').forEach((count) => {
+  const list = document.getElementById('hh-quotes');
+  list.addEventListener('scroll', () => { count.textContent = `${Math.round(list.scrollLeft / list.clientWidth) + 1} / ${list.children.length}`; }, { passive: true });
+});
 
 // Tabs: [data-tabs] containing [role=tab] buttons and [role=tabpanel] panels.
 document.querySelectorAll('[data-tabs]').forEach((root) => {

@@ -126,15 +126,13 @@ function hh_toc( $html ) {
 }
 
 /**
- * The draft's VisitCard: the three branches on sapphire, Plan your visit + call. The draft lists each branch's hours;
- * those stay hidden until confirmed (HH_CLINIC_DETAILS), so it shows each branch's area instead.
+ * The draft's VisitCard: the three branches on sapphire with their hours, Plan your visit + call.
  */
 function hh_visit_card( $title = 'Visit a Healing Hands clinic' ) {
-	defined( 'HH_CLINIC_DETAILS' ) || define( 'HH_CLINIC_DETAILS', false );
 	$out = '<div class="hh-sapphire rounded-[1.75rem] p-6"><p class="font-serif text-[24px] leading-tight">' . esc_html( $title ) . '</p><ul class="mt-4 space-y-3 text-[14px]">';
 	foreach ( hh_home_data()['clinics'] as $c ) {
-		$out .= '<li class="flex items-start gap-3 border-t border-white/15 pt-3">' . hh_lucide( HH_CLINIC_DETAILS ? 'clock' : 'map-pin', 'mt-0.5 h-4 w-4 shrink-0 text-[#9CC4FF]' )
-			. '<span><b class="font-semibold">' . esc_html( $c['shortName'] ) . '</b><br><span class="text-white/75">' . esc_html( HH_CLINIC_DETAILS ? $c['hours'] : $c['neighbourhood'] ) . '</span></span></li>';
+		$out .= '<li class="flex items-start gap-3 border-t border-white/15 pt-3">' . hh_lucide( 'clock', 'mt-0.5 h-4 w-4 shrink-0 text-[#9CC4FF]' )
+			. '<span><b class="font-semibold">' . esc_html( $c['shortName'] ) . '</b><br><span class="text-white/75">' . esc_html( $c['hours'] ) . '</span></span></li>';
 	}
 	return $out . '</ul>'
 		. '<a href="' . esc_url( home_url( HH_BOOK_URL ) ) . '" class="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-white text-[14px] font-semibold text-[#0B1B3A] transition-transform hover:-translate-y-0.5">Plan your visit ' . hh_lucide( 'arrow-right', 'h-4 w-4' ) . '</a>'

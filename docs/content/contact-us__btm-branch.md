@@ -11,7 +11,7 @@ Everything you need to reach our BTM Layout clinic: the address, a landmark, how
 ## Getting here
 Address: No. 22, 7th Cross, 1st B Main Road, BTM 2nd Stage, Bengaluru, Karnataka 560076.
 Landmark: Near Canara Bank Colony, off 1st B Main Road in BTM 2nd Stage. Tap "Get directions" above to open the route in Google Maps.
-Opening hours: [[FACT:hours-btm|Open six days a week. Call to confirm today's hours.]]
+Opening hours: Open Monday to Saturday, 8 AM to 9 PM without a break.
 Getting in: [[FACT:access-btm|If stairs or walking are difficult, tell us when you book and we will plan your arrival with you.]]
 ## Get in touch
 Phone and WhatsApp: [888 444 7808](tel:+918884447808), the same number for all three clinics. We reply on WhatsApp with available times and directions.
