@@ -1,7 +1,7 @@
 <?php
 /**
  * Site header: markup copied from the draft's Navbar.tsx (visual match step 3). Differences, on purpose:
- * the original logo replaces the "Healing Hands" wordmark (CLAUDE.md), no dark-theme toggle (light only),
+ * the original logo replaces the "Healing Hands" wordmark (CLAUDE.md), a light/dark switch (light by default),
  * Book Appointment goes to the booking page. Menus, scroll state and the drawer are driven by assets/js/main.js.
  */
 $path = hh_current_path();
@@ -19,6 +19,7 @@ $underline = function ( $active ) {
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
+<script>try{if(localStorage.getItem('hh-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class( 'text-[#0E1A2B] antialiased selection:bg-[#E3ECFA] selection:text-[#0F2A5C]' ); ?>>
@@ -52,6 +53,10 @@ $underline = function ( $active ) {
 			</nav>
 
 			<div class="flex items-center gap-2 sm:gap-3 shrink-0">
+				<button type="button" data-theme-btn aria-pressed="false" aria-label="Switch to dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-[#0F2A5C] hover:bg-[#0F52BA]/10 transition-colors cursor-pointer">
+					<span class="hh-moon"><?php echo hh_lucide( 'moon', 'w-[18px] h-[18px]', 1.7 ); ?></span>
+					<span class="hh-sun"><?php echo hh_lucide( 'sun', 'w-[18px] h-[18px]', 1.7 ); ?></span>
+				</button>
 				<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" aria-label="Call 888 444 7808" class="hidden md:inline-flex xl:hidden items-center justify-center w-10 h-10 rounded-full text-[#0F2A5C] hover:bg-[#0F52BA]/5 transition-colors">
 					<?php echo hh_lucide( 'phone', 'w-[18px] h-[18px]', 1.6 ); ?>
 				</a>

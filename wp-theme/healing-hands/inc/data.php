@@ -30,6 +30,28 @@ const HH_LOGO          = '/wp-content/uploads/2021/01/logo-straight-min-e1626264
 const HH_LOGO_ALT      = 'Healing Hands Advanced Physiotherapy Clinic';
 const HH_ABOUT_SHORT   = 'Healing Hands Advanced Physiotherapy Clinic is one of the best physiotherapy clinic in Bangalore. We provide World–class Physical Therapy services at an affordable cost to make the world healthy and pain free.';
 
+/** Hero photo deck: the clinic's own photos (original uploads): [ file under uploads/, branch label, alt text ]. */
+function hh_hero_photos() {
+	return [
+		[ '2021/07/BTM-Layout-Interior-Healing-Hands-Advanced-Physiotherapy-Clinic.webp', 'BTM Layout', 'Reception at the Healing Hands BTM Layout clinic' ],
+		[ '2021/07/Jayanagar-Branch-Healing-Hands-Advanced-Physiotherapy-Clinic.webp', 'Jayanagar', 'Reception and waiting area at the Healing Hands Jayanagar clinic' ],
+		[ '2022/08/JP-Nagar-New.jpg', 'JP Nagar', 'Exercise area at the Healing Hands JP Nagar clinic' ],
+		[ '2021/07/Jayanagar-Branch-Exercise-Area-Healing-Hands-Advanced-Physiotherapy-Clinic.webp', 'Jayanagar', 'Exercise area at the Healing Hands Jayanagar clinic' ],
+		[ '2021/07/Healing-Hands-Advanced-Physiotherapy-Clinic-BTM-Branch.webp', 'BTM Layout', 'Gym equipment at the Healing Hands BTM Layout clinic' ],
+		[ '2021/07/Jayanagar-Branch-Workout-Area-Healing-Hands-Advanced-Physiotherapy-Clinic.webp', 'Jayanagar', 'Workout area at the Healing Hands Jayanagar clinic' ],
+		[ '2021/07/BTM-Layout-interior-1-Healing-Hands-Advanced-Physiotherapy-Clinic.webp', 'BTM Layout', 'Treatment floor at the Healing Hands BTM Layout clinic' ],
+		[ '2021/07/JP-Nagar-Branch-Healing-Hands-Advanced-Physiotherapy-Clinic.webp', 'JP Nagar', 'Consultation room at the Healing Hands JP Nagar clinic' ],
+	];
+}
+
+/** A deck photo's URL, plus a srcset with WordPress's 768px copy when it exists. */
+function hh_deck_src( $file ) {
+	$url   = home_url( '/wp-content/uploads/' . $file );
+	$small = preg_replace( '/(\.\w+)$/', '-768x576$1', $file );
+	$set   = file_exists( WP_CONTENT_DIR . '/uploads/' . $small ) ? home_url( '/wp-content/uploads/' . $small ) . ' 768w, ' . $url . ' 1600w' : '';
+	return [ 'src' => $url, 'srcset' => $set ];
+}
+
 /** Footer "Follow Us" icons, same order as the original footer. */
 function hh_social() {
 	return [

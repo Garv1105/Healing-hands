@@ -67,10 +67,9 @@ add_action( 'wp_head', function () {
 		printf( '<link rel="preload" href="%s/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>' . "
 ", esc_url( get_template_directory_uri() . '/assets/fonts' ) );
 	}
-	if ( is_front_page() ) { // the LCP photo, before CSS and fonts
-		$img = get_template_directory_uri() . '/assets/img/';
-		printf( '<link rel="preload" as="image" fetchpriority="high" href="%1$shero-care-1200.webp" imagesrcset="%1$shero-care-640.webp 640w, %1$shero-care-1024.webp 1024w, %1$shero-care-1200.webp 1200w" imagesizes="(min-width: 1024px) 44vw, (min-width: 640px) 80vw, 100vw">' . "
-", esc_url( $img ) );
+	if ( is_front_page() ) { // the LCP photo (first card of the hero deck), before CSS and fonts
+		$p = hh_deck_src( hh_hero_photos()[0][0] );
+		printf( '<link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s" imagesizes="(min-width: 1024px) 44vw, 100vw">' . "\n", esc_url( $p['src'] ), esc_attr( $p['srcset'] ) );
 	}
 	foreach ( [ 'playfair-display-latin-400-normal', 'plus-jakarta-sans-latin-400-normal' ] as $f ) {
 		printf( '<link rel="preload" href="%s/%s.woff2" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $fonts ), $f );

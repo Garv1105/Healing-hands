@@ -298,40 +298,6 @@ document.querySelectorAll('[data-bento]').forEach((root) => {
   root.addEventListener('pointerleave', () => set(cards[0]));
 });
 
-// Clinics (home/clinics.php, from the draft ClinicLocations): on desktop with room and motion allowed the section pins
-// and each branch card rises over the last, which recedes (scale .94, lift 3%, dim .38), holding still between.
-document.querySelectorAll('[data-clinics]').forEach((root) => {
-  if (!matchMedia('(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)').matches) return;
-  root.classList.add('is-live');
-  const track = root.querySelector('[data-clinics-track]');
-  const layers = [...root.querySelectorAll('[data-clinic-layer]')];
-  const btns = [...root.querySelectorAll('[data-clinic-go]')];
-  const N = layers.length, seg = 1 / (N - 1), HOLD = 0.18;
-  const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
-  const span = (v, a, b) => ease((v - a) / (b - a));
-  let ticking = false;
-  const draw = () => {
-    ticking = false;
-    const r = track.getBoundingClientRect();
-    const v = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-    layers.forEach((el, i) => {
-      const y = i === 0 ? 0 : 108 * (1 - span(v, (i - 1) * seg, i * seg - seg * HOLD));
-      const out = i === N - 1 ? 0 : span(v, i * seg, (i + 1) * seg - seg * HOLD);
-      el.style.transform = `translateY(${y}%) scale(${1 - 0.06 * out})`;
-      el.querySelector('[data-clinic-lift]').style.transform = `translateY(${-3 * out}%)`;
-      el.querySelector('[data-clinic-dim]').style.opacity = 0.38 * out;
-    });
-    const active = Math.min(N - 1, Math.round(v * (N - 1)));
-    btns.forEach((b, i) => (i === active ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
-  };
-  btns.forEach((b, i) => b.addEventListener('click', () => {
-    const top = track.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: top + (track.offsetHeight - innerHeight) * (i / (N - 1)), behavior: 'smooth' });
-  }));
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
-  draw();
-});
-
 // Team grid (home/team.php, from the draft TeamGrid): the highlighted doctor follows hover and focus.
 document.querySelectorAll('[data-team]').forEach((ul) => {
   const items = [...ul.children];
@@ -427,3 +393,39 @@ if (matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
     near(document.querySelector('[data-ripple].is-live'), '100%', () => load('melt', document.querySelector('[data-ripple]')));
   });
 }
+
+// Hero photo deck (home/hero.php): the front photo slides off to the back of the pile and the next comes forward.
+// Pauses off-screen, in a hidden tab, under the pointer, and for visitors who ask for reduced motion.
+document.querySelectorAll('[data-deck]').forEach((deck) => {
+  const cards = [...deck.querySelectorAll('[data-deck-card]')];
+  const n = cards.length;
+  let front = 0, seen = true, held = false;
+  const render = () => cards.forEach((c, i) => {
+    const pos = (i - front + n) % n;
+    c.dataset.pos = pos === n - 1 ? 'out' : Math.min(pos, 3);
+    c.setAttribute('aria-hidden', pos ? 'true' : 'false');
+    const img = c.querySelector('img');
+    if (pos < 3 && img.dataset.src) { img.srcset = img.dataset.srcset || ''; img.src = img.dataset.src; delete img.dataset.src; }
+  });
+  render();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(deck);
+  deck.addEventListener('mouseenter', () => { held = true; });
+  deck.addEventListener('mouseleave', () => { held = false; });
+  setInterval(() => { if (seen && !held && !document.hidden) { front = (front + 1) % n; render(); } }, 3500);
+});
+
+// Light / dark switch (header.php). The choice is remembered; the <head> script applies it before the first paint.
+document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+  const sync = () => {
+    const dark = document.documentElement.classList.contains('dark');
+    btn.setAttribute('aria-pressed', dark);
+    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('hh-theme', dark ? 'dark' : 'light'); } catch { /* storage blocked: just not remembered */ }
+    sync();
+  });
+});

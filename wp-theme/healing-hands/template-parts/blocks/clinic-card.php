@@ -13,7 +13,7 @@ $pages = [
 ];
 ?>
 <article class="grid h-full grid-cols-1 overflow-hidden rounded-[2rem] border border-[#E5E1D8] bg-white shadow-[0_30px_80px_-40px_rgba(11,27,58,0.45)] md:grid-cols-12">
-									<div data-clinic-photo class="relative overflow-hidden md:col-span-7 min-h-[280px] sm:min-h-[380px]">
+									<div data-clinic-photo class="relative overflow-hidden md:col-span-7 min-h-[190px] sm:min-h-[340px] md:min-h-[460px]">
 										<?php echo hh_frame( [ 'src' => home_url( preg_replace( '#^/u/#', '/wp-content/uploads/', $c['image'] ) ), 'alt' => $c['name'], 'class' => 'absolute inset-0 h-full w-full', 'width' => 1200, 'height' => 900 ] ); ?>
 										<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1B3A]/55 via-transparent to-transparent"></div>
 										<div class="absolute left-6 top-6 rounded-full bg-white/90 px-3.5 py-1.5 font-mono text-[12px] font-semibold tabular-nums text-[#0B1B3A] backdrop-blur-sm"><?php printf( '%02d / %02d', $i + 1, $n ); ?></div>

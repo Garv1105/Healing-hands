@@ -101,7 +101,14 @@ Read this first when continuing. It records everything done so far and everythin
 - New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
 - Pushed to the local WordPress copy on 30 Nov (round below). Next: the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
 
-## 1 Dec round 2 (latest): done, pushed to local WP, committed
+## 1 Dec round 4 (latest): done, committed, on the Vercel preview
+- Posts without a contents box (`$duo` in `template-parts/page/post.php`) use two columns: article + sidebar (booking card, 3 related posts). Posts with one are unchanged.
+
+## 1 Dec round 3: done, committed (with round 4)
+- Homepage clinics use the `[data-stack]` effect; header has a light/dark switch (`localStorage hh-theme`, light default; dark rules at the end of `src/main.css`); hero = photo deck (`hh_hero_photos()` in `inc/data.php`, `[data-deck]` in main.js). Old hero images in `assets/img/hero-*` are no longer used.
+- Preview: `node scripts/preview-snapshot.mjs .local/preview-1201`, then `vercel deploy --prod --yes` inside it → https://healing-hands-psi.vercel.app
+
+## 1 Dec round 2: done, pushed to local WP, committed
 - Google (1 Dec): 4.9★; 431/231/353 reviews; coordinates + hours in schema and on pages (`docs/content/FACTS.md`). Homepage trust row = `HH_TRUST` (inc/data.php) + Since 2017.
 - Header/therapy sub-menu more opaque; `/bangalore/` = stacked clinic cards (`blocks/clinic-card.php`); testimonial arrows (`main.js [data-slide]`); contact JP Nagar photo; founder diploma restored.
 - Contact Form 7 6.1.7 locally (6.2.x needs PHP 8.3). **Still to try: one real form submit + thank-you redirect.**

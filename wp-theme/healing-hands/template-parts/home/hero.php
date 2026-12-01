@@ -4,7 +4,7 @@
  * The 3D spine mounts into [data-hero-3d] on desktop only (step 5); phones keep the photos.
  * Trust row: HH_TRUST (inc/data.php: Google rating, reviews, patients) plus "Since 2017".
  */
-$img   = get_template_directory_uri() . '/assets/img/';
+$deck  = hh_hero_photos();
 $proof = array_merge(
 	array_filter( HH_TRUST ),
 	[
@@ -62,19 +62,19 @@ $proof = array_merge(
 			</div>
 
 			<div class="lg:col-span-6 relative pt-2 lg:pt-4 pb-6 lg:pb-8">
-				<div data-parallax="44" class="hidden sm:block absolute -top-3 right-0 w-[74%] h-[68%] rounded-[2rem] overflow-hidden border border-[#E5E1D8] shadow-[0_16px_40px_-16px_rgba(15,42,92,0.12)]" aria-hidden="true">
-					<?php echo hh_frame( [ 'src' => $img . 'hero-courtyard-1376.webp', 'srcset' => hh_srcset( 'hero-courtyard', [ 640, 1024, 1376 ] ), 'sizes' => '(min-width: 1024px) 36vw, 70vw', 'width' => 1376, 'height' => 768, 'alt' => '', 'class' => 'w-full h-full', 'img_class' => 'opacity-90' ] ); ?>
-					<div class="absolute inset-0 bg-gradient-to-tr from-[#FBF9F5]/45 via-transparent to-[#0F52BA]/10"></div>
+				<div data-deck class="hh-deck" role="group" aria-label="Photos of our clinics">
+					<?php foreach ( $deck as $i => [ $file, $branch, $alt ] ) : $p = hh_deck_src( $file ); ?>
+						<figure data-deck-card data-pos="<?php echo $i < 3 ? $i : ( count( $deck ) - 1 === $i ? 'out' : 3 ); ?>">
+							<?php if ( $i < 3 ) : ?>
+								<img src="<?php echo esc_url( $p['src'] ); ?>"<?php echo $p['srcset'] ? ' srcset="' . esc_attr( $p['srcset'] ) . '"' : ''; ?> sizes="(min-width: 1024px) 44vw, 100vw" alt="<?php echo esc_attr( $alt ); ?>" width="1600" height="1200" <?php echo $i ? 'loading="lazy"' : 'fetchpriority="high"'; ?> decoding="async">
+							<?php else : ?>
+								<img data-src="<?php echo esc_url( $p['src'] ); ?>" data-srcset="<?php echo esc_attr( $p['srcset'] ); ?>" sizes="(min-width: 1024px) 44vw, 100vw" alt="<?php echo esc_attr( $alt ); ?>" width="1600" height="1200" decoding="async">
+							<?php endif; ?>
+							<figcaption class="absolute bottom-4 left-4 glass-image-overlay rounded-full px-4 py-2 text-[13px] font-semibold text-[#0E1A2B]"><?php echo esc_html( $branch ); ?></figcaption>
+						</figure>
+					<?php endforeach; ?>
 				</div>
-
-				<div data-parallax="-18" class="relative sm:w-[88%] rounded-[2.5rem_1rem_2.5rem_1rem] overflow-hidden border border-[#E5E1D8] shadow-[0_24px_56px_-18px_rgba(15,42,92,0.18)] sm:mt-14">
-					<?php echo hh_frame( [ 'src' => $img . 'hero-care-1200.webp', 'srcset' => hh_srcset( 'hero-care', [ 640, 1024, 1200 ] ), 'sizes' => '(min-width: 1024px) 44vw, (min-width: 640px) 80vw, 100vw', 'width' => 1200, 'height' => 896, 'alt' => "Physiotherapist giving hands-on treatment to a patient's neck and shoulder", 'class' => 'aspect-[4/3] w-full', 'priority' => true ] ); ?>
-					<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1A2B]/30 via-transparent to-transparent"></div>
-					<div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-[360px] glass-image-overlay rounded-2xl px-4 py-3.5">
-						<p class="text-[12px] font-semibold tracking-[0.02em] text-[#2F6BD1] tabular-nums">One-to-one care</p>
-						<p class="font-serif text-[16px] leading-snug text-[#0E1A2B] mt-0.5">Hands-on care for relief, exercise for lasting change</p>
-					</div>
-				</div>
+				<p class="mt-8 font-serif text-[18px] leading-snug text-[#0E1A2B]">Hands-on care for relief, exercise for lasting change</p>
 			</div>
 		</div>
 
