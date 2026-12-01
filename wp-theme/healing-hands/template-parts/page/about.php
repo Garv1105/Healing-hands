@@ -5,6 +5,13 @@
  * sits beside the text), then cards to Our Team / Our Locations / Careers.
  */
 $c        = hh_split_content();
+// a short tagline before the first chapter is the lede too (hh_split_content only lifts paragraphs of 60+ characters)
+if ( ! $c['lede'] && preg_match( '#^\s*<p>(.*?)</p>#s', $c['body'], $m ) ) {
+	$c['lede'] = $m[1];
+	$c['body'] = substr( $c['body'], strlen( $m[0] ) );
+}
+// a paragraph made only of links ("Book an Assessment  Find a Clinic") renders as a row of buttons
+$c['body'] = preg_replace( '#<p>((?:\s*<a [^>]+>[^<]+</a>)+)\s*</p>#', '<p class="hh-cta-row">$1</p>', $c['body'] );
 $chapters = [];
 foreach ( preg_split( '#(?=<h2[\s>])#', $c['body'] ) as $chunk ) {
 	if ( preg_match( '#^<h2[^>]*>(.*?)</h2>(.*)$#s', trim( $chunk ), $m ) ) {

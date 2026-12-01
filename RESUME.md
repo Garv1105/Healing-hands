@@ -101,13 +101,21 @@ Read this first when continuing. It records everything done so far and everythin
 - New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
 - Pushed to the local WordPress copy on 30 Nov (round below). Next: the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
 
+## 1 Dec round (latest): done, pushed to local WP, committed
+- 9 new symptom pages (copy files `docs/content/symptoms__*.md`; `build-site.mjs` builds copy-only pages; `wp-push` creates missing pages flagged `create`). Menu, hub, llms.txt point at them.
+- About Us = owner's text (1 Dec). Smooth in-page scrolling (`src/main.css`).
+- Chiropractic + Applied Physiology retired: `docs/content/retired.json` (path → 301 target) drives build-site (left out), export-seo (301s), wp-push (unpublish). Every mention removed.
+- Clinician review credits: `wp-theme/healing-hands/inc/clinicians.php` (rules by post slug; care pages = Dr Vinayak Jyoti). Owner must get each clinician's OK before launch.
+- Full rebuild order after copy edits: `cd design/ai-studio && node scripts/build-site.mjs` → `node scripts/export-related.mjs` → `node scripts/export-home.mjs` → `node scripts/export-seo.mjs` → `npm run build` → `node scripts/wp-push.mjs --local`.
+- Still open: Preventive Physiotherapy service page; 40 "keep" posts' freshness pass; facts (per-branch hours/access, fees for home visits, verified rating); mobile Lighthouse 90+ on the homepage; end checks + smoke test; launch checklist (diary Part 4, now 19 steps).
+
 ## Clinic updates + live-site fixes (30 Nov, latest): done, pushed to local WP, committed
 - Doctors: Dr Karthik → BTM, Dr Iba at all 3 branches (team filter supports several branches), Dr Paul removed.
 - Homepage: "Treatments we use" = 4 category cards (`template-parts/home/therapies.php`); services bento = 8 in the clinic's order (`services.php`).
 - Menus (`design/ai-studio/src/data/siteNav.ts` → `node scripts/export-home.mjs` → `inc/nav.json`): Services = 5 groups with `children` + Home Care; Symptoms = 12 items + "Book an assessment". `header.php` renders `children` on desktop and mobile.
 - SEO audit "other live-site fixes": all 3 built. Security headers + curated `/llms.txt` live in the theme (`functions.php`, `llms.txt`); the one-hop https redirect is `docs/launch/htaccess-redirect.conf`. Launch checklist items 15–17 in the diary.
 - Pipeline reminder: after editing `docs/content/*.md`, run `cd design/ai-studio && node scripts/build-site.mjs` BEFORE `node scripts/wp-push.mjs --local` (wp-push reads `public/content/*.json`).
-- **Open:** write symptom pages for the 9 new Symptoms-menu items that point at stand-ins (list in `docs/content/AUDIT.md`), and a Preventive Physiotherapy service page; then repoint `siteNav.ts`. Not tested beyond PHP lint and curl (you asked for no deep tests or screenshots).
+- ~~Open: write the 9 symptom pages~~ done 1 Dec. Preventive Physiotherapy service page still open. Not tested beyond PHP lint and curl (you asked for no deep tests or screenshots).
 
 ## To do next, in this order
 1. **Run the smoke test** (dev server on :3000: `cd design/ai-studio && npx vite --port=3000 --strictPort --host=0.0.0.0`, in the background):

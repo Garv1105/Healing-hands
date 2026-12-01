@@ -20,7 +20,7 @@ The rules are the same as the top-page copy:
 | Category archives | 5 | No body copy in the scrape. An intro line belongs in the theme template at port time. |
 
 ## Owner decisions, defaulted (overrule any of them)
-- **Applied Physiology:** rewritten to a safe scope, a relaxation-focused, physiotherapist-led session for muscle tension and stress-related pain. Removed: the claims about autoimmune conditions, depression, addiction, adrenal or hormonal disorders, IBS, the immune system and detox, and chakra, flower-essence and "genealogy energy" methods. Retiring the page (noindex or 301) is still your call at launch.
+- **Applied Physiology (decided 1 Dec: retired):** rewritten to a safe scope, a relaxation-focused, physiotherapist-led session for muscle tension and stress-related pain. Removed: the claims about autoimmune conditions, depression, addiction, adrenal or hormonal disorders, IBS, the immune system and detox, and chakra, flower-essence and "genealogy energy" methods. Retiring the page (noindex or 301) is still your call at launch.
 - **Chiropractor Treatment:** rewritten as physiotherapist-led spinal manipulation and mobilisation. Removed "your chiropractor", X-ray diagnostics and nutritional counselling.
 - **Overlapping posts** (wallet ×2, 10,000 steps ×2, posture ×9): each post is edited to its own angle and they link to each other. Merging them or adding 301s is a launch decision.
 - **Off-topic or dated posts** (Black Fungus, Food Safety, No Tobacco, Cancer Day, the 2021 day posts): unsafe or outdated advice is corrected and a physiotherapy angle added where one fits. Retiring them is your call.
@@ -149,4 +149,24 @@ Legend: ✅ copy file written in `docs/content/` · ⏳ kept as is for now · �
 ## Clinic's website updates (30 Nov 2026)
 Done on the local copy, logged in `REDESIGN-DIARY.md` "30 Nov 2026 (3)": doctor and branch changes (rows above), homepage "Treatments we use" in 4 category cards, homepage services in the clinic's order (8), Services menu in 5 groups + Home Care, Symptoms menu with 12 items + "Book an assessment".
 
-**Still to write (no page yet; the menu points at the closest existing page):** symptom pages for Shoulder Pain, Hip Pain, Ankle and Foot Pain, Muscle/Joint/Sports Injuries, Post-Surgery Pain and Stiffness, Numbness/Tingling/Weakness, Balance and Walking Difficulties, Posture-Related Pain, Work-Related Pain and Strain; a Preventive Physiotherapy service page.
+**Done 1 Dec:** all 9 symptom pages written (rows below); every Symptoms-menu item now has its own page. Still no Preventive Physiotherapy service page (the homepage card links to the injury-prevention guide).
+
+## 1 Dec 2026 round
+| Page | Kind | Status | Notes |
+|---|---|---|---|
+| `/symptoms/shoulder-pain/` | symptom (new) | ✅ | New page; reviewed-by Dr Vinayak Jyoti |
+| `/symptoms/hip-pain/` | symptom (new) | ✅ | New page |
+| `/symptoms/ankle-foot-pain/` | symptom (new) | ✅ | New page |
+| `/symptoms/muscle-joint-sports-injuries/` | symptom (new) | ✅ | New page |
+| `/symptoms/post-surgery-pain-stiffness/` | symptom (new) | ✅ | New page |
+| `/symptoms/numbness-tingling-weakness/` | symptom (new) | ✅ | New page; stroke warning up front |
+| `/symptoms/balance-walking-difficulties/` | symptom (new) | ✅ | New page |
+| `/symptoms/posture-related-pain/` | symptom (new) | ✅ | New page |
+| `/symptoms/work-related-pain/` | symptom (new) | ✅ | New page |
+| `/symptoms/` | hub | ✅ | Meta + "Not sure which guide fits?" for 13 guides |
+| `/about-us/` | page | ✅ | Replaced with the owner's text (1 Dec); H1 "About Us" |
+| `/services/chiropractor-treatment/` | service | ➖ retired | Owner: remove. Unpublished, 301 → `/therapies/manual-therapy/` |
+| `/services/applied-physiology/` | service | ➖ retired | Owner: remove. Unpublished, 301 → `/services/` |
+| `/good-or-bad-posture-your-path-to-a-pain-free-and-confident-life/` | post | ✅ | Copy file derived; "or chiropractor" removed |
+| `/physiotherapy-near-me/`, `/physiotherapist-near-me/`, `/physiotherapy-clinic-near-me/` | landing (noindex) | ✅ | Copy files derived; "Chiropractic Therapy" removed |
+| All posts + care pages | E-E-A-T | ✅ | Reviewed-by credit (Vinayak / Iba / Baijnath), see `inc/clinicians.php`; clinicians must confirm |

@@ -25,7 +25,7 @@ These are some of the problems the Jayanagar team helps with every week.
 - [Children's physiotherapy](https://hhphysio.com/services/pediatric-physiotherapy/), from babies to teenagers
 - [Sports physiotherapy](https://hhphysio.com/services/sports-physiotherapy/) and [sports massage](https://hhphysio.com/therapies/sports-massage/) for active people
 - [Orthopaedic physiotherapy](https://hhphysio.com/services/orthopedic-physiotherapy-bangalore/) for joints, muscles and ligaments
-- [Pain management](https://hhphysio.com/services/pain-management/) and [chiropractic-style spinal care](https://hhphysio.com/services/chiropractor-treatment/), led by a physiotherapist
+- [Pain management](https://hhphysio.com/services/pain-management/) for back and neck pain, led by a physiotherapist
 - [Physiotherapy at home](https://hhphysio.com/services/physiotherapy-at-home-near-you-bangalore/) for anyone who cannot travel to the clinic
 ## Care for the whole family
 A parent with knee arthritis, a teenager with a sports injury, a child who needs help with movement and development: if more than one person in your family needs care, each one gets their own assessment and their own plan.

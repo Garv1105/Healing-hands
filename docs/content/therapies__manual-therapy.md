@@ -39,5 +39,3 @@ Manual therapy is one part of a treatment plan, never the whole of it. We often 
 It can feel firm or uncomfortable for a moment, especially on a sore muscle, but it should not be more than you can tolerate. Tell your physiotherapist and they will adjust it.
 ### Is it the same as a massage?
 No. Massage is mainly for muscles and relaxation. Manual therapy treats joints, nerves and soft tissue to restore movement, based on what your assessment shows.
-### Is it the same as chiropractic?
-Some techniques are similar. Read about [chiropractic-style treatment by physiotherapists](https://hhphysio.com/services/chiropractor-treatment/).

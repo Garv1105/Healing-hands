@@ -31,6 +31,17 @@ if ( 'restore' === $mode ) {
 
 foreach ( json_decode( file_get_contents( $plan_file ), true ) as $it ) {
 	$id = '/' === $it['path'] ? (int) get_option( 'page_on_front' ) : url_to_postid( home_url( $it['path'] ) );
+	if ( ! empty( $it['retire'] ) ) { // owner-retired page: unpublish (kept as a draft, restorable); the theme 301s the URL
+		$id = $id ?: ( get_page_by_path( trim( $it['path'], '/' ) )->ID ?? 0 );
+		if ( $id && 'dry' !== $mode && 'draft' !== get_post_status( $id ) ) wp_update_post( [ 'ID' => $id, 'post_status' => 'draft' ] );
+		$report['retired'][] = $it['path'];
+		continue;
+	}
+	if ( ! $id && ! empty( $it['create'] ) && 'dry' !== $mode ) { // new page (no live original): create it under its parent
+		$parent = get_page_by_path( trim( $it['create']['parent'], '/' ) );
+		$id     = wp_insert_post( [ 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $it['create']['title'], 'post_name' => basename( $it['path'] ), 'post_parent' => $parent->ID ?? 0 ] );
+		$report['created'][] = $it['path'];
+	}
 	if ( ! $id ) { $report['missing'][] = $it['path']; continue; }
 	$post = get_post( $id );
 	$builder = preg_match( '/\[(vc_|CP_APP_HOUR_BOOKING)/', $post->post_content ) || get_post_meta( $id, 'panels_data', true );

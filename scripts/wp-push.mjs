@@ -33,5 +33,5 @@ const out = execFileSync('.local/php/php.exe', ['-c', '.local/php/php.ini', '.lo
   { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] });
 const json = out.split('\n').find((l) => l.startsWith('{"mode"'));
 const r = JSON.parse(json);
-console.log(mode, { updated: r.updatedCount ?? r.restored, skipped: r.skipped, missing: r.missing });
+console.log(mode, { updated: r.updatedCount ?? r.restored, skipped: r.skipped, missing: r.missing, created: r.created, retired: r.retired });
 writeFileSync(join('.local', 'push-report.json'), JSON.stringify(r, null, 1));

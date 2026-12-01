@@ -20,7 +20,8 @@ $older   = get_adjacent_post( false, '', true );
 			<?php endif; ?>
 			<h1 class="hh-title text-[clamp(2.3rem,4.6vw,4.1rem)]"><?php echo esc_html( hh_h1() ); ?></h1>
 			<p class="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14.5px] hh-muted">
-				<span>By <b class="font-semibold hh-ink"><?php the_author(); ?></b></span>
+				<span>By <b class="font-semibold hh-ink">Healing Hands team</b></span>
+				<?php if ( $reviewer = hh_reviewer() ) : ?><span aria-hidden="true">·</span><span>Reviewed by <a href="<?php echo esc_url( home_url( '/our-team/#' . $reviewer['id'] ) ); ?>" class="font-semibold hh-ink hover:underline underline-offset-4"><?php echo esc_html( $reviewer['name'] ); ?></a></span><?php endif; ?>
 				<span aria-hidden="true">·</span><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></time>
 				<?php if ( get_the_modified_date( 'Y-m-d' ) > get_the_date( 'Y-m-d' ) ) : ?><span aria-hidden="true">·</span><span>Updated <time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date( 'j M Y' ) ); ?></time></span><?php endif; ?>
 				<span aria-hidden="true">·</span><span><?php echo (int) $minutes; ?> min read</span>
@@ -36,6 +37,7 @@ $older   = get_adjacent_post( false, '', true );
 		<aside class="hidden lg:col-span-3 lg:block"><div class="sticky top-28"><?php echo $toc; ?></div></aside>
 		<article class="mx-auto w-full max-w-[700px] lg:col-span-6">
 			<div class="hh-article"><?php echo $content; // filtered content ?></div>
+			<?php echo hh_reviewer_box( hh_reviewer() ); ?>
 			<?php if ( $hub = hh_hub() ) : // spoke → hub link (SEO audit, cluster plan) ?>
 				<a href="<?php echo esc_url( home_url( $hub['url'] ) ); ?>" class="hh-card hh-card-link mt-12 flex items-center justify-between gap-4 p-5">
 					<span><span class="block text-[13px] font-semibold hh-muted">Part of our guide to</span><span class="mt-1 block font-serif text-[20px] leading-snug hh-ink"><?php echo esc_html( $hub['label'] ); ?></span></span>

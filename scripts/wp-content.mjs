@@ -115,6 +115,7 @@ export function planPush() {
       const origFile = join(root, 'original-site', 'pages', fileOf(p.path));
       const orig = existsSync(origFile) ? header(readFileSync(origFile, 'utf8')) : { title: '', desc: '' };
       item.h1 = p.title;
+      if (!existsSync(origFile)) item.create = { title: p.title, parent: p.path.replace(/[^/]+\/$/, '') }; // new page, no live original
       if (copy.title !== orig.title) item.yoastTitle = copy.title;
       if (copy.desc && copy.desc !== '(none)' && copy.desc !== orig.desc) item.yoastDesc = copy.desc;
     }
@@ -127,5 +128,8 @@ export function planPush() {
     const orig = header(readFileSync(join(root, 'original-site', 'pages', 'home.md'), 'utf8'));
     items.push({ path: '/', force: true, html: null, facts: [], ...(copy.title !== orig.title && { yoastTitle: copy.title }), ...(copy.desc !== orig.desc && { yoastDesc: copy.desc }) });
   }
+  // owner-retired pages (docs/content/retired.json): unpublished, the theme then 301s them (inc/seo.json)
+  const retired = JSON.parse(readFileSync(join(root, 'docs', 'content', 'retired.json'), 'utf8'));
+  for (const path of Object.keys(retired)) items.push({ path, retire: true, force: true, html: null, facts: [] });
   return items.sort((a, b) => a.path.localeCompare(b.path));
 }

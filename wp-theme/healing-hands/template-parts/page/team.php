@@ -41,7 +41,7 @@ $groups = array_values( array_unique( array_merge( [ 'All' ], ...array_column( $
 			</div>
 			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 				<?php foreach ( $people as $k => $p ) : ?>
-					<li data-group="<?php echo esc_attr( implode( '|', $p['group'] ) ); ?>" class="hh-reveal hh-card group overflow-hidden" style="transition-delay:<?php echo ( $k % 4 ) * 50; ?>ms">
+					<li id="<?php echo esc_attr( sanitize_title( preg_replace( '/\s+-\s.*$/', '', wp_strip_all_tags( $p['name'] ) ) ) ); ?>" data-group="<?php echo esc_attr( implode( '|', $p['group'] ) ); ?>" class="hh-reveal hh-card group overflow-hidden" style="transition-delay:<?php echo ( $k % 4 ) * 50; ?>ms">
 						<div class="aspect-[4/5] overflow-hidden bg-[#DDE5F2]">
 							<img src="<?php echo esc_url( $p['img'] ); ?>" alt="<?php echo esc_attr( $p['alt'] ); ?>" loading="lazy" decoding="async" class="h-full w-full object-cover object-top grayscale transition-[filter,transform] duration-700 group-hover:scale-[1.03] group-hover:grayscale-0">
 						</div>

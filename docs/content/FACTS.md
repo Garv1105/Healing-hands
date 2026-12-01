@@ -43,3 +43,7 @@ Spec: `docs/superpowers/specs/2026-11-28-patient-journey-content-design.md` §9.
 - Alternate phone: 890 415 9259 (main stays 888 444 7808). Added to the footer, contact and book pages.
 - Package policy (validity 2/3/6 months, 1-week extension, no refunds, payment in advance, upgrades): from the clinic's "package policies" Google Doc, published on `/book-appointment/` and summarised in `/faq-page/`.
 - For the WordPress port, MedicalClinic schema per branch should use `foundingDate: 2017` and both phone numbers.
+
+## Owner-stated 1 Dec 2026 (About Us text)
+- Patients helped: "more than 12,000" (now on About Us; homepage `HH_TRUST` still empty until verified).
+- Hours: "Open Monday to Saturday from 8 AM, with evening slots till 9 PM" (now on About Us). Candidate for `hours-all`; per-branch slots still unconfirmed.

@@ -250,3 +250,13 @@
 
 /* About chapters (page/about.php): the first paragraph reads large, as in the draft. */
 .hh-chapter > p:first-child { margin-top: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.375; color: #0F2A5C; }
+
+/* In-page links (cards, contents lists, "#section" links) glide instead of jumping; the sticky header is cleared. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+:where([id]) { scroll-margin-top: 7rem; }
+
+/* About: a paragraph of only links = button row (template-parts/page/about.php). */
+.hh-cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.hh-cta-row a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; border-radius: 9999px; font-size: 14.5px; font-weight: 600; text-decoration: none; border: 1px solid rgba(15, 82, 186, .35); color: #0F52BA; }
+.hh-cta-row a:first-child { background: #0F52BA; border-color: #0F52BA; color: #fff; }
+.hh-cta-row a:hover { background: #0C4499; border-color: #0C4499; color: #fff; }
