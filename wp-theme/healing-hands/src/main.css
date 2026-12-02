@@ -415,7 +415,7 @@ html [data-bento-card]:not([data-on]) .text-\[\#7A8499\] { color: #5B6478; }    
 .hh-eyebrow { color: var(--ember-ink); }
 .dark .hh-eyebrow { color: var(--ember-lt); }
 /* Four phases: an ember line on top of each card, so the steps read as one orange track */
-#phases .hh-card { box-shadow: inset 0 3px 0 var(--ember), 0 -7px 18px -9px rgba(240, 127, 44, .55), 0 18px 40px -28px rgba(11, 27, 58, .35); } /* the orange line's soft glow rises above the card's top edge like fog (2 Dec) */
+#phases .hh-card { box-shadow: inset 0 3px 0 var(--ember), 0 -12px 36px -10px rgba(240, 127, 44, .3), 0 18px 40px -28px rgba(11, 27, 58, .35); } /* the orange line's soft glow rises above the card's top edge like fog: light and wide (2 Dec) */
 /* Hero trust row: on desktops with a mouse (where the 3D spine loads, main.js) the row leaves a centre column free so
    the spine never sits on a figure ("12,000+" collided with it). Set from the first paint, so nothing shifts. */
 @media (min-width: 1024px) and (pointer: fine) {

@@ -828,6 +828,13 @@ Owner said "Go" on the speed plan (order 2, 3, 1, photo step 1, 4). Nothing visi
 - **Low-res photos:** prepared for upscaling (originals backed up in `.local/upscale-originals/`, not committed); not applied yet.
 - **Tests:** unit tests 36/36 (booking-page test updated: the thank-you redirect now runs from `main.js`, no jQuery).
 
+### 2 Dec 2026 (16): low-res photos upscaled with AI, lighter and wider phase-card glow (local + Vercel preview; live untouched)
+- **Photos, UPSCALED (owner approved):** Real-ESRGAN (x4plus model, run locally), then resized to about 2× and lightly sharpened, saved over the original files with the same names and formats (so every page that uses them picks them up). Checked side by side: crisper edges, no invented artefacts.
+  - Media library (`uploads/`): Sports-Physiotherapy.jpg 400 → 1600px (plus its .jpg.webp copy); About Us banner Untitled-design-3-1-e1636448457323.png 792 → 1584px; Dry-Needling…-1.webp, Electrotherapy-Modalities-1.webp, Therapeutic-Exercise….webp 750 → 1500px; …-BTM-Branch.webp 933 → 1600px.
+  - Theme (`assets/img/therapies/`): manual-therapy, dry-needling, cupping-therapy 750 → 1500px.
+  - Originals kept in `.local/upscale-originals/` (not committed). WordPress's smaller generated sizes of these images are unchanged.
+- **Four phases cards, CHANGED:** the orange glow above the top line is lighter and spreads wider (`#phases .hh-card`, `src/main.css`).
+
 ## Part 3: Open decisions (need your answer)
 1. **Chiropractor Treatment description:** fix the copy-paste mistake? (Services FLAG)
 2. **© 2023:** keep it, or show the current year?
@@ -865,6 +872,7 @@ Owner said "Go" on the speed plan (order 2, 3, 1, photo step 1, 4). Nothing visi
 22. [ ] **Create the /bodyiq/ page on live** (title "BodyIQ", slug `bodyiq`, empty content; the theme draws it). Meta: `_hh_h1` "BodyIQ: a full movement check-up in Bangalore", Yoast title "BodyIQ Movement Check-up in Bangalore | Healing Hands", Yoast description as on the local page. Check the name "BodyIQ" on the trademark register before launch.
 23. [ ] **When BodyIQ opens for booking (later):** set `HH_BODYIQ_LIVE` to true; add the self-check from the proposal's option C and Service schema tied to the 3 clinics; add /bodyiq/ to `llms.txt`.
 24. [ ] **Before removing jQuery's need on live:** in Contact → Redirection actions on live, confirm every form uses only "Redirect" (and "Save lead"). Any other action (popup, JavaScript, PayPal, API) needs the plugin's own script back (remove the `wp_dequeue_script( 'wpcf7-redirect-script' )` line in `functions.php`). Then submit each form once and check it lands on its thank-you page.
+25. [ ] **Upload the 6 upscaled media files to live** (same paths, overwrite; originals of the live files are the same as `.local/upscale-originals/`): `2021/01/Sports-Physiotherapy.jpg` (+ `.jpg.webp`), `2021/05/Untitled-design-3-1-e1636448457323.png`, `2021/07/Dry-Needling-Healing-Hands-Advanced-Physiotherapy-Clinic-1.webp`, `2021/07/Electrotherapy-Modalities-1.webp`, `2021/07/Therapeutic-Exercise-Healing-Hands-Advanced-Physiotherapy-Clinic.webp`, `2021/07/Healing-Hands-Advanced-Physiotherapy-Clinic-BTM-Branch.webp`. Then LiteSpeed → Image Optimization: re-optimise or clear these images' WebP copies so the old low-res versions are not served.
 
 ---
 
@@ -930,3 +938,4 @@ Owner said "Go" on the speed plan (order 2, 3, 1, photo step 1, 4). Nothing visi
 | 2026-12-02 | Phone 3D antialiased at ≤2×, trust row leaves room for the spine (desktop), dark-mode spine lighting, soft ember shade under phase-card lines | theme `src/3d/{map,spine}.js`, `assets/js/3d/*`, `template-parts/home/hero.php`, `src/main.css`, built CSS |
 | 2026-12-02 | Quick Booking card: closed by default; on the homepage open at load, closes on first scroll, then opens on click | theme `assets/js/main.js`, `footer.php` |
 | 2026-12-02 | Fade overlays restored, active review card solid, wave background removed, Quick Booking card animates, phase-card glow above the top edge | theme `template-parts/home/{therapies,clinics,team,first-visit}.php`, `functions.php`, `assets/js/main.js`, `src/main.css`, built CSS; `scripts/tests/{home,clinic}.test.mjs` |
+| 2026-12-02 | 9 low-res photos AI-upscaled (6 media files, 3 theme images); phase-card glow lighter and wider | `uploads/` (local, launch item 25), theme `assets/img/therapies/*`, `src/main.css`, built CSS |
