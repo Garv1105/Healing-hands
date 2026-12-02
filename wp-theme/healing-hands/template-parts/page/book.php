@@ -29,7 +29,13 @@ $form = function_exists( 'wpcf7_get_contact_form_by_title' ) ? wpcf7_get_contact
 			<?php else : ?>
 				<p class="text-[15px] text-[#3A4558]">Call or WhatsApp <a class="font-semibold text-[#0F2A5C]" href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>">888 444 7808</a> to book.</p>
 			<?php endif; ?>
-			<p class="text-center text-[12.5px] text-[#55627A]">Prefer to talk? Call <a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="font-medium text-[#0F2A5C] hover:underline">888 444 7808</a> or <a href="https://wa.me/<?php echo esc_attr( HH_WHATSAPP ); ?>" target="_blank" rel="noopener" class="font-medium text-[#0F2A5C] hover:underline">WhatsApp us</a></p>
+			<div class="border-t border-[#0B1B3A]/10 pt-7 text-center">
+				<p class="text-[14px] hh-muted">Prefer to book by chat or phone?</p>
+				<div class="mt-4 flex flex-wrap justify-center gap-3">
+					<a href="<?php echo esc_url( hh_wa_url( 'Hi, I’d like to book a physiotherapy appointment.' ) ); ?>" target="_blank" rel="noopener noreferrer" class="hh-wa inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-[15px] font-semibold"><?php echo hh_wa_icon( 'h-5 w-5' ); ?> Book on WhatsApp</a>
+					<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="hh-btn hh-btn-ghost"><?php echo hh_lucide( 'phone', 'h-4 w-4' ); ?> Call 888 444 7808</a>
+				</div>
+			</div>
 		</div>
 	</section>
 	<?php if ( trim( wp_strip_all_tags( $c['body'] ) ) ) : ?>

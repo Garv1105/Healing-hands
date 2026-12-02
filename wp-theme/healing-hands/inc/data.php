@@ -195,3 +195,90 @@ function hh_footer_links() {
 		],
 	];
 }
+
+/**
+ * Homepage hero (2 Dec 2026, owner-approved "A layout + B promise", diary 2 Dec): one H1 for everyone, then three
+ * intent chips that switch the supporting line and the second button ([data-intents] in assets/js/main.js).
+ * The first intent is the no-JS default. All three lines are in the HTML.
+ */
+const HH_HERO_H1 = [ 'Physiotherapy in Bangalore that gets you out of pain, and ', 'keeps you moving well', ' for life.' ];
+const HH_HERO_INTENTS = [
+	[ 'I’m in pain', 'We find what is causing the pain, explain it in plain words and start treatment on your first visit.', 'Find care for my problem', '#symptoms', 'compass' ],
+	[ 'I’m recovering', 'After surgery, a fracture or an injury, we rebuild strength step by step and you move on only when you’re ready.', 'See the four phases', '#phases', 'activity' ],
+	[ 'I want to move better', 'Stiff from the desk, training for something, or keen to stay steady as you age? We check how you move and build you a plan.', 'Meet BodyIQ, coming soon', '#bodyiq', 'sparkles' ],
+];
+
+/**
+ * BodyIQ (homepage teaser, template-parts/home/bodyiq.php). Wording describes the clinic's BodyIQ assessor app
+ * (its steps, tests, result colours and re-test timing); health lines checked by Dr. Vinayak Jyoti, 2 Dec 2026.
+ * While false: "coming soon", no price/date/booking, waitlist form only. Set true at launch (and see the diary's
+ * launch checklist: /bodyiq/ page, Service schema, sitemap, llms.txt).
+ */
+const HH_BODYIQ_LIVE = false;
+const HH_BODYIQ_FORM = 'BodyIQ waitlist'; // CF7 form title (a copy of "Physiotherapy Near Me"); recreate on live at launch
+function hh_bodyiq(): array {
+	return [
+		'h2'       => [ 'You check your sugar and your eyes. ', 'When did you last check how you move?' ],
+		'lede'     => 'BodyIQ is a full movement check-up. In one visit a physiotherapist looks at how you stand, how freely your joints move, how you squat, bend and balance, and how strong and fit you are. Then you get a clear picture of where your body is doing well, what needs attention, and a plan to stay ahead of it.',
+		'benefits' => [
+			[ 'Spot problems early', 'A stiff ankle or weak hip often shows up as knee or back pain years later.' ],
+			[ 'A colour for every area', 'Posture, mobility, movement, strength, fitness and balance, in plain words.' ],
+			[ 'A plan you can start at home', 'Each finding comes with a short daily exercise to begin with.' ],
+			[ 'Track it over the years', 'Re-test to see the change, the way you would with a blood test.' ],
+		],
+		'why'      => [
+			'Strength, balance and fitness fade slowly, without pain, from our 30s onwards. Long desk days stiffen the neck, hips and upper back long before they ache. By the time something hurts, the cause has usually been there for years. BodyIQ is built to catch that early, while it is still easy to fix.',
+			'Like a yearly health check, BodyIQ is most useful repeated. Your first visit sets your baseline. Every re-test shows what has improved and what to work on next, so you keep moving well at 30, 50 and 70.',
+		],
+		'journey'  => [
+			[ 'Before your visit', [
+				[ 'Book a BodyIQ visit', 'At one of our three clinics in South Bangalore.' ],
+				[ 'Come as you are', 'Comfortable clothes. No referral, no pain needed.' ],
+			] ],
+			[ 'The visit', [
+				[ 'A conversation', 'Past injuries, any pain, your workday, sleep, steps and stress.' ],
+				[ 'A quick safety check', 'Blood pressure, heart rate, waist and height decide which fitness tests are safe today.' ],
+				[ 'Posture and mobility', 'How you stand; neck, shoulders, upper back, hips and ankles on both sides.' ],
+				[ 'Movement', 'Squat, bending, single-leg control and pushing. Good, faulty or painful.' ],
+				[ 'Strength, fitness, balance', 'Grip, sit-to-stand, a step test and one-leg balance.' ],
+			] ],
+			[ 'After, the same day', [
+				[ 'Your BodyIQ result', 'A colour for each area and your top findings, explained before you leave.' ],
+				[ 'Your pathway', 'One of four next steps, below.' ],
+				[ 'Re-test', 'See what changed, then set the next goal.' ],
+			] ],
+		],
+		'paths'    => [
+			[ 'g', 'Green', 'You are moving well. A stay-active plan keeps you there.', 'Re-test in 3 months' ],
+			[ 'y', 'Yellow', 'Your body is compensating, nothing is injured. Smart Correct fixes the top findings.', '6–8 weeks, then re-test' ],
+			[ 'r', 'Red', 'Your body isn’t handling load safely yet. Physio treatment comes first.', 'Re-test after 6 weeks' ],
+			[ 'x', 'Doctor first', 'If a safety check flags something, we stop and refer you to a doctor.', 'Safety comes first' ],
+		],
+		'example'  => [
+			'result'   => [ 'Yellow: compensating, nothing injured', 'Smart Correct, 6–8 weeks, then re-test' ],
+			'areas'    => [ 'Posture' => 'g', 'Mobility' => 'y', 'Movement' => 'y', 'Strength' => 'g', 'Fitness' => 'g', 'Balance' => 'r' ],
+			'findings' => [
+				'Heels lift during the squat, a sign the ankles are not bending enough.',
+				'Balance wobbles during the single-leg stand.',
+				'The trunk leans sideways on one leg, a sign of weak hip and trunk control.',
+			],
+		],
+	];
+}
+
+/** Homepage FAQ additions (2 Dec 2026), merged into home.json's list by template-parts/home/faq.php: [ position, q, a ]. */
+const HH_FAQ_EXTRA = [
+	[ 1, 'Do I need to be in pain to see a physiotherapist?', 'No. Many people come to us to improve their posture, ease stiffness from long desk days, prepare for a sport or stay strong and steady as they get older. We check how you move, find the weak links and give you a plan to stay ahead of problems.' ],
+	[ 99, 'What is BodyIQ and when can I book it?', 'BodyIQ is a full movement check-up we are launching soon: posture, mobility, movement, strength, fitness and balance, with a clear result and a plan. It can’t be booked yet. [Join the waitlist](/#bodyiq-waitlist) and we’ll tell you first when it opens.' ],
+];
+
+/**
+ * Review stars by reviewer (2 Dec 2026). Google reviews: the stars shown beside each one on the live pages
+ * (original-site/pages/*.md). Testimonials: each testimonial post's own star_rating. A name not listed (Kiran Agrawal:
+ * no rating anywhere) gets the "Verified" badge without stars; never guess one.
+ */
+const HH_REVIEW_STARS = [
+	'Anand Davis' => 5, 'Anish Meduri' => 5, 'Ankur Kumar' => 5, 'Manoharan P' => 5, 'Niharika Maurya' => 5,
+	'Ravindra Raghuwanshi' => 5, 'Robert Redford' => 5, 'sadiq SA' => 5, 'Sindhu Das' => 5,
+	'Jyoti Bhaskar' => 5, 'Jyoti' => 5, 'Latha Ganesh' => 5, 'Latha' => 5, 'Mrs Ramya' => 5, 'Shueb Adnan' => 5, 'Sheub Adnan' => 5, 'Vivek Kumar' => 5,
+];

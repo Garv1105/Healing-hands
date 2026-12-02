@@ -13,6 +13,7 @@ $phases = [
 			<p class="hh-eyebrow mb-3">How your recovery is planned</p>
 			<h2 id="phases-title" class="hh-title text-[clamp(2rem,3.6vw,3.2rem)]">Four phases. You move on only when you’re ready.</h2>
 			<p class="hh-lede mt-4">After your assessment, your plan follows the same four phases, so you always know where you are and what comes next. There is no fixed number of sessions: your physiotherapist reviews your progress and adjusts the plan as you go.</p>
+			<p class="mt-3 max-w-[62ch] text-[15.5px] leading-relaxed hh-ink"><strong>Not injured?</strong> Your plan can start at Rebuild: we find and strengthen the weak links before they turn into pain.</p>
 		</div>
 		<ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 			<?php foreach ( $phases as $i => $p ) : ?>

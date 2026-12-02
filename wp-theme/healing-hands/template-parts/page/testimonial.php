@@ -4,7 +4,6 @@
  * the patient's photo, name, treatment and star rating; then "More from our patients". Words verbatim from the post.
  */
 $html  = apply_filters( 'the_content', get_the_content() );
-$star  = '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg>';
 $read  = fn( $h ) => [
 	'quote' => preg_match( '#<p[^>]*>(.*?)</p>#s', $h, $m ) ? wp_strip_all_tags( $m[1] ) : '',
 	'treat' => preg_match( '#testimonial-company">(.*?)</div>#s', $h, $m ) ? wp_strip_all_tags( $m[1] ) : '',
@@ -34,7 +33,7 @@ $arrow = 'grid h-12 w-12 shrink-0 place-items-center rounded-full border border-
 							<?php echo get_the_post_thumbnail( $x['post'], 'thumbnail', [ 'class' => 'h-20 w-20 rounded-full object-cover ring-4 ring-white', 'alt' => '', 'loading' => $k ? 'lazy' : 'eager' ] ); ?>
 							<<?php echo $tag; ?> class="font-serif text-[26px] hh-ink"><?php echo esc_html( $k ? get_the_title( $x['post'] ) : hh_h1() ); ?></<?php echo $tag; ?>>
 							<?php if ( $x['treat'] ) : ?><p class="hh-eyebrow"><?php echo esc_html( $x['treat'] ); ?></p><?php endif; ?>
-							<?php if ( $x['stars'] ) : ?><p class="flex gap-1 text-[#E0A526]" aria-label="Rated <?php echo (int) $x['stars']; ?> out of 5 stars"><?php echo str_repeat( $star, $x['stars'] ); ?></p><?php endif; ?>
+							<?php echo hh_verified( get_the_title( $x['post'] ), 'Patient', $x['stars'] ?: null ); ?>
 						</div>
 					</div>
 				<?php endforeach; ?>
@@ -56,6 +55,7 @@ $arrow = 'grid h-12 w-12 shrink-0 place-items-center rounded-full border border-
 					<li><a href="<?php echo esc_url( get_permalink( $t ) ); ?>" class="hh-card hh-card-link flex h-full flex-col gap-4 p-6">
 						<span class="line-clamp-4 font-serif text-[18px] leading-snug hh-ink">“<?php echo esc_html( $tq ); ?>”</span>
 						<span class="mt-auto flex items-center gap-3 text-[14px] font-semibold hh-ink"><?php echo get_the_post_thumbnail( $t, 'thumbnail', [ 'class' => 'h-9 w-9 rounded-full object-cover', 'alt' => '' ] ); ?><?php echo esc_html( get_the_title( $t ) ); ?></span>
+						<span class="self-end"><?php echo hh_verified( get_the_title( $t ), 'Patient', (int) get_post_meta( $t->ID, 'star_rating', true ) ?: null ); ?></span>
 					</a></li>
 				<?php endforeach; ?>
 			</ul>

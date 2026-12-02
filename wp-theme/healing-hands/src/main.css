@@ -285,3 +285,58 @@
 .dark [data-bento-card][data-on] :is(h3, p) { color: #fff; }
 .dark .hh-form-line .hh-form label { color: #B9C3D6; }
 .dark .hh-form-line .hh-form input:not([type=submit]) { color: #EAF1FF; border-color: rgba(255, 255, 255, .22); }
+
+/* Hero intent chips (hero.php): the chosen one. Plain CSS so the theme colour overrides on text-[#0F2A5C] can't win. */
+[data-intent] { color: #0F2A5C; }
+[data-intent][aria-pressed="true"] { background: #0F2A5C; border-color: #0F2A5C; color: #FBF9F5; }
+.dark [data-intent] { color: #EAF1FF; border-color: rgba(255, 255, 255, .2); }
+.dark [data-intent][aria-pressed="true"] { background: #EAF1FF; border-color: #EAF1FF; color: #0F2A5C; }
+
+/* ===== 2 Dec (4): count-up trust row, verified review badge, WhatsApp buttons, team cards in both themes ===== */
+/* Team box + cards (template-parts/home/team.php): own colours per theme so names stay readable; warm golden glow from the bottom centre on hover. */
+.hh-team-box { background: #EEF3FA; border-color: rgba(15, 42, 92, .1); }
+.dark .hh-team-box { background: #0E1626; border-color: rgba(255, 255, 255, .08); }
+.dark .hh-team-box #team-grid-title { color: #F3F6FC; }
+.hh-team-card { background: #fff; border-color: rgba(15, 42, 92, .12); box-shadow: 0 10px 30px -22px rgba(15, 42, 92, .35); }
+.hh-team-name { color: #0B1B3A; }
+.hh-team-role { color: #26385A; } .hh-team-role span { color: #3F5275; }
+.dark .hh-team-card { background: #152036; border-color: rgba(255, 255, 255, .1); box-shadow: 0 10px 30px -22px rgba(0, 0, 0, .8); }
+.dark .hh-team-name { color: #F3F6FC; }
+.dark .hh-team-role { color: #C9D4E8; } .dark .hh-team-role span { color: #A9B6CE; }
+.hh-team-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+  background: radial-gradient(120% 75% at 50% 112%, rgba(246, 196, 83, .42) 0%, rgba(246, 196, 83, .16) 38%, transparent 70%); }
+.hh-team-card:hover, .hh-team-card:focus-within { border-color: rgba(214, 160, 46, .55); box-shadow: 0 22px 44px -24px rgba(180, 120, 20, .45), 0 0 0 1px rgba(232, 182, 70, .25); }
+.hh-team-card:hover::after, .hh-team-card:focus-within::after { opacity: 1; }
+.dark .hh-team-card::after { background: radial-gradient(120% 75% at 50% 112%, rgba(246, 196, 83, .34) 0%, rgba(246, 196, 83, .12) 40%, transparent 72%); }
+.dark .hh-team-card:hover, .dark .hh-team-card:focus-within { border-color: rgba(240, 192, 99, .5); box-shadow: 0 22px 50px -22px rgba(246, 196, 83, .35), 0 0 0 1px rgba(240, 192, 99, .22); }
+.hh-team-card > div { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .hh-team-card::after { transition: none; } }
+
+/* Verified review badge (hh_verified() in inc/care.php): bottom right of every review card. */
+.hh-verified { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-left: auto; text-align: right; }
+.hh-verified__tag { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 10px 3px 5px; background: #E5F4EC; color: #14673C; font: 700 12px/1.2 var(--font-sans, inherit); letter-spacing: .01em; white-space: nowrap; }
+.hh-verified__tag svg { width: 17px; height: 17px; flex: none; }
+.hh-verified__tag .seal { fill: #1E8A4C; }
+.hh-verified__tag .tick { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hh-verified__stars { display: inline-flex; align-items: center; gap: 1px; }
+.hh-verified__stars svg { width: 15px; height: 15px; fill: #D9DEE7; }
+.hh-verified__stars svg.on { fill: #E7A51E; }
+.hh-verified__stars b { margin-left: 5px; font: 700 12.5px/1 var(--font-sans, inherit); color: #5A4300; font-variant-numeric: tabular-nums; }
+.dark .hh-verified__tag { background: rgba(76, 193, 126, .16); color: #8BE0AE; }
+.dark .hh-verified__tag .seal { fill: #3DB873; }
+.dark .hh-verified__stars svg { fill: rgba(255, 255, 255, .18); }
+.dark .hh-verified__stars svg.on { fill: #F2B93B; }
+.dark .hh-verified__stars b { color: #F3D58A; }
+
+/* WhatsApp buttons (header.php, page/book.php): WhatsApp green, darkened so white text passes contrast. */
+.hh-wa { background: #128C4A; color: #fff; box-shadow: 0 6px 18px -8px rgba(18, 140, 74, .55); }
+.hh-wa:hover { background: #0E7A3F; }
+.dark .hh-wa { background: #1DA851; color: #04170C; }
+.dark .hh-wa:hover { background: #25C062; }
+
+/* Dark-theme contrast fixes from the 2 Dec colour check (ratios measured from computed colours, not screenshots). */
+.hh-testi-title { color: #0C2150; }
+.dark .hh-testi-title { color: #F3F6FC; }                       /* was navy on the dark page, 1.3:1 */
+.dark [data-testi-card] .hh-quote { color: #2F3A4E; }            /* light card: was 4.2:1, now ~8:1 */
+.hh-eyebrow.hh-toc-label { color: #55627A; }
+.dark .hh-eyebrow.hh-toc-label { color: #B9C3D6; }             /* dark card: was 3.1:1, now ~9:1 */

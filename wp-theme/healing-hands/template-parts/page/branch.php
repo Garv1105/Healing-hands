@@ -28,6 +28,7 @@ $maps = hh_map_link( $id );
 			<p class="hh-eyebrow mb-5"><?php echo esc_html( $cl['neighbourhood'] ); ?></p>
 			<h1 class="hh-title text-[clamp(2.5rem,5vw,4.6rem)]"><?php echo esc_html( hh_h1() ); ?></h1>
 			<?php if ( $c['lede'] ) : ?><p class="hh-lede mt-5"><?php echo wp_kses_post( $c['lede'] ); ?></p><?php endif; ?>
+			<p class="mt-3 max-w-[62ch] text-[15.5px] leading-relaxed hh-muted">Not in pain? Come in to improve your posture, build strength or stay ahead of problems.</p>
 			<div class="hh-card mt-9 p-7">
 				<ul class="space-y-4 text-[15px]">
 					<li class="flex gap-3"><?php echo hh_lucide( 'map-pin', 'mt-0.5 h-5 w-5 shrink-0 text-[#0F52BA]' ); ?><address class="not-italic hh-ink"><?php echo esc_html( $cl['address'] ); ?><a href="<?php echo esc_url( $maps ); ?>" target="_blank" rel="noopener noreferrer" class="mt-1.5 flex w-fit items-center gap-1 text-[14px] font-semibold text-[#0F52BA]">Get directions <?php echo hh_lucide( 'arrow-up-right', 'h-3.5 w-3.5' ); ?></a></address></li>

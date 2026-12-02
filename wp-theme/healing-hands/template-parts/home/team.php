@@ -35,19 +35,19 @@ $testis = $d['testimonials'];
 ?>
 <section id="specialists" class="scroll-mt-28">
 	<div class="px-4 py-16 sm:px-8 sm:py-24">
-		<div class="mx-auto max-w-[1240px] rounded-[28px] border px-5 py-14 sm:px-8 sm:py-20 lg:px-12 border-[#0F2A5C]/10 bg-[#EEF3FA]">
+		<div class="mx-auto max-w-[1240px] rounded-[28px] border px-5 py-14 sm:px-8 sm:py-20 lg:px-12 hh-team-box">
 			<h2 id="team-grid-title" class="mb-14 text-center font-serif text-[clamp(2.4rem,4.4vw,3.6rem)] font-normal tracking-[-0.01em] text-[#0B1B3A]">The physiotherapists you’ll see</h2>
 
 			<ul data-team class="grid grid-cols-1 gap-4 min-[560px]:grid-cols-2 md:grid-cols-3 lg:gap-5">
 				<?php foreach ( $team as $i => $m ) : [ $first, $last ] = $split_name( $m['name'] ); [ $r1, $r2 ] = $m['role'] ? $split_role( $m['role'] ) : [ '', '' ]; ?>
-					<li class="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-[#0F2A5C]/12 bg-white p-4 shadow-[0_10px_30px_-22px_rgba(15,42,92,0.35)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(15,42,92,0.45)] min-[560px]:flex-col min-[560px]:items-start lg:flex-row lg:items-center lg:gap-5 lg:p-5">
-						<div class="relative h-[92px] w-[86px] shrink-0 overflow-hidden rounded-md bg-[#DDE5F2] lg:h-[112px] lg:w-[104px]">
+					<li class="hh-team-card group relative flex items-center gap-4 overflow-hidden rounded-2xl border p-4 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 min-[560px]:flex-col min-[560px]:items-start lg:flex-row lg:items-center lg:gap-5 lg:p-5">
+						<div class="relative z-[1] h-[92px] w-[86px] shrink-0 overflow-hidden rounded-md bg-[#DDE5F2] lg:h-[112px] lg:w-[104px]">
 							<img src="<?php echo esc_url( $img . $m['image'] ); ?>" alt="<?php echo esc_attr( $m['alt'] ); ?>" loading="lazy" decoding="async" class="h-full w-full object-cover object-top">
 						</div>
 						<div class="relative min-w-0 break-words">
-							<p class="font-serif text-[19px] leading-[1.1] tracking-[-0.01em] text-[#0B1B3A] lg:text-[22px] xl:text-[24px]"><?php echo esc_html( $first ); ?><?php if ( $last ) : ?><br><?php echo esc_html( $last ); ?><?php endif; ?></p>
+							<p class="hh-team-name font-serif text-[19px] leading-[1.1] tracking-[-0.01em] lg:text-[22px] xl:text-[24px]"><?php echo esc_html( $first ); ?><?php if ( $last ) : ?><br><?php echo esc_html( $last ); ?><?php endif; ?></p>
 							<?php if ( $r1 ) : ?>
-								<p class="mt-2 text-[13px] font-medium leading-snug text-[#26385A]"><?php echo esc_html( $r1 ); ?><?php if ( $r2 ) : ?><span class="block font-normal text-[#3F5275]"><?php echo esc_html( $r2 ); ?></span><?php endif; ?></p>
+								<p class="hh-team-role mt-2 text-[13px] font-medium leading-snug"><?php echo esc_html( $r1 ); ?><?php if ( $r2 ) : ?><span class="block font-normal"><?php echo esc_html( $r2 ); ?></span><?php endif; ?></p>
 							<?php endif; ?>
 						</div>
 					</li>
@@ -58,7 +58,7 @@ $testis = $d['testimonials'];
 
 	<div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
 		<section data-testi aria-roledescription="carousel" aria-labelledby="testi-title" class="relative">
-			<h3 id="testi-title" class="font-serif text-[clamp(1.75rem,3vw,2.5rem)] text-[#0C2150] mb-12">What patients say</h3>
+			<h3 id="testi-title" class="hh-testi-title font-serif text-[clamp(1.75rem,3vw,2.5rem)] mb-12">What patients say</h3>
 			<div class="relative md:px-16 overflow-x-clip [--step:112%] md:[--step:62%]">
 				<div class="grid py-6">
 					<?php foreach ( $testis as $i => $t ) : $mt = $meta[ $t['name'] ] ?? [ '', '' ]; ?>
@@ -71,7 +71,7 @@ $testis = $d['testimonials'];
 							</div>
 							<button type="button" data-testi-more hidden aria-expanded="false" aria-controls="testi-quote-<?php echo $i; ?>" class="mt-3 self-start text-sm font-semibold text-[#14408A] underline underline-offset-4 decoration-current/40 hover:decoration-current cursor-pointer">Read full review</button>
 							<footer class="mt-auto pt-6">
-								<div class="pt-5 border-t border-[#0C2150]/10 font-semibold text-[#0C2150]"><?php echo esc_html( $t['name'] ); ?></div>
+								<div class="flex flex-wrap items-end justify-between gap-3 pt-5 border-t border-[#0C2150]/10"><span class="font-semibold text-[#0C2150]"><?php echo esc_html( $t['name'] ); ?></span><?php echo hh_verified( $t['name'] ); ?></div>
 							</footer>
 						</article>
 					<?php endforeach; ?>

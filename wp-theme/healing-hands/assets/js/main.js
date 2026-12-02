@@ -422,3 +422,30 @@ document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
     sync();
   });
 });
+
+// Hero intent chips (hero.php [data-intents]): each chip shows its own line and second button. The first is the no-JS default.
+document.querySelectorAll('[data-intents]').forEach((root) => {
+  const hero = root.closest('section');
+  root.querySelectorAll('[data-intent]').forEach((chip) => chip.addEventListener('click', () => {
+    root.querySelectorAll('[data-intent]').forEach((c) => c.setAttribute('aria-pressed', c === chip));
+    hero.querySelectorAll('[data-intent-panel]').forEach((p) => { p.hidden = p.dataset.intentPanel !== chip.dataset.intent; });
+  }));
+});
+
+// Trust row count-up (hero.php [data-count]): 0 → the real figure once, when the row comes into view. The HTML already shows the final figure (no JS, reduced motion, crawlers).
+const counts = document.querySelectorAll('[data-count]');
+if (counts.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const fmt = (v, dec) => v.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  counts.forEach((el) => { const dec = (el.dataset.count.split('.')[1] || '').length; el.textContent = fmt(0, dec); });
+  const run = (el) => {
+    const end = +el.dataset.count, dec = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now(), dur = 1800;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(k < 1 ? (dec ? Math.round(end * e * 10 ** dec) / 10 ** dec : Math.round(end * e)) : end, dec);
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } }), { threshold: 0.6 });
+  counts.forEach((el) => cio.observe(el));
+}

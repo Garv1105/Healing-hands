@@ -5,6 +5,7 @@
  * Wording: inc/home.json (clinicData.ts FAQS).
  */
 $faqs = hh_home_data()['faqs'];
+foreach ( HH_FAQ_EXTRA as [ $at, $q, $a ] ) array_splice( $faqs, $at, 0, [ [ 'question' => $q, 'answer' => $a ] ] ); // inc/data.php, 2 Dec 2026
 $n    = count( $faqs );
 ?>
 <section id="faqs" class="scroll-mt-28 py-20 sm:py-24">

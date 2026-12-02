@@ -38,7 +38,7 @@ $underline = function ( $active ) {
 				<img class="h-8 sm:h-9 w-auto" src="<?php echo esc_url( home_url( HH_LOGO ) ); ?>" alt="<?php echo esc_attr( HH_LOGO_ALT ); ?>" width="360" height="90" fetchpriority="high">
 			</a>
 
-			<nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 xl:gap-7 text-[14px] font-medium">
+			<nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-3 xl:gap-7 text-[14px] font-medium">
 				<?php foreach ( $nav['groups'] as $g ) : $active = hh_group_active( $g, $path ); $id = sanitize_title( $g['label'] ); ?>
 					<button id="menu-btn-<?php echo $id; ?>" type="button" aria-expanded="false" aria-controls="menu-panel-<?php echo $id; ?>" data-menu="<?php echo $id; ?>"<?php echo $active ? ' aria-current="true"' : ''; ?> class="<?php echo $link_cls( $active ); ?> cursor-pointer">
 						<?php echo esc_html( $g['label'] ); ?>
@@ -57,13 +57,15 @@ $underline = function ( $active ) {
 					<span class="hh-moon"><?php echo hh_lucide( 'moon', 'w-[18px] h-[18px]', 1.7 ); ?></span>
 					<span class="hh-sun"><?php echo hh_lucide( 'sun', 'w-[18px] h-[18px]', 1.7 ); ?></span>
 				</button>
-				<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" aria-label="Call 888 444 7808" class="hidden md:inline-flex xl:hidden items-center justify-center w-10 h-10 rounded-full text-[#0F2A5C] hover:bg-[#0F52BA]/5 transition-colors">
+				<?php if ( ! HH_BODYIQ_LIVE ) : ?><a href="<?php echo esc_url( home_url( '/#bodyiq' ) ); ?>" class="hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-[#FBEFD3] px-3 py-1.5 text-[12.5px] font-semibold text-[#6E4A00] whitespace-nowrap hover:bg-[#F7E3B5] transition-colors"><span class="h-1.5 w-1.5 rounded-full bg-[#E3A21A]" aria-hidden="true"></span>BodyIQ · soon</a><?php endif; ?>
+				<a href="<?php echo esc_url( hh_wa_url( 'Hi, I’d like to book a physiotherapy appointment.' ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" class="hh-wa inline-flex items-center justify-center gap-2 h-10 min-w-10 rounded-full px-2.5 2xl:px-4 text-[13px] font-semibold whitespace-nowrap transition-colors"><?php echo hh_wa_icon( 'h-[19px] w-[19px]' ); ?><span class="hidden 2xl:inline">WhatsApp</span></a>
+				<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" aria-label="Call 888 444 7808" class="hidden md:inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-full text-[#0F2A5C] hover:bg-[#0F52BA]/5 transition-colors">
 					<?php echo hh_lucide( 'phone', 'w-[18px] h-[18px]', 1.6 ); ?>
 				</a>
 				<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="hidden xl:inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#0F2A5C] whitespace-nowrap hover:underline underline-offset-4">
 					<?php echo hh_lucide( 'phone', 'w-4 h-4', 1.8 ); ?> 888 444 7808
 				</a>
-				<a <?php echo hh_booking_attrs(); ?> class="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0F52BA] text-[#FBF9F5] px-5 py-2.5 text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap shrink-0 hover:bg-[#0C4499] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer shadow-[0_6px_18px_-6px_rgba(15,42,92,0.35)]">
+				<a <?php echo hh_booking_attrs(); ?> class="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0F52BA] text-[#FBF9F5] px-4 xl:px-5 py-2.5 text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap shrink-0 hover:bg-[#0C4499] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer shadow-[0_6px_18px_-6px_rgba(15,42,92,0.35)]">
 					Book Appointment
 				</a>
 				<button type="button" data-drawer-btn aria-expanded="false" aria-controls="mobile-navigation-drawer" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E5E1D8] bg-[#FBF9F5]/90 text-[#0F2A5C] hover:bg-[#E3ECFA] transition-colors cursor-pointer">

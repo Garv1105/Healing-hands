@@ -34,11 +34,18 @@ $proof = array_merge(
 
 				<div class="relative z-10 space-y-5 rounded-2xl p-6 md:p-8 bg-white/50 backdrop-blur-md border border-white/60 shadow-sm">
 					<h1 class="font-serif text-[clamp(2.25rem,4.1vw,3.55rem)] leading-[1.15] tracking-[-0.02em] text-[#0E1A2B] text-balance">
-						Physiotherapy in Bangalore that starts with what you want <em class="italic font-normal text-[#0F2A5C]">back</em>.
+						<?php echo esc_html( HH_HERO_H1[0] ); ?><em class="italic font-normal text-[#0F2A5C]"><?php echo esc_html( HH_HERO_H1[1] ); ?></em><?php echo esc_html( HH_HERO_H1[2] ); ?>
 					</h1>
-					<p class="text-[16px] sm:text-[18px] leading-[1.68] text-[#55627A] max-w-[54ch]">
-						Sleeping through the night, the stairs at home, a full day at your desk, your next match. Our physiotherapists find what is causing the pain, explain it in plain words and give you a clear plan, at one of three clinics in South Bangalore or at home.
-					</p>
+					<div data-intents class="space-y-4">
+						<div role="group" aria-label="Where are you today?" class="flex flex-wrap gap-1.5">
+							<?php foreach ( HH_HERO_INTENTS as $i => $in ) : ?>
+								<button type="button" data-intent="<?php echo $i; ?>" aria-pressed="<?php echo $i ? 'false' : 'true'; ?>" class="rounded-full border border-[#0F2A5C]/15 px-4 py-2 text-[13.5px] font-semibold cursor-pointer transition-colors duration-200 hover:border-[#0F52BA]"><?php echo esc_html( $in[0] ); ?></button>
+							<?php endforeach; ?>
+						</div>
+						<?php foreach ( HH_HERO_INTENTS as $i => $in ) : ?>
+							<p data-intent-panel="<?php echo $i; ?>"<?php echo $i ? ' hidden' : ''; ?> aria-live="polite" class="text-[16px] sm:text-[18px] leading-[1.68] text-[#55627A] max-w-[54ch] min-h-[3.4em]"><?php echo esc_html( $in[1] ); ?></p>
+						<?php endforeach; ?>
+					</div>
 				</div>
 
 				<div data-spine-anchor class="flex flex-wrap items-center gap-3.5 pt-1">
@@ -46,10 +53,12 @@ $proof = array_merge(
 						<span>Book an appointment</span>
 						<?php echo hh_lucide( 'arrow-right', 'w-4 h-4 transition-transform duration-200 group-hover:translate-x-1' ); ?>
 					</a>
-					<a href="#symptoms" class="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#4F79B8] text-[#0F2A5C] bg-transparent px-6 py-3.5 text-[14px] font-semibold whitespace-nowrap shrink-0 hover:bg-[#E3ECFA] active:scale-[0.99] transition-all duration-200 cursor-pointer">
-						<?php echo hh_lucide( 'compass', 'w-4 h-4 text-[#2F6BD1]' ); ?>
-						<span>Find care for my problem</span>
-					</a>
+					<?php foreach ( HH_HERO_INTENTS as $i => $in ) : ?>
+						<a href="<?php echo esc_attr( $in[3] ); ?>" data-intent-panel="<?php echo $i; ?>"<?php echo $i ? ' hidden' : ''; ?> class="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#4F79B8] text-[#0F2A5C] bg-transparent px-6 py-3.5 text-[14px] font-semibold whitespace-nowrap shrink-0 hover:bg-[#E3ECFA] active:scale-[0.99] transition-all duration-200 cursor-pointer">
+							<?php echo hh_lucide( $in[4], 'w-4 h-4 text-[#2F6BD1]' ); ?>
+							<span><?php echo esc_html( $in[2] ); ?></span>
+						</a>
+					<?php endforeach; ?>
 				</div>
 
 				<div class="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#55627A] tabular-nums">
@@ -81,7 +90,14 @@ $proof = array_merge(
 		<div class="hh-reveal mt-12 sm:mt-16 pt-8 border-t border-[#E5E1D8] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
 			<?php foreach ( $proof as $value => $label ) : ?>
 				<div class="space-y-1">
-					<p class="font-serif text-[28px] sm:text-[32px] leading-tight text-[#0F2A5C] tabular-nums"><?php echo esc_html( $value ); ?></p>
+					<p class="font-serif text-[28px] sm:text-[32px] leading-tight text-[#0F2A5C] tabular-nums"><?php
+						// 4.9★ / 1,000+ / 12,000+: the number counts up from 0 when the row comes into view (main.js [data-count]); the year stays still
+						if ( preg_match( '/^([\d,.]+)(.*)$/u', $value, $m ) ) {
+							printf( '<span data-count="%s" style="display:inline-block;min-width:%dch">%s</span>%s', esc_attr( str_replace( ',', '', $m[1] ) ), strlen( $m[1] ), esc_html( $m[1] ), esc_html( $m[2] ) );
+						} else {
+							echo esc_html( $value );
+						}
+					?></p>
 					<p class="text-[14px] leading-[1.55] text-[#55627A]"><?php echo esc_html( $label ); ?></p>
 				</div>
 			<?php endforeach; ?>

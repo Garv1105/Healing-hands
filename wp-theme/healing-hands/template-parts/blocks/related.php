@@ -16,10 +16,13 @@ if ( $rel['reviews'] ) :
 			<li class="hh-reveal hh-card flex flex-col p-7" style="transition-delay:<?php echo $i * 60; ?>ms">
 				<span class="hh-eyebrow !text-[10.5px]"><?php echo esc_html( $r['about'] ); ?></span>
 				<blockquote class="hh-quote mt-4 flex-1 text-[15.5px] leading-[1.8] hh-ink">“<?php echo esc_html( $r['quote'] ); ?>”</blockquote>
-				<p class="mt-5 border-t hh-rule pt-4 text-[14px] font-semibold hh-ink">
+				<div class="mt-5 flex flex-wrap items-end justify-between gap-3 border-t hh-rule pt-4">
+				<p class="text-[14px] font-semibold hh-ink">
 					<?php if ( ! empty( $r['url'] ) ) : ?><a href="<?php echo esc_url( home_url( hh_fix_url( $r['url'] ) ) ); ?>" class="hover:text-[#0F52BA] hover:underline underline-offset-4"><?php echo esc_html( $r['name'] ); ?></a><?php else : echo esc_html( $r['name'] ); endif; ?>
 					<span class="block text-[13px] font-normal hh-muted"><?php echo esc_html( implode( ' · ', array_filter( [ hh_branch_name( $r['branch'] ?? null ), $r['source'] ?? '' ] ) ) ); ?></span>
 				</p>
+				<?php echo hh_verified( $r['name'], $r['source'] ?? 'Patient' ); ?>
+				</div>
 			</li>
 		<?php endforeach; ?>
 	</ul>

@@ -101,7 +101,11 @@ Read this first when continuing. It records everything done so far and everythin
 - New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
 - Pushed to the local WordPress copy on 30 Nov (round below). Next: the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
 
-## 2 Dec (latest): homepage team equal cards, laser/cupping wording, exact Google map pins per clinic (`HH_MAP_PLACES`, `inc/schema.php`); team, wording and exact map pins are committed and on the Vercel preview (see diary 2 Dec)
+## 2 Dec (4) (latest): count-up trust row, "Verified" badges (`hh_verified()`, `HH_REVIEW_STARS`; Kiran Agrawal has no rating, so no stars), WhatsApp in header + booking page (`hh_wa_url()`), team cards themed with golden hover, dark contrast fixes. Local only, not committed.
+
+## 2 Dec (3): prevention-first hero (intent chips) + BodyIQ coming-soon teaser with CF7 "BodyIQ waitlist" (local ID 15395; recreate on live, see diary launch items 21–22). Launch switch `HH_BODYIQ_LIVE`. Local only.
+
+## 2 Dec: homepage team equal cards, laser/cupping wording, exact Google map pins per clinic (`HH_MAP_PLACES`, `inc/schema.php`); team, wording and exact map pins are committed and on the Vercel preview (see diary 2 Dec)
 
 ## 1 Dec round 4: done, committed, on the Vercel preview
 - Posts without a contents box (`$duo` in `template-parts/page/post.php`) use two columns: article + sidebar (booking card, 3 related posts). Posts with one are unchanged.
