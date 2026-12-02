@@ -4,7 +4,7 @@ $c     = hh_split_content();
 $slug  = get_post_field( 'post_name' );
 // where each symptom sits on the figure (percent of the frame), as in the draft's MARKS
 $marks = [
-	'back-pain'        => [ 'Lower back · lumbar spine', [ [ 50, 41 ] ] ],
+	'back-pain'        => [ 'Lower back · lumbar spine', [] ], // no dot: the figure faces front, so a lower-back dot sat on the belly (owner, 2 Dec)
 	'knee-pain'        => [ 'Knee joint', [ [ 43, 70 ], [ 57, 70 ] ] ],
 	'neck-pain'        => [ 'Neck · cervical spine', [ [ 50, 19 ] ] ],
 	'muscle-stiffness' => [ 'Muscles · shoulders, back and legs', [ [ 38, 26 ], [ 62, 26 ], [ 55, 58 ], [ 45, 58 ] ] ],

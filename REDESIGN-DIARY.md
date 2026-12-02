@@ -753,6 +753,11 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
   - Checked home, a service page and the blog in both themes: all pass.
 - **Contrast:** WhatsApp green darkened to #0F7A40 (white text 5.4:1). "Soon" tag text is #9A430A. BodyIQ "Starts here" labels are fixed in dark mode. /bodyiq/ and /blog/ pass in both themes.
 
+### 2 Dec 2026 (7): heading descenders in dark mode, back-pain dot (local + Vercel preview; live untouched)
+- **Fixed (dark mode):** the bottoms of letters like g and y were cut off in big headings ("Blogs", several on /bodyiq/). Dark-mode h1/h2 are painted with a gradient clipped to the text, the gradient only covers the heading's box, and with line-height 1.02 the descenders hang below it. The headings now get .15em bottom padding in dark mode (`src/main.css`). Checked by measurement on /blog/, /bodyiq/ and /symptoms/back-pain/.
+- **Removed:** the blue dot on the body figure on the Back Pain page. The figure faces front, so a lower-back dot sat on the belly. The caption "Lower back · lumbar spine" stays (`template-parts/page/symptom.php`).
+- **Services menu:** three layout options drafted for the owner to choose (proposal page); nothing built yet.
+
 ## Part 3: Open decisions (need your answer)
 1. **Chiropractor Treatment description:** fix the copy-paste mistake? (Services FLAG)
 2. **© 2023:** keep it, or show the current year?
@@ -844,3 +849,4 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
 | 2026-12-02 | Trust row counts up; "Verified" badge + real stars on every review card; WhatsApp in header + booking page; team cards readable in dark with golden hover glow; dark-mode contrast fixes. Local only | theme `inc/{care,data,draft}.php`, `header.php`, `template-parts/home/{hero,team}.php`, `template-parts/blocks/related.php`, `template-parts/page/{book,testimonial}.php`, `assets/js/main.js`, `src/main.css` |
 | 2026-12-02 | BodyIQ moved to its own /bodyiq/ page (diagrams, tests, results, FAQ, waitlist); homepage keeps the teaser band; glass doctor section; wider hero heading; dark/light contrast fixes; testimonials side arrows + 9 Google reviews; services bento | theme `template-parts/page/{bodyiq,hub,testimonial,therapy}.php`, `template-parts/home/{bodyiq,hero,team}.php`, `template-parts/blocks/bodyiq-card.php`, `inc/{data,care,draft,page-type}.php`, `functions.php`, `header.php`, `src/main.css` |
 | 2026-12-02 | Ember orange highlight colour; BodyIQ in the menu; phone number out of header, into Quick Booking card; doctor-card rim light; blog search | theme `header.php`, `footer.php`, `archive.php`, `template-parts/home/{hero,bodyiq}.php`, `template-parts/page/bodyiq.php`, `assets/js/main.js`, `src/main.css` |
+| 2026-12-02 | Dark-mode heading descenders no longer cut; back-pain body dot removed | theme `src/main.css`, `template-parts/page/symptom.php` |
