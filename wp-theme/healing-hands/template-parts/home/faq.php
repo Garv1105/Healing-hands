@@ -11,7 +11,7 @@ $n    = count( $faqs );
 <section id="faqs" class="scroll-mt-28 py-20 sm:py-24">
 	<div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
 		<div class="hh-reveal mb-8 text-center">
-			<p class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-[#1E4E9C]">✦ Before your visit</p>
+			<p class="hh-ember font-mono text-[11.5px] uppercase tracking-[0.16em]">✦ Before your visit</p>
 			<h2 class="mt-3 font-serif text-[clamp(1.9rem,3.2vw,2.6rem)] leading-tight tracking-[-0.015em] text-[#0B1B3A]">Questions before you book</h2>
 		</div>
 

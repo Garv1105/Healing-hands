@@ -746,6 +746,11 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
 - **Quick Booking card (bottom right), CHANGED:** "Call & Booking" became **"Call 888 444 7808"**; **ADDED** "WhatsApp us"; "Options" became "Book online". Contact Us already had the phone button, so it is unchanged.
 - **Doctor cards, CHANGED hover:** the centred bulb is replaced by a warm rim light. A thin orange line along the bottom edge fades to both sides and widens on hover, with a soft wide glow over the lower card and a warm shadow under it. No border change.
 - **Blog, ADDED search** on /blog/, categories and search results. Results appear as you type from a small built-in index of every post (title, summary, categories), so it also works on the static preview. Without JS it falls back to WordPress search (`?s=…&post_type=post`).
+- **More orange (owner's request):**
+  - Every section label (`.hh-eyebrow`, site-wide) is ember: #B4500E on light, #F59A47 in dark. Labels on sapphire panels keep their light blue, and the "On this page" label stays grey.
+  - The homepage "✦ Book an appointment" and "✦ Before your visit" labels are ember too.
+  - In the four phases, each "Phase N" label has an orange dot, and an orange line runs across the top of each card.
+  - Checked home, a service page and the blog in both themes: all pass.
 - **Contrast:** WhatsApp green darkened to #0F7A40 (white text 5.4:1). "Soon" tag text is #9A430A. BodyIQ "Starts here" labels are fixed in dark mode. /bodyiq/ and /blog/ pass in both themes.
 
 ## Part 3: Open decisions (need your answer)

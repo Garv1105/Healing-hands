@@ -12,7 +12,7 @@ $label   = 'mb-3 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#
 <section id="book" class="scroll-mt-28 py-20 sm:py-28">
 	<div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
 		<div class="hh-reveal mb-10 max-w-2xl">
-			<p class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-[#1E4E9C]">✦ Book an appointment</p>
+			<p class="hh-ember font-mono text-[11.5px] uppercase tracking-[0.16em]">✦ Book an appointment</p>
 			<h2 class="mt-3 font-serif text-[clamp(1.9rem,3.2vw,2.75rem)] leading-tight tracking-[-0.015em] text-[#0B1B3A]">Plan your visit</h2>
 		</div>
 

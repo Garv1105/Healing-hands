@@ -19,7 +19,7 @@ $phases = [
 			<?php foreach ( $phases as $i => $p ) : ?>
 				<li>
 					<div class="hh-reveal hh-card flex h-full flex-col p-7" style="transition-delay:<?php echo $i * 60; ?>ms">
-						<span class="font-mono text-[12px] font-bold text-[#0F52BA]">Phase <?php echo $i + 1; ?></span>
+						<span class="hh-ember inline-flex items-center gap-2 font-mono text-[12px] font-bold"><span class="h-2 w-2 rounded-full bg-[#F07F2C]" aria-hidden="true"></span>Phase <?php echo $i + 1; ?></span>
 						<h3 class="mt-3 font-serif text-[30px] leading-tight hh-ink"><?php echo esc_html( $p[0] ); ?></h3>
 						<p class="mt-3 flex-1 text-[15.5px] leading-relaxed hh-muted"><?php echo esc_html( $p[1] ); ?></p>
 						<p class="mt-5 border-t hh-rule pt-4 text-[13.5px] font-semibold text-[#0F2A5C]"><?php echo esc_html( $p[2] ); ?></p>

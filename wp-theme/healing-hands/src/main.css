@@ -410,3 +410,9 @@ html [data-bento-card]:not([data-on]) .text-\[\#7A8499\] { color: #5B6478; }    
 .hh-search:focus-within { border-color: #0F52BA; box-shadow: 0 0 0 4px rgba(15, 82, 186, .14); }
 .dark .hh-search { background: rgba(11, 18, 32, .85); border-color: rgba(255, 255, 255, .14); }
 .dark .hh-search input::placeholder { color: #8C98AF; }
+/* Section labels (eyebrows) in ember orange site-wide (2 Dec): #B4500E on light (AA), #F59A47 in dark.
+   Labels on sapphire panels keep their own light-blue (!text-[#9CC4FF]); the "On this page" label stays grey. */
+.hh-eyebrow { color: var(--ember-ink); }
+.dark .hh-eyebrow { color: var(--ember-lt); }
+/* Four phases: an ember line on top of each card, so the steps read as one orange track */
+#phases .hh-card { box-shadow: inset 0 3px 0 var(--ember), 0 18px 40px -28px rgba(11, 27, 58, .35); }
