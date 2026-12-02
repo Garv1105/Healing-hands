@@ -101,7 +101,9 @@ Read this first when continuing. It records everything done so far and everythin
 - New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
 - Pushed to the local WordPress copy on 30 Nov (round below). Next: the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
 
-## 1 Dec round 4 (latest): done, committed, on the Vercel preview
+## 2 Dec (latest): homepage team equal cards, laser/cupping wording, exact Google map pins per clinic (`HH_MAP_PLACES`, `inc/schema.php`); team, wording and exact map pins are committed and on the Vercel preview (see diary 2 Dec)
+
+## 1 Dec round 4: done, committed, on the Vercel preview
 - Posts without a contents box (`$duo` in `template-parts/page/post.php`) use two columns: article + sidebar (booking card, 3 related posts). Posts with one are unchanged.
 
 ## 1 Dec round 3: done, committed (with round 4)

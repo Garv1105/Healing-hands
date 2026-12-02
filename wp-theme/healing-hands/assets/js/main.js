@@ -298,13 +298,6 @@ document.querySelectorAll('[data-bento]').forEach((root) => {
   root.addEventListener('pointerleave', () => set(cards[0]));
 });
 
-// Team grid (home/team.php, from the draft TeamGrid): the highlighted doctor follows hover and focus.
-document.querySelectorAll('[data-team]').forEach((ul) => {
-  const items = [...ul.children];
-  const set = (li) => items.forEach((x) => x.toggleAttribute('data-on', x === li));
-  items.forEach((li) => { li.addEventListener('mouseenter', () => set(li)); li.addEventListener('focus', () => set(li)); });
-});
-
 // Testimonials (home/team.php, from the draft Testimonials): one sliding row; the centre card is active, its two
 // neighbours show at 0.9 / 65%. Quotes clamp to 4 lines with "Read full review" where text is actually cut off.
 document.querySelectorAll('[data-testi]').forEach((root) => {

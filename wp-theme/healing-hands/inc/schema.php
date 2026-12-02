@@ -14,6 +14,28 @@ const HH_CLINICS_SCHEMA = [
 	'jpnagar'   => [ 'Healing Hands Advanced Physiotherapy Clinic, JP Nagar', '/bangalore/best-physiotherapy-clinic-in-jp-nagar-bangalore/', '64/2, Sarakki Main Rd, Sarakki Nagar 1st Phase, JP Nagar', '560078', [ 12.9141945, 77.5789806 ] ],
 ];
 
+/**
+ * Each clinic's exact Google Maps listing (read from Google Maps 1 Dec 2026): coordinates and place ID, keyed by the
+ * clinic ids in inc/home.json. Links use the place ID, so Google opens that one clinic's page, never a search list.
+ */
+const HH_MAP_PLACES = [
+	'jp-nagar'   => [ 12.9141945, 77.5789806, 'ChIJlbX7YHEVrjsRym48pfKydpM', 'Healing Hands Advanced Physiotherapy Clinic, JP Nagar' ],
+	'jayanagar'  => [ 12.9293187, 77.5822431, 'ChIJWarJbUYVrjsRWsMcaAbIIt8', 'Healing Hands Advanced Physiotherapy Clinic, Jayanagar' ],
+	'btm-layout' => [ 12.9135886, 77.6031917, 'ChIJKWHnJ-4VrjsRbXN0ToNCFL8', 'Healing Hands Advanced Physiotherapy Clinic, BTM Layout' ],
+];
+
+/** "Get directions" / "open in Google Maps" link: the clinic's own Google Maps page. */
+function hh_map_link( string $id ): string {
+	[ , , $place, $name ] = HH_MAP_PLACES[ $id ];
+	return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $name ) . '&query_place_id=' . rawurlencode( $place );
+}
+
+/** The embedded map: one labelled pin at the clinic's exact coordinates. */
+function hh_map_embed( string $id ): string {
+	[ $lat, $lng, , $name ] = HH_MAP_PLACES[ $id ];
+	return 'https://maps.google.com/maps?q=' . rawurlencode( "$lat,$lng($name)" ) . '&z=17&output=embed';
+}
+
 /** One MedicalClinic node. */
 function hh_clinic_node( string $key ): array {
 	[ $name, $path, $street, $zip, $geo ] = HH_CLINICS_SCHEMA[ $key ];
@@ -33,6 +55,8 @@ function hh_clinic_node( string $key ): array {
 		),
 		'address'            => [ '@type' => 'PostalAddress', 'streetAddress' => $street, 'addressLocality' => 'Bengaluru', 'addressRegion' => 'Karnataka', 'postalCode' => $zip, 'addressCountry' => 'IN' ],
 	];
+	$ids = [ 'btm' => 'btm-layout', 'jayanagar' => 'jayanagar', 'jpnagar' => 'jp-nagar' ];
+	$node['hasMap'] = hh_map_link( $ids[ $key ] );
 	if ( $geo ) {
 		$node['geo'] = [ '@type' => 'GeoCoordinates', 'latitude' => $geo[0], 'longitude' => $geo[1] ];
 	}

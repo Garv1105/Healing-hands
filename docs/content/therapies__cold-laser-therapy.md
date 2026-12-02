@@ -17,7 +17,7 @@ Cold laser therapy, also called low-level laser therapy (LLLT) or therapeutic la
 ## How it works
 The physiotherapist holds a small handheld laser over the painful area, usually for seconds to a few minutes per spot depending on the size of the area. The light is absorbed by cells in the tissue, which is thought to help reduce pain and inflammation and support repair. Research shows benefit for some conditions, such as certain tendon and joint problems, while for others the evidence is still developing.
 ## What a session feels like
-Most people feel nothing, or a slight warmth. You and the physiotherapist wear protective glasses, because the laser must not shine into the eyes. Treatment is quick, and you can go about your day afterwards.
+Most people feel nothing, or a slight warmth. Treatment is quick, and you can go about your day afterwards.
 ## Who should not have laser therapy
 Tell us if you are pregnant, have cancer in or near the area, take medicines that make your skin sensitive to light, or have a skin condition in the area. Laser is never used over the eyes.
 ## Where it fits in your treatment

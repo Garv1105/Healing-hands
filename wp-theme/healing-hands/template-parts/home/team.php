@@ -2,7 +2,7 @@
 /**
  * Our Team + testimonials (#specialists): markup copied from the draft's TeamAndOutcomes, TeamGrid and Testimonials
  * (visual match step 4). Names, roles, photos, alt text and quotes verbatim from hhphysio.com (inc/home.json).
- * The highlighted doctor follows hover/focus, the testimonial row slides; both in assets/js/main.js.
+ * Every physiotherapist is shown the same (colour photo, solid card); there is no spotlight. The testimonial row slides (assets/js/main.js).
  */
 $d    = hh_home_data();
 $team = $d['team'];
@@ -40,18 +40,16 @@ $testis = $d['testimonials'];
 
 			<ul data-team class="grid grid-cols-1 gap-4 min-[560px]:grid-cols-2 md:grid-cols-3 lg:gap-5">
 				<?php foreach ( $team as $i => $m ) : [ $first, $last ] = $split_name( $m['name'] ); [ $r1, $r2 ] = $m['role'] ? $split_role( $m['role'] ) : [ '', '' ]; ?>
-					<li tabindex="0"<?php echo $i ? '' : ' data-on'; ?> class="group relative isolate flex items-center gap-4 overflow-hidden rounded-2xl border p-4 outline-none min-[560px]:flex-col min-[560px]:items-start lg:flex-row lg:items-center transition-[border-color,background-color,box-shadow] duration-500 focus-visible:ring-2 focus-visible:ring-[#7FB2FF]/60 lg:gap-5 lg:p-5 border-[#0F2A5C]/10 bg-white/55 data-[on]:border-[#2F6BD1]/45 data-[on]:bg-white data-[on]:shadow-[0_22px_50px_-30px_rgba(15,82,186,0.5)]">
-						<span aria-hidden="true" class="pointer-events-none absolute inset-x-0 -bottom-6 -z-10 h-24 rounded-[50%] bg-[radial-gradient(ellipse_at_50%_100%,rgba(15,82,186,0.35),transparent_70%)] blur-xl transition-opacity duration-500 opacity-0 group-data-[on]:opacity-100"></span>
-						<div class="relative h-[92px] w-[86px] shrink-0 overflow-hidden rounded-md lg:h-[112px] lg:w-[104px] bg-[#DDE5F2] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]">
-							<img src="<?php echo esc_url( $img . $m['image'] ); ?>" alt="<?php echo esc_attr( $m['alt'] ); ?>" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition-[filter,transform] duration-500 grayscale group-data-[on]:grayscale-0 group-data-[on]:scale-[1.03]">
+					<li class="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-[#0F2A5C]/12 bg-white p-4 shadow-[0_10px_30px_-22px_rgba(15,42,92,0.35)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(15,42,92,0.45)] min-[560px]:flex-col min-[560px]:items-start lg:flex-row lg:items-center lg:gap-5 lg:p-5">
+						<div class="relative h-[92px] w-[86px] shrink-0 overflow-hidden rounded-md bg-[#DDE5F2] lg:h-[112px] lg:w-[104px]">
+							<img src="<?php echo esc_url( $img . $m['image'] ); ?>" alt="<?php echo esc_attr( $m['alt'] ); ?>" loading="lazy" decoding="async" class="h-full w-full object-cover object-top">
 						</div>
 						<div class="relative min-w-0 break-words">
-							<p class="font-serif text-[19px] leading-[1.1] lg:text-[22px] xl:text-[24px] tracking-[-0.01em] text-[#0B1B3A]"><?php echo esc_html( $first ); ?><?php if ( $last ) : ?><br><?php echo esc_html( $last ); ?><?php endif; ?></p>
+							<p class="font-serif text-[19px] leading-[1.1] tracking-[-0.01em] text-[#0B1B3A] lg:text-[22px] xl:text-[24px]"><?php echo esc_html( $first ); ?><?php if ( $last ) : ?><br><?php echo esc_html( $last ); ?><?php endif; ?></p>
 							<?php if ( $r1 ) : ?>
-								<p class="mt-2 text-[12px] leading-snug lg:text-[12.5px] text-[#2F4A73]"><?php echo esc_html( $r1 ); ?><?php if ( $r2 ) : ?><span class="block text-[#5F7697]"><?php echo esc_html( $r2 ); ?></span><?php endif; ?></p>
+								<p class="mt-2 text-[13px] font-medium leading-snug text-[#26385A]"><?php echo esc_html( $r1 ); ?><?php if ( $r2 ) : ?><span class="block font-normal text-[#3F5275]"><?php echo esc_html( $r2 ); ?></span><?php endif; ?></p>
 							<?php endif; ?>
 						</div>
-						<span aria-hidden="true" class="absolute inset-x-5 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#7FB2FF] to-transparent shadow-[0_0_14px_2px_rgba(127,178,255,0.5)] transition-all duration-500 opacity-0 scale-x-50 group-data-[on]:opacity-100 group-data-[on]:scale-x-100"></span>
 					</li>
 				<?php endforeach; ?>
 			</ul>

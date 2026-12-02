@@ -672,9 +672,15 @@ Your request, in order. Nothing was pushed to Vercel or live; checked with curl 
 ### 1 Dec 2026 (4): blog posts without a contents box use two columns (local + Vercel preview; live untouched)
 - **Only the 17 posts with no "On this page" box** (fewer than 3 main headings) changed: the blank left column is **removed**; title, byline and photo now start at the left edge with the article (about 760px), beside one sidebar with the booking card and **3 related posts**. The related-posts row under the article is **removed** on these posts only (**moved** to the sidebar); patient reviews stay below. The other 41 posts are untouched. No wording changed.
 
+### 2 Dec 2026: homepage team shown equally, laser and cupping wording (local only; not committed, preview not redeployed)
+- **Homepage "The physiotherapists you'll see":** the black-and-white photos that turned to colour on one highlighted doctor are **replaced**: all doctors have colour photos and identical solid white cards, with darker name and role text for contrast (the old text sat on a half-transparent card and was faint). The hover spotlight script is **removed**; a card now just lifts slightly on hover.
+- **Cold laser therapy, "What a session feels like":** the sentence "You and the physiotherapist wear protective glasses, because the laser must not shine into the eyes." is **removed** (the page still says laser is never used over the eyes).
+- **Cupping, "How it is done", step 2:** "sliding cupping" **replaced** with "Dynamic Cupping".
+- **Cupping, "Who should avoid cupping":** **added**: "Cupping can also leave round marks on the skin. They are harmless and fade within a few days, but if you would rather not have any, for any reason, just tell us and we will use a different treatment."
 
-
-
+### 2 Dec 2026 (2): every clinic's map points at its own Google pin (local only; not committed, preview not redeployed)
+- **Found:** the "Get directions" links and the map on each branch and contact page searched Google Maps for the clinic's name and address. Only BTM matched the real listing; JP Nagar and Jayanagar fell back to an address guess, which can show a nearby pin or a list.
+- **Fixed:** each clinic now has one record (place ID, coordinates, label) in `inc/schema.php` (`HH_MAP_PLACES`), read from Google Maps. "Get directions" opens that clinic's own Google Maps page by place ID (JP Nagar `ChIJlbX7YHEVrjsRym48pfKydpM`, Jayanagar `ChIJWarJbUYVrjsRWsMcaAbIIt8`, BTM `ChIJKWHnJ-4VrjsRbXN0ToNCFL8`); the embedded map shows one labelled pin at the exact coordinates. Used on the 3 branch pages, the 3 contact branch pages and the Contact Us cards, and added to each clinic's schema as `hasMap`.
 
 ---
 
@@ -759,3 +765,5 @@ Your request, in order. Nothing was pushed to Vercel or live; checked with curl 
 | 2026-12-01 | Google rating/review figures, coordinates and hours verified and published; homepage trust row; more opaque header and therapy sub-menu; All Clinics as stacked full cards; testimonial arrows; JP Nagar contact photo; Contact Form 7 6.1.7; founder diploma restored; 6 overlapping posts merged with 301s. Local only | theme `inc/{data,schema,draft}.php`, `template-parts/{blocks/clinic-card,home/{hero,clinics},page/{hub,testimonial,contact,branch}}.php`, `header.php`, `assets/js/main.js`, `src/draft.css`, `inc/{seo,related}.json`, 4 merged copy files, branch/contact/Bangalore copy, `our-team.md`, `retired.json`, `FACTS.md`, `scripts/export-seo.mjs`, draft `build-site.mjs` |
 | 2026-12-01 | Homepage clinic cards stack on scroll; light/dark switch in the top bar; hero = auto-changing deck of 8 clinic photos; Vercel preview redeployed | theme `template-parts/home/{clinics,hero}.php`, `blocks/clinic-card.php`, `header.php`, `functions.php`, `inc/data.php`, `assets/js/main.js`, `src/main.css` |
 | 2026-12-01 | Posts without a contents box (17) use a two-column layout with a sidebar; others unchanged; preview redeployed | theme `template-parts/page/post.php`, `assets/css/main.css` |
+| 2026-12-02 | Homepage team: equal colour cards (no spotlight); laser glasses line removed; cupping "Dynamic Cupping" and marks note. Local only | `template-parts/home/team.php`, `assets/js/main.js`, `docs/content/therapies__{cold-laser,cupping}-therapy.md` |
+| 2026-12-02 | Map links and embeds use each clinic's exact Google place ID and coordinates; `hasMap` in schema. Checked on home, Contact Us and all 3 branch pages (links by place ID, embeds one pin at exact coordinates). Committed; Vercel preview redeployed | theme `inc/schema.php`, `template-parts/page/{branch,contact}.php` |

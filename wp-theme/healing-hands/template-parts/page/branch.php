@@ -19,7 +19,7 @@ $body = preg_replace_callback( '#<figure[^>]*>\s*<img[^>]+src="([^"]+)"[^>]*alt=
 	return '';
 }, $c['body'] );
 $hero = $pics[0] ?? [ 'src' => home_url( $b['img'] ), 'alt' => $cl['name'] ];
-$maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Healing Hands Advanced Physiotherapy Clinic ' . $cl['address'] );
+$maps = hh_map_link( $id );
 ?>
 <main id="main">
 	<section class="hh-wrap grid gap-12 pt-14 pb-16 lg:grid-cols-12 lg:pt-20">
@@ -50,7 +50,7 @@ $maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Heal
 
 	<section class="hh-wrap pb-20">
 		<div class="relative aspect-[16/9] overflow-hidden rounded-[2rem] border hh-rule bg-[#E3ECFA] lg:aspect-[21/9]">
-			<button type="button" data-map="<?php echo esc_attr( 'https://maps.google.com/maps?q=' . rawurlencode( 'Healing Hands Advanced Physiotherapy Clinic, ' . $cl['address'] ) . '&z=16&output=embed' ); ?>" class="group grid h-full w-full place-items-center cursor-pointer">
+			<button type="button" data-map="<?php echo esc_attr( hh_map_embed( $id ) ); ?>" class="group grid h-full w-full place-items-center cursor-pointer">
 				<span aria-hidden="true" class="absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(15,82,186,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(15,82,186,.12)_1px,transparent_1px)] [background-size:44px_44px]"></span>
 				<span class="hh-btn hh-btn-primary relative"><?php echo hh_lucide( 'map', 'h-4 w-4' ); ?> Show map</span>
 			</button>

@@ -16,12 +16,12 @@ Cupping therapy uses cups placed on the skin to create gentle suction. The sucti
 - Knee and joint pain where the surrounding muscles are tight
 ## How it is done
 1. Assessment: We find the tight and sore areas and check that cupping is suitable for your skin and health.
-2. Cupping: Cups are placed on the area. They may stay still, or be moved gently over oiled skin ("sliding cupping") to work along the muscle.
+2. Cupping: Cups are placed on the area. They may stay still, or be moved gently over oiled skin ("Dynamic Cupping") to work along the muscle.
 3. Movement: Stretches and exercises follow to make the most of the looser tissue.
 ## The round marks
 Cupping often leaves round, reddish or purple marks. They come from blood drawn towards the skin, are usually painless, and fade within a few days to a week. Avoid cupping just before an event where the marks would bother you.
 ## Who should avoid cupping
-Tell us if you have a skin condition or broken skin in the area, a bleeding disorder or take blood thinners, are pregnant, or have diabetes with fragile skin. We will choose another treatment if cupping is not right for you.
+Tell us if you have a skin condition or broken skin in the area, a bleeding disorder or take blood thinners, are pregnant, or have diabetes with fragile skin. Cupping can also leave round marks on the skin. They are harmless and fade within a few days, but if you would rather not have any, for any reason, just tell us and we will use a different treatment. We will choose another treatment if cupping is not right for you.
 ## Where it fits in your treatment
 Cupping is one part of a treatment plan, never the whole of it. We often use it in our care for [back pain](https://hhphysio.com/symptoms/back-pain/), [neck pain](https://hhphysio.com/symptoms/neck-pain/) and [muscle stiffness](https://hhphysio.com/symptoms/muscle-stiffness/). Your physiotherapist decides whether it suits you after an assessment at our clinics in [JP Nagar](https://hhphysio.com/bangalore/best-physiotherapy-clinic-in-jp-nagar-bangalore/), [Jayanagar](https://hhphysio.com/bangalore/best-physiotherapy-clinic-in-jayanagar-bangalore/) or [BTM Layout](https://hhphysio.com/bangalore/best-physiotherapy-clinic-in-btm-layout-bangalore/). No referral needed: [book an appointment](https://hhphysio.com/book-appointment/).
 ## Questions about cupping

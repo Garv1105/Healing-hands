@@ -23,7 +23,7 @@ defined( 'HH_CLINIC_DETAILS' ) || define( 'HH_CLINIC_DETAILS', false );
 	</header>
 	<section class="hh-wrap pb-24">
 		<ul class="grid gap-5 lg:grid-cols-3">
-			<?php foreach ( hh_home_data()['clinics'] as $i => $cl ) : $url = home_url( $pages[ $cl['id'] ] ); $maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Healing Hands Advanced Physiotherapy Clinic ' . $cl['address'] ); ?>
+			<?php foreach ( hh_home_data()['clinics'] as $i => $cl ) : $url = home_url( $pages[ $cl['id'] ] ); $maps = hh_map_link( $cl['id'] ); ?>
 				<li class="hh-reveal hh-card flex flex-col overflow-hidden" style="transition-delay:<?php echo $i * 80; ?>ms">
 					<a href="<?php echo esc_url( $url ); ?>" class="block aspect-[4/3] overflow-hidden bg-[#DDE5F2]"><img src="<?php echo esc_url( home_url( preg_replace( '#^/u/#', '/wp-content/uploads/', $cl['image'] ) ) ); ?>" alt="<?php echo esc_attr( $cl['name'] ); ?>" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"></a>
 					<div class="flex flex-1 flex-col p-7">
