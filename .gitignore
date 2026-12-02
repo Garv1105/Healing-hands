@@ -15,3 +15,17 @@ Thumbs.db
 
 # Design prototype: its own git repo (Garv1105/Healing-Hands-Draft), not part of this one
 design/ai-studio/
+design/ai-studio-green/
+
+# Local working notes and editor/tool config (kept on this machine, not published)
+CLAUDE.md
+RESUME.md
+DESIGN.md
+.claude/
+.impeccable/
+docs/superpowers/
+
+# Local-only research and drafts
+hhphysio.com-audit/
+design/drafts/
+design/drafts-v2/
