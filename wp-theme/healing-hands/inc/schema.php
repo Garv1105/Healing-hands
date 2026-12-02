@@ -15,25 +15,25 @@ const HH_CLINICS_SCHEMA = [
 ];
 
 /**
- * Each clinic's exact Google Maps listing (read from Google Maps 1 Dec 2026): coordinates and place ID, keyed by the
- * clinic ids in inc/home.json. Links use the place ID, so Google opens that one clinic's page, never a search list.
+ * Each clinic's exact Google Maps listing (read from Google Maps 1 Dec 2026): coordinates, place ID and CID, keyed by the
+ * clinic ids in inc/home.json. Links and embeds use the CID, so Google opens that clinic's own business profile (name, reviews, photos), never bare coordinates or a search list.
  */
 const HH_MAP_PLACES = [
-	'jp-nagar'   => [ 12.9141945, 77.5789806, 'ChIJlbX7YHEVrjsRym48pfKydpM', 'Healing Hands Advanced Physiotherapy Clinic, JP Nagar' ],
-	'jayanagar'  => [ 12.9293187, 77.5822431, 'ChIJWarJbUYVrjsRWsMcaAbIIt8', 'Healing Hands Advanced Physiotherapy Clinic, Jayanagar' ],
-	'btm-layout' => [ 12.9135886, 77.6031917, 'ChIJKWHnJ-4VrjsRbXN0ToNCFL8', 'Healing Hands Advanced Physiotherapy Clinic, BTM Layout' ],
+	'jp-nagar'   => [ 12.9141945, 77.5789806, 'ChIJlbX7YHEVrjsRym48pfKydpM', '10625877126051294922', 'Healing Hands Advanced Physiotherapy Clinic, JP Nagar' ],
+	'jayanagar'  => [ 12.9293187, 77.5822431, 'ChIJWarJbUYVrjsRWsMcaAbIIt8', '16078633549508166490', 'Healing Hands Advanced Physiotherapy Clinic, Jayanagar' ],
+	'btm-layout' => [ 12.9135886, 77.6031917, 'ChIJKWHnJ-4VrjsRbXN0ToNCFL8', '13768703092502852461', 'Healing Hands Advanced Physiotherapy Clinic, BTM Layout' ],
 ];
 
 /** "Get directions" / "open in Google Maps" link: the clinic's own Google Maps page. */
 function hh_map_link( string $id ): string {
-	[ , , $place, $name ] = HH_MAP_PLACES[ $id ];
-	return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $name ) . '&query_place_id=' . rawurlencode( $place );
+	[ , , , $cid ] = HH_MAP_PLACES[ $id ];
+	return 'https://www.google.com/maps?cid=' . $cid;
 }
 
-/** The embedded map: one labelled pin at the clinic's exact coordinates. */
+/** The embedded map: the clinic's own profile card and pin. */
 function hh_map_embed( string $id ): string {
-	[ $lat, $lng, , $name ] = HH_MAP_PLACES[ $id ];
-	return 'https://maps.google.com/maps?q=' . rawurlencode( "$lat,$lng($name)" ) . '&z=17&output=embed';
+	[ , , , $cid ] = HH_MAP_PLACES[ $id ];
+	return 'https://maps.google.com/maps?cid=' . $cid . '&output=embed';
 }
 
 /** One MedicalClinic node. */
