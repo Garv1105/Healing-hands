@@ -76,6 +76,7 @@ $underline = function ( $active ) {
 		<?php // desktop mega panels: all in the HTML (crawlable site-wide links), only the open one visible ?>
 		<?php foreach ( $nav['groups'] as $g ) : $id = sanitize_title( $g['label'] ); $extra = $g['extra'] ?: [ [ 'href' => $g['href'], 'label' => 'All ' . strtolower( $g['label'] ) ] ]; ?>
 			<div id="menu-panel-<?php echo $id; ?>" role="region" aria-label="<?php echo esc_attr( $g['label'] ); ?> menu" data-panel="<?php echo $id; ?>" class="hh-menu absolute inset-x-3 sm:inset-x-5 top-full mt-2 hidden overflow-hidden rounded-[1.75rem] lg:block transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] invisible opacity-0 -translate-y-1.5 pointer-events-none [&.is-open]:visible [&.is-open]:opacity-100 [&.is-open]:translate-y-0 [&.is-open]:pointer-events-auto">
+				<?php if ( 'services' === $id ) : get_template_part( 'template-parts/blocks/menu-services', null, [ 'g' => $g, 'extra' => $extra, 'path' => $path ] ); else : ?>
 				<div class="grid grid-cols-12 gap-8 p-7">
 					<div class="col-span-4 flex flex-col">
 						<p class="font-serif text-[30px] leading-tight hh-ink"><?php echo esc_html( $g['label'] ); ?></p>
@@ -109,6 +110,7 @@ $underline = function ( $active ) {
 						<?php endforeach; ?>
 					</ul>
 				</div>
+				<?php endif; ?>
 			</div>
 		<?php endforeach; ?>
 

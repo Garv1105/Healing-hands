@@ -420,3 +420,6 @@ html [data-bento-card]:not([data-on]) .text-\[\#7A8499\] { color: #5B6478; }    
    and with line-height 1.02 the descenders (g, y, p) hang below it and were cut off. Extend the box by .15em of
    padding (no headings set their own bottom padding; margins are left alone so spacing utilities keep working). */
 .dark :is(h1, h2) { padding-bottom: .15em; }
+/* Services menu sub-links (blocks/menu-services.php): darker than hh-muted for readability at 15.5px */
+.hh-menu-sub { color: #34405A; } .dark .hh-menu-sub { color: #C9D4E8; }
+.hh-menu-sub[aria-current="page"] { color: #0F52BA; font-weight: 600; } .dark .hh-menu-sub[aria-current="page"] { color: #9CC4FF; }
