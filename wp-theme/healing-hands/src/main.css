@@ -314,18 +314,20 @@
 }
 .dark .hh-team-name { color: #F3F6FC; }
 .dark .hh-team-role { color: #C9D4E8; } .dark .hh-team-role span { color: #A9B6CE; }
-/* Hover = a golden bulb at the bottom centre: brightest in the middle of the bottom edge, fading out sideways and
-   upwards, so only the lower part of the card is lit. No border or outline change. */
-.hh-team-card::after { content: ""; position: absolute; inset: auto 0 0 0; height: 70%; pointer-events: none; opacity: 0; transition: opacity .45s ease;
-  background:
-    radial-gradient(22% 30% at 50% 100%, rgba(255, 214, 120, .75) 0%, rgba(255, 214, 120, 0) 100%),
-    radial-gradient(55% 85% at 50% 100%, rgba(246, 190, 70, .38) 0%, rgba(246, 190, 70, .12) 50%, rgba(246, 190, 70, 0) 100%); }
+/* Hover = warm rim light (2 Dec, v3). A thin ember line along the bottom edge that fades out to both sides, a soft wide
+   glow spilling up from it (lower card only), and a warm shadow underneath, as if lit from just below the card.
+   No border change. */
+.hh-team-card::before { content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 2px; z-index: 2; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, rgba(240, 127, 44, 0), rgba(240, 127, 44, .9) 50%, rgba(240, 127, 44, 0)); transition: opacity .4s ease, left .5s ease, right .5s ease; }
+.hh-team-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s ease;
+  background: radial-gradient(85% 70% at 50% 118%, rgba(240, 127, 44, .20) 0%, rgba(245, 154, 71, .09) 45%, rgba(245, 154, 71, 0) 75%); }
+.hh-team-card:hover, .hh-team-card:focus-within { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 22px 40px -26px rgba(214, 105, 30, .45); }
+.hh-team-card:hover::before, .hh-team-card:focus-within::before { opacity: 1; left: 4%; right: 4%; }
 .hh-team-card:hover::after, .hh-team-card:focus-within::after { opacity: 1; }
-.dark .hh-team-card::after { background:
-    radial-gradient(22% 30% at 50% 100%, rgba(255, 210, 110, .55) 0%, rgba(255, 210, 110, 0) 100%),
-    radial-gradient(55% 85% at 50% 100%, rgba(246, 190, 70, .30) 0%, rgba(246, 190, 70, .09) 50%, rgba(246, 190, 70, 0) 100%); }
+.dark .hh-team-card::after { background: radial-gradient(85% 70% at 50% 118%, rgba(240, 127, 44, .26) 0%, rgba(245, 154, 71, .10) 45%, rgba(245, 154, 71, 0) 75%); }
+.dark .hh-team-card:hover, .dark .hh-team-card:focus-within { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 22px 44px -24px rgba(240, 127, 44, .35); }
 .hh-team-card > div { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: reduce) { .hh-team-card::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hh-team-card::before, .hh-team-card::after { transition: none; } }
 
 /* Verified review badge (hh_verified() in inc/care.php): bottom right of every review card. */
 .hh-verified { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-left: auto; text-align: right; }
@@ -344,8 +346,8 @@
 .dark .hh-verified__stars b { color: #F3D58A; }
 
 /* WhatsApp buttons (header.php, page/book.php): WhatsApp green, darkened so white text passes contrast. */
-.hh-wa { background: #128C4A; color: #fff; box-shadow: 0 6px 18px -8px rgba(18, 140, 74, .55); }
-.hh-wa:hover { background: #0E7A3F; }
+.hh-wa { background: #0F7A40; color: #fff; box-shadow: 0 6px 18px -8px rgba(18, 140, 74, .55); }
+.hh-wa:hover { background: #0B6835; }
 .dark .hh-wa { background: #1DA851; color: #04170C; }
 .dark .hh-wa:hover { background: #25C062; }
 
@@ -375,7 +377,7 @@
 .hh-wheel-s { fill: #55627A; } .dark .hh-wheel-s { fill: #B9C3D6; }
 .hh-loop-ring { stroke: rgba(15, 42, 92, .25); } .dark .hh-loop-ring { stroke: rgba(255, 255, 255, .2); }
 .hh-biq-test { background: #EEF3FA; color: #26385A; } .dark .hh-biq-test { background: rgba(127, 178, 255, .12); color: #DCE5F5; }
-.hh-soon { color: #8F6406; } .dark .hh-soon { color: #F0C063; }
+.hh-soon { color: #B4500E; } .dark .hh-soon { color: #F59A47; }
 
 /* Homepage contrast fixes from the 2 Dec all-text check (computed colours; text on photos/sapphire layers excluded). */
 html [data-region-btn][aria-selected="true"] { color: #FBF9F5; }                       /* body-map chip: was dark on blue, 2.5:1 */
@@ -390,3 +392,21 @@ html [data-bento-card]:not([data-on]) .text-\[\#7A8499\] { color: #5B6478; }    
 .dark [data-testi-card] .hh-verified__stars svg { fill: #D9DEE7; }
 .dark [data-testi-card] .hh-verified__stars svg.on { fill: #E7A51E; }
 .dark [data-testi-card] .hh-verified__stars b { color: #5A4300; }
+
+/* ===== Ember orange: the highlight colour beside sapphire (2 Dec). Sapphire #0F52BA sits at hue ~216°; ember sits
+   near its complement (~25°), warm enough to pop, a little muted so it never fights the blue buttons.
+   --ember     #F07F2C  fills, lines, dots, icons, underlines (decorative / large only: 2.8:1 on ivory)
+   --ember-ink #B4500E  orange TEXT on light backgrounds (4.9:1 on #FBF9F5, AA)
+   --ember-lt  #F59A47  orange text/marks on navy and in dark mode (6.4:1 on #0F2A5C)
+   --ember-soft #FDEBDB tinted chips/badges on light; rgba(240,127,44,.16) on dark
+   Rule: blue = action (buttons, links); ember = attention (new, highlights, accents). Never both on one element. */
+:root { --ember: #F07F2C; --ember-ink: #B4500E; --ember-lt: #F59A47; --ember-soft: #FDEBDB; }
+.hh-ember { color: var(--ember-ink); } .dark .hh-ember { color: var(--ember-lt); }
+.hh-ember-underline { text-decoration-line: underline; text-decoration-color: var(--ember); text-decoration-thickness: .075em; text-underline-offset: .16em; text-decoration-skip-ink: none; }
+.hh-soon-tag { display: inline-flex; align-items: center; border-radius: 999px; padding: 1px 7px; background: var(--ember-soft); color: #9A430A; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.5; }
+.dark .hh-soon-tag { background: rgba(240, 127, 44, .16); color: var(--ember-lt); }
+/* Blog search box (archive.php) */
+.hh-search { background: rgba(255, 255, 255, .8); border-color: rgba(15, 42, 92, .14); }
+.hh-search:focus-within { border-color: #0F52BA; box-shadow: 0 0 0 4px rgba(15, 82, 186, .14); }
+.dark .hh-search { background: rgba(11, 18, 32, .85); border-color: rgba(255, 255, 255, .14); }
+.dark .hh-search input::placeholder { color: #8C98AF; }

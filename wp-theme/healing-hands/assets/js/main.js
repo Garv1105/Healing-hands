@@ -449,3 +449,35 @@ if (counts.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } }), { threshold: 0.6 });
   counts.forEach((el) => cio.observe(el));
 }
+
+// Blog search (archive.php [data-post-search]): instant, client-side, over the inline post index. Title words count most,
+// then categories, then the summary; every typed word must match somewhere. Empty box = the normal listing.
+const postForm = document.querySelector('[data-post-search]');
+if (postForm) {
+  const index = JSON.parse(document.getElementById('hh-post-index').textContent);
+  const box = postForm.querySelector('input[type=search]'), status = postForm.querySelector('[data-post-search-status]');
+  const results = document.querySelector('[data-post-results]'), list = document.querySelector('[data-archive-list]');
+  const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const docs = index.map((p) => ({ ...p, T: norm(p.t), C: norm(p.c), D: norm(p.d) }));
+  const esc = (t) => t.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  let timer;
+  const run = () => {
+    const words = norm(box.value).split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+    if (!words.length) { results.hidden = true; list.hidden = false; status.textContent = ''; return; }
+    const hits = docs.map((p) => {
+      let score = 0;
+      for (const w of words) {
+        const s = (p.T.includes(w) ? 5 : 0) + (p.C.includes(w) ? 3 : 0) + (p.D.includes(w) ? 1 : 0);
+        if (!s) return null;
+        score += s;
+      }
+      return [score, p];
+    }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(([, p]) => p);
+    results.querySelector('ul').innerHTML = hits.slice(0, 30).map((p) => `<li><a href="${esc(p.u)}" class="hh-card hh-card-link flex h-full flex-col gap-2 p-6">${p.c ? `<span class="hh-eyebrow">${esc(p.c)}</span>` : ''}<span class="font-serif text-[21px] leading-snug hh-ink">${esc(p.t)}</span><span class="line-clamp-3 text-[14.5px] leading-relaxed hh-muted">${esc(p.d)}</span></a></li>`).join('');
+    results.hidden = false; list.hidden = true;
+    status.textContent = hits.length ? `${hits.length} post${hits.length > 1 ? 's' : ''} match “${box.value.trim()}”` : `No posts match “${box.value.trim()}”. Try another word, like “knee” or “posture”.`;
+  };
+  box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 120); });
+  postForm.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  if (box.value) run();
+}

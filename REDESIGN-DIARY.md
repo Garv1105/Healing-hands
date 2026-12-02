@@ -731,6 +731,23 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
 - **Preview:** `scripts/preview-snapshot.mjs` now also copies /bodyiq/ (it wasn't in the draft's page index, so the first deploy had it as a 404).
 - **Services page, CHANGED:** the 11 service cards are a bento grid: 1 large (2×2), 2 wide cards with the picture beside the text, and 8 standard. No gaps on 4 or 2 columns.
 
+### 2 Dec 2026 (6): ember orange highlights, BodyIQ in the menu, phone number out of the header, new doctor-card glow, blog search (local + Vercel preview; live untouched)
+- **Ember orange, ADDED as the highlight colour** beside sapphire. Tokens are in `src/main.css`:
+  - `--ember` #F07F2C for lines, dots and underlines
+  - `--ember-ink` #B4500E for orange text on light, AA
+  - `--ember-lt` #F59A47 on navy and in dark mode
+  - `--ember-soft` #FDEBDB for tints
+  - Rule: blue = action, orange = attention.
+  - Used on: an orange underline under "keeps you moving well" in the hero; the ★ and + in the trust row; the "Soon" tag; BodyIQ's "coming soon" dot and label, journey and chain arrows, and loop arrows (were gold); the doctor-card hover light. The BodyIQ **Yellow** result stays yellow (it's a traffic light).
+- **Header:**
+  - **ADDED** "BodyIQ" to the main menu (before Blog), with an orange "Soon" tag from 1280px, and to the phone menu ("BodyIQ · Movement check-up"). The old "BodyIQ · soon" pill is **removed**.
+  - **REMOVED** the phone number and phone icon from the top bar (the phone menu keeps its Call button). "Book Appointment" shows as "Book" at 1024–1279px.
+  - Measured at 1024, 1180, 1280 and 1440px: everything fits.
+- **Quick Booking card (bottom right), CHANGED:** "Call & Booking" became **"Call 888 444 7808"**; **ADDED** "WhatsApp us"; "Options" became "Book online". Contact Us already had the phone button, so it is unchanged.
+- **Doctor cards, CHANGED hover:** the centred bulb is replaced by a warm rim light. A thin orange line along the bottom edge fades to both sides and widens on hover, with a soft wide glow over the lower card and a warm shadow under it. No border change.
+- **Blog, ADDED search** on /blog/, categories and search results. Results appear as you type from a small built-in index of every post (title, summary, categories), so it also works on the static preview. Without JS it falls back to WordPress search (`?s=…&post_type=post`).
+- **Contrast:** WhatsApp green darkened to #0F7A40 (white text 5.4:1). "Soon" tag text is #9A430A. BodyIQ "Starts here" labels are fixed in dark mode. /bodyiq/ and /blog/ pass in both themes.
+
 ## Part 3: Open decisions (need your answer)
 1. **Chiropractor Treatment description:** fix the copy-paste mistake? (Services FLAG)
 2. **© 2023:** keep it, or show the current year?
@@ -821,3 +838,4 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
 | 2026-12-02 | Hero opened up to prevention (new H1, 3 intent chips); BodyIQ "coming soon" teaser + CF7 waitlist; header pill; 2 FAQs; one line on four-phases and branch pages. Health lines checked by Dr. Vinayak Jyoti. Local only | theme `inc/data.php`, `template-parts/home/{hero,bodyiq,faq,phases}.php`, `front-page.php`, `header.php`, `template-parts/page/branch.php`, `assets/js/main.js`, `src/main.css` |
 | 2026-12-02 | Trust row counts up; "Verified" badge + real stars on every review card; WhatsApp in header + booking page; team cards readable in dark with golden hover glow; dark-mode contrast fixes. Local only | theme `inc/{care,data,draft}.php`, `header.php`, `template-parts/home/{hero,team}.php`, `template-parts/blocks/related.php`, `template-parts/page/{book,testimonial}.php`, `assets/js/main.js`, `src/main.css` |
 | 2026-12-02 | BodyIQ moved to its own /bodyiq/ page (diagrams, tests, results, FAQ, waitlist); homepage keeps the teaser band; glass doctor section; wider hero heading; dark/light contrast fixes; testimonials side arrows + 9 Google reviews; services bento | theme `template-parts/page/{bodyiq,hub,testimonial,therapy}.php`, `template-parts/home/{bodyiq,hero,team}.php`, `template-parts/blocks/bodyiq-card.php`, `inc/{data,care,draft,page-type}.php`, `functions.php`, `header.php`, `src/main.css` |
+| 2026-12-02 | Ember orange highlight colour; BodyIQ in the menu; phone number out of header, into Quick Booking card; doctor-card rim light; blog search | theme `header.php`, `footer.php`, `archive.php`, `template-parts/home/{hero,bodyiq}.php`, `template-parts/page/bodyiq.php`, `assets/js/main.js`, `src/main.css` |

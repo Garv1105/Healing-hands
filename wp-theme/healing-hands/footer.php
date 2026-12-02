@@ -74,10 +74,11 @@ $glass = 'bg-white/50 backdrop-blur-lg border border-white/60 shadow-sm';
 	<p class="pr-8 font-serif text-lg leading-snug">Quick Booking &amp; Support Hub</p>
 	<div class="mt-4 grid gap-2">
 		<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F52BA] text-[#FBF9F5] border border-transparent px-4 py-2.5 text-sm font-semibold hover:bg-[#0C4499] transition-colors">
-			<?php echo hh_lucide( 'calendar-check' ); ?> Call &amp; Booking
+			<?php echo hh_lucide( 'phone' ); ?> Call 888 444 7808
 		</a>
+		<a href="<?php echo esc_url( hh_wa_url( 'Hi, I’d like to book a physiotherapy appointment.' ) ); ?>" target="_blank" rel="noopener noreferrer" class="hh-wa inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"><?php echo hh_wa_icon( 'h-4 w-4' ); ?> WhatsApp us</a>
 		<a <?php echo hh_booking_attrs(); ?> class="inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-[#0F2A5C]/75 hover:text-[#0F2A5C] hover:bg-[#0F52BA]/5 transition-colors">
-			<?php echo hh_lucide( 'sliders-horizontal' ); ?> Options
+			<?php echo hh_lucide( 'calendar-check' ); ?> Book online
 		</a>
 	</div>
 </aside>

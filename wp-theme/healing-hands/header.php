@@ -46,6 +46,11 @@ $underline = function ( $active ) {
 						<?php echo $underline( $active ); ?>
 					</button>
 				<?php endforeach; ?>
+				<?php $biq = '/bodyiq/' === $path; ?>
+				<a href="<?php echo esc_url( home_url( '/bodyiq/' ) ); ?>"<?php echo $biq ? ' aria-current="page"' : ''; ?> data-menu-off class="<?php echo $link_cls( $biq ); ?> gap-1.5">
+					BodyIQ<?php if ( ! HH_BODYIQ_LIVE ) : ?><span class="hidden xl:inline"><span class="hh-soon-tag">Soon</span></span><?php endif; ?>
+					<?php echo $underline( $biq ); ?>
+				</a>
 				<a href="<?php echo esc_url( $nav['blog']['href'] ); ?>"<?php echo $blog ? ' aria-current="page"' : ''; ?> data-menu-off class="<?php echo $link_cls( $blog ); ?>">
 					<?php echo esc_html( $nav['blog']['label'] ); ?>
 					<?php echo $underline( $blog ); ?>
@@ -57,16 +62,9 @@ $underline = function ( $active ) {
 					<span class="hh-moon"><?php echo hh_lucide( 'moon', 'w-[18px] h-[18px]', 1.7 ); ?></span>
 					<span class="hh-sun"><?php echo hh_lucide( 'sun', 'w-[18px] h-[18px]', 1.7 ); ?></span>
 				</button>
-				<?php if ( ! HH_BODYIQ_LIVE ) : ?><a href="<?php echo esc_url( home_url( '/bodyiq/' ) ); ?>" class="hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-[#FBEFD3] px-3 py-1.5 text-[12.5px] font-semibold text-[#6E4A00] whitespace-nowrap hover:bg-[#F7E3B5] transition-colors"><span class="h-1.5 w-1.5 rounded-full bg-[#E3A21A]" aria-hidden="true"></span>BodyIQ · soon</a><?php endif; ?>
 				<a href="<?php echo esc_url( hh_wa_url( 'Hi, I’d like to book a physiotherapy appointment.' ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" class="hh-wa inline-flex items-center justify-center gap-2 h-10 min-w-10 rounded-full px-2.5 2xl:px-4 text-[13px] font-semibold whitespace-nowrap transition-colors"><?php echo hh_wa_icon( 'h-[19px] w-[19px]' ); ?><span class="hidden 2xl:inline">WhatsApp</span></a>
-				<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" aria-label="Call 888 444 7808" class="hidden md:inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-full text-[#0F2A5C] hover:bg-[#0F52BA]/5 transition-colors">
-					<?php echo hh_lucide( 'phone', 'w-[18px] h-[18px]', 1.6 ); ?>
-				</a>
-				<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="hidden xl:inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#0F2A5C] whitespace-nowrap hover:underline underline-offset-4">
-					<?php echo hh_lucide( 'phone', 'w-4 h-4', 1.8 ); ?> 888 444 7808
-				</a>
 				<a <?php echo hh_booking_attrs(); ?> class="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0F52BA] text-[#FBF9F5] px-4 xl:px-5 py-2.5 text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap shrink-0 hover:bg-[#0C4499] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer shadow-[0_6px_18px_-6px_rgba(15,42,92,0.35)]">
-					Book Appointment
+					<span class="xl:hidden">Book</span><span class="hidden xl:inline">Book Appointment</span>
 				</a>
 				<button type="button" data-drawer-btn aria-expanded="false" aria-controls="mobile-navigation-drawer" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E5E1D8] bg-[#FBF9F5]/90 text-[#0F2A5C] hover:bg-[#E3ECFA] transition-colors cursor-pointer">
 					<?php echo hh_lucide( 'menu', 'w-5 h-5 [[aria-expanded=true]>&]:hidden' ); ?>
@@ -135,6 +133,7 @@ $underline = function ( $active ) {
 						</ul>
 					</details>
 				<?php endforeach; ?>
+				<a href="<?php echo esc_url( home_url( '/bodyiq/' ) ); ?>" class="flex min-h-12 items-center gap-2 rounded-xl px-4 text-[15px] font-semibold hh-ink">BodyIQ<?php if ( ! HH_BODYIQ_LIVE ) : ?><span class="hh-soon-tag">Soon</span><?php endif; ?> <span class="text-[13px] font-normal hh-muted">Movement check-up</span></a>
 				<a href="<?php echo esc_url( $nav['blog']['href'] ); ?>"<?php echo $blog ? ' aria-current="page"' : ''; ?> class="flex min-h-12 items-center rounded-xl px-4 text-[15px] font-semibold hh-ink"><?php echo esc_html( $nav['blog']['label'] ); ?></a>
 				<div class="mt-1 grid grid-cols-2 gap-2 border-t hh-rule pt-3">
 					<a href="tel:+91<?php echo esc_attr( HH_PHONE ); ?>" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border hh-rule text-[14px] font-semibold hh-ink"><?php echo hh_lucide( 'phone', 'h-4 w-4' ); ?> Call</a>

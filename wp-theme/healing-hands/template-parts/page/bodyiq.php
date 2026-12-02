@@ -33,7 +33,7 @@ $n   = 0;
 		<div class="hh-enter lg:col-span-7">
 			<?php echo hh_crumbs(); ?>
 			<p class="hh-soon mb-5 inline-flex items-center gap-2.5 font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em]">
-				<span class="h-2 w-2 rounded-full bg-[#E3A21A] shadow-[0_0_0_4px_rgba(227,162,26,0.2)]" aria-hidden="true"></span>
+				<span class="h-2 w-2 rounded-full bg-[#F07F2C] shadow-[0_0_0_4px_rgba(240,127,44,0.22)]" aria-hidden="true"></span>
 				<?php echo $live ? 'New at Healing Hands' : 'Coming soon from Healing Hands'; ?>
 			</p>
 			<h1 class="hh-title text-[clamp(2.6rem,5.6vw,4.8rem)]"><?php echo esc_html( hh_h1() ); ?></h1>
@@ -68,8 +68,8 @@ $n   = 0;
 				<ul class="mt-6 space-y-3">
 					<?php foreach ( $d['chain'] as [ $from, $to, $why ] ) : ?>
 						<li class="grid items-center gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-3">
-							<span class="rounded-xl bg-[#E3ECFA] px-3.5 py-2.5 text-[14.5px] font-semibold text-[#0F2A5C]"><span class="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#1E4E9C]">Starts here</span><?php echo esc_html( $from ); ?></span>
-							<span class="justify-self-center text-[#B98208]" aria-hidden="true"><svg viewBox="0 0 48 16" class="h-4 w-12 rotate-90 sm:rotate-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h42M36 2l8 6-8 6"/></svg></span>
+							<span class="rounded-xl bg-[#E3ECFA] px-3.5 py-2.5 text-[14.5px] font-semibold text-[#0F2A5C]"><span class="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#1D4C99]">Starts here</span><?php echo esc_html( $from ); ?></span>
+							<span class="justify-self-center text-[#F07F2C]" aria-hidden="true"><svg viewBox="0 0 48 16" class="h-4 w-12 rotate-90 sm:rotate-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h42M36 2l8 6-8 6"/></svg></span>
 							<span class="rounded-xl bg-[#FBEFD3] px-3.5 py-2.5 text-[14.5px] font-semibold text-[#6E4A00]"><span class="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#6E4A00]">You feel it here</span><?php echo esc_html( $to ); ?></span>
 							<span class="text-[13.5px] hh-muted sm:col-span-3"><?php echo esc_html( $why ); ?></span>
 						</li>
@@ -127,9 +127,9 @@ $n   = 0;
 			<h2 id="how-title" class="mt-3 max-w-[22ch] font-serif text-[clamp(2rem,3.6vw,3.2rem)] leading-tight text-[#FBF9F5]">From your first visit to a body you track for years</h2>
 			<ol class="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.35fr)_auto_minmax(0,1fr)] lg:items-stretch">
 				<?php foreach ( $q['journey'] as $j => [ $phase, $steps ] ) : ?>
-					<?php if ( $j ) : ?><li aria-hidden="true" class="grid place-items-center text-[#F0C063]"><svg viewBox="0 0 48 16" class="h-4 w-12 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h42M36 2l8 6-8 6"/></svg></li><?php endif; ?>
+					<?php if ( $j ) : ?><li aria-hidden="true" class="grid place-items-center text-[#F59A47]"><svg viewBox="0 0 48 16" class="h-4 w-12 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h42M36 2l8 6-8 6"/></svg></li><?php endif; ?>
 					<li class="rounded-3xl border border-white/12 bg-white/[0.06] p-6">
-						<p class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#F0C063]"><?php echo esc_html( $phase ); ?></p>
+						<p class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#F59A47]"><?php echo esc_html( $phase ); ?></p>
 						<ol class="mt-5">
 							<?php foreach ( $steps as $k => $s ) : $n++; $last = $k === count( $steps ) - 1; ?>
 								<li class="relative grid grid-cols-[2rem_minmax(0,1fr)] gap-3 <?php echo $last ? '' : 'pb-5'; ?>">
@@ -175,7 +175,7 @@ $n   = 0;
 					<?php foreach ( $d['starters'] as [ $f, $s ] ) : ?>
 						<li class="grid gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.2fr)] sm:items-center sm:gap-3">
 							<span class="text-[14.5px] hh-muted"><?php echo esc_html( $f ); ?></span>
-							<span class="hidden text-[#B98208] sm:block" aria-hidden="true">→</span>
+							<span class="hidden text-[#F07F2C] sm:block" aria-hidden="true">→</span>
 							<span class="text-[14.5px] font-semibold hh-ink"><?php echo esc_html( $s ); ?></span>
 						</li>
 					<?php endforeach; ?>
@@ -200,7 +200,7 @@ $n   = 0;
 			</div>
 			<figure class="lg:col-span-6">
 				<svg viewBox="0 0 320 320" class="mx-auto w-full max-w-[340px]" role="img" aria-label="The BodyIQ cycle: check, result, practise, re-test, and back to check">
-					<defs><marker id="biq-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B98208"/></marker></defs>
+					<defs><marker id="biq-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#F07F2C"/></marker></defs>
 					<circle cx="160" cy="160" r="112" fill="none" class="hh-loop-ring" stroke-width="2" stroke-dasharray="4 7"/>
 					<?php
 					$nodes = [ [ 'Check', '#0F52BA' ], [ 'Result', '#E3A21A' ], [ 'Practise', '#1E8A4C' ], [ 'Re-test', '#4F79B8' ] ];
@@ -210,7 +210,7 @@ $n   = 0;
 						$y  = round( 160 + 112 * sin( $a ), 1 );
 						$b0 = $a + 0.42; $b1 = $a + M_PI / 2 - 0.42;
 						?>
-						<path d="M <?php echo round( 160 + 112 * cos( $b0 ), 1 ) . ' ' . round( 160 + 112 * sin( $b0 ), 1 ); ?> A 112 112 0 0 1 <?php echo round( 160 + 112 * cos( $b1 ), 1 ) . ' ' . round( 160 + 112 * sin( $b1 ), 1 ); ?>" fill="none" stroke="#B98208" stroke-width="2.5" marker-end="url(#biq-arr)"/>
+						<path d="M <?php echo round( 160 + 112 * cos( $b0 ), 1 ) . ' ' . round( 160 + 112 * sin( $b0 ), 1 ); ?> A 112 112 0 0 1 <?php echo round( 160 + 112 * cos( $b1 ), 1 ) . ' ' . round( 160 + 112 * sin( $b1 ), 1 ); ?>" fill="none" stroke="#F07F2C" stroke-width="2.5" marker-end="url(#biq-arr)"/>
 						<circle cx="<?php echo $x; ?>" cy="<?php echo $y; ?>" r="38" fill="<?php echo $col; ?>"/>
 						<text x="<?php echo $x; ?>" y="<?php echo $y + 5; ?>" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif"><?php echo esc_html( $label ); ?></text>
 					<?php endforeach; ?>

@@ -46,8 +46,29 @@ $links = paginate_links( [ 'type' => 'array', 'mid_size' => 1, 'prev_text' => '�
 				<?php endforeach; ?>
 			</ul>
 		</nav>
+		<?php
+		// Blog search (2 Dec): instant results from a small index of every post (title, summary, categories), so it also
+		// works on the static preview. Without JS the form falls back to WordPress search (?s=…&post_type=post).
+		$index = array_map( fn( $p ) => [
+			't' => hh_h1( $p ),
+			'u' => wp_make_link_relative( get_permalink( $p ) ),
+			'd' => get_post_meta( $p->ID, '_yoast_wpseo_metadesc', true ) ?: wp_trim_words( wp_strip_all_tags( $p->post_content ), 28 ),
+			'c' => implode( ', ', wp_list_pluck( get_the_category( $p->ID ), 'name' ) ),
+		], get_posts( [ 'post_type' => 'post', 'numberposts' => -1, 'orderby' => 'date', 'order' => 'DESC' ] ) );
+		?>
+		<form role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get" data-post-search class="mt-8 max-w-[640px]">
+			<label for="hh-post-q" class="sr-only">Search the blog</label>
+			<div class="hh-search flex items-center gap-3 rounded-full border px-5 transition-shadow">
+				<?php echo hh_lucide( 'search', 'h-5 w-5 shrink-0 text-[#0F52BA]' ); ?>
+				<input id="hh-post-q" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Search posts: back pain, posture, sciatica…" autocomplete="off" class="min-h-14 w-full bg-transparent text-[16px] outline-none hh-ink placeholder:text-[#55627A]">
+				<input type="hidden" name="post_type" value="post">
+			</div>
+			<p data-post-search-status aria-live="polite" class="mt-3 min-h-5 text-[14px] hh-muted"></p>
+		</form>
+		<script type="application/json" id="hh-post-index"><?php echo wp_json_encode( $index, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ); ?></script>
 	</header>
-	<section class="hh-wrap pb-16">
+	<section class="hh-wrap pb-16" data-post-results hidden aria-label="Search results"><ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3"></ul></section>
+	<section class="hh-wrap pb-16" data-archive-list>
 		<?php if ( $lead || $posts ) : ?>
 			<?php if ( $lead ) : ?><div class="hh-reveal mb-6"><?php get_template_part( 'template-parts/blocks/post-card', null, [ 'post' => $lead, 'big' => true ] ); ?></div><?php endif; ?>
 			<ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

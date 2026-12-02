@@ -12,8 +12,8 @@ $page = home_url( '/bodyiq/' );
 		<div class="hh-reveal rounded-[2rem] bg-[#0F2A5C] p-6 sm:p-10 lg:p-14 text-[#EEF2FA] shadow-[0_30px_80px_-40px_rgba(15,42,92,0.6)]">
 			<div class="grid gap-10 lg:grid-cols-12 lg:gap-12 items-start">
 				<div class="lg:col-span-7 space-y-6">
-					<p class="inline-flex items-center gap-2.5 font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#F0C063]">
-						<span class="h-2 w-2 rounded-full bg-[#F0C063] shadow-[0_0_0_4px_rgba(240,192,99,0.2)]" aria-hidden="true"></span>
+					<p class="inline-flex items-center gap-2.5 font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#F59A47]">
+						<span class="h-2 w-2 rounded-full bg-[#F07F2C] shadow-[0_0_0_4px_rgba(240,127,44,0.22)]" aria-hidden="true"></span>
 						<?php echo $live ? 'New at Healing Hands · BodyIQ' : 'Coming soon from Healing Hands · BodyIQ'; ?>
 					</p>
 					<h2 id="bodyiq-title" class="font-serif text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.15] tracking-[-0.015em] text-[#FBF9F5] text-balance">

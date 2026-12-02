@@ -34,7 +34,7 @@ $proof = array_merge(
 
 				<div class="relative z-10 space-y-5 rounded-2xl p-6 md:p-8 bg-white/50 backdrop-blur-md border border-white/60 shadow-sm">
 					<h1 class="font-serif text-[clamp(2.25rem,4.1vw,3.55rem)] leading-[1.15] tracking-[-0.02em] text-[#0E1A2B] text-balance">
-						<?php echo esc_html( HH_HERO_H1[0] ); ?><em class="italic font-normal text-[#0F2A5C]"><?php echo esc_html( HH_HERO_H1[1] ); ?></em><?php echo esc_html( HH_HERO_H1[2] ); ?>
+						<?php echo esc_html( HH_HERO_H1[0] ); ?><em class="hh-ember-underline italic font-normal text-[#0F2A5C]"><?php echo esc_html( HH_HERO_H1[1] ); ?></em><?php echo esc_html( HH_HERO_H1[2] ); ?>
 					</h1>
 					<div data-intents class="space-y-4">
 						<div role="group" aria-label="Where are you today?" class="flex flex-wrap gap-1.5">
@@ -93,7 +93,7 @@ $proof = array_merge(
 					<p class="font-serif text-[28px] sm:text-[32px] leading-tight text-[#0F2A5C] tabular-nums"><?php
 						// 4.9★ / 1,000+ / 12,000+: the number counts up from 0 when the row comes into view (main.js [data-count]); the year stays still
 						if ( preg_match( '/^([\d,.]+)(.*)$/u', $value, $m ) ) {
-							printf( '<span data-count="%s" style="display:inline-block;min-width:%dch">%s</span>%s', esc_attr( str_replace( ',', '', $m[1] ) ), strlen( $m[1] ), esc_html( $m[1] ), esc_html( $m[2] ) );
+							printf( '<span data-count="%s" style="display:inline-block;min-width:%dch">%s</span><span class="hh-ember">%s</span>', esc_attr( str_replace( ',', '', $m[1] ) ), strlen( $m[1] ), esc_html( $m[1] ), esc_html( $m[2] ) );
 						} else {
 							echo esc_html( $value );
 						}
