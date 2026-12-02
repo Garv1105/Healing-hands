@@ -205,7 +205,7 @@ const HH_HERO_H1 = [ 'Physiotherapy in Bangalore that gets you out of pain, and 
 const HH_HERO_INTENTS = [
 	[ 'I’m in pain', 'We find what is causing the pain, explain it in plain words and start treatment on your first visit.', 'Find care for my problem', '#symptoms', 'compass' ],
 	[ 'I’m recovering', 'After surgery, a fracture or an injury, we rebuild strength step by step and you move on only when you’re ready.', 'See the four phases', '#phases', 'activity' ],
-	[ 'I want to move better', 'Stiff from the desk, training for something, or keen to stay steady as you age? We check how you move and build you a plan.', 'Meet BodyIQ, coming soon', '#bodyiq', 'sparkles' ],
+	[ 'I want to move better', 'Stiff from the desk, training for something, or keen to stay steady as you age? We check how you move and build you a plan.', 'Meet BodyIQ, coming soon', '/bodyiq/', 'sparkles' ],
 ];
 
 /**
@@ -215,6 +215,7 @@ const HH_HERO_INTENTS = [
  * launch checklist: /bodyiq/ page, Service schema, sitemap, llms.txt).
  */
 const HH_BODYIQ_LIVE = false;
+const HH_BODYIQ_HOME = false; // owner's request (2 Dec 2026): BodyIQ band hidden from the homepage for now; true brings it back (front-page.php)
 const HH_BODYIQ_FORM = 'BodyIQ waitlist'; // CF7 form title (a copy of "Physiotherapy Near Me"); recreate on live at launch
 function hh_bodyiq(): array {
 	return [
@@ -334,3 +335,79 @@ function hh_bodyiq_page(): array {
 		],
 	];
 }
+
+/**
+ * Hub index pages as grouped lists (owner chose option A, 2 Dec 2026; draft: claude.ai/artifact/6c2BxM5j5bAmwjaxLvH7kU).
+ * Used by template-parts/page/hub.php for /services/, /therapies/ and /symptoms/. Per group: [ id, heading, one line, items ];
+ * items map a child page's slug to [ short name, one plain sentence ]. Short names appear on these index pages only: each
+ * page keeps its own title, H1 and description. The sentences are shortened from each page's own description (nothing new
+ * claimed). A child page missing here still shows, in a last "More" group, so a new page is never hidden.
+ */
+const HH_HUBS = [
+	'services'  => [
+		[ 'in-pain', "If you're in pain or injured", 'Find the cause, ease it, and build strength so it stays away.', [
+			'pain-management'                        => [ 'Pain Management', "Back, neck, shoulder, knee, nerve and joint pain that won't settle." ],
+			'orthopedic-physiotherapy-bangalore'     => [ 'Orthopaedic Physiotherapy', 'Joint, muscle, ligament and spine problems: sprains, fractures, frozen shoulder.' ],
+			'sports-physiotherapy'                   => [ 'Sports Physiotherapy', 'Treat the injury, rebuild strength and return to sport safely.' ],
+		] ],
+		[ 'surgery', 'After surgery, a stroke or a nerve condition', "Matched to your surgery and your doctor's advice.", [
+			'pre-post-surgical-rehabilitation'       => [ 'Pre and Post Surgical Rehabilitation', 'Knee and hip replacement, ACL and meniscus repair, shoulder and spine surgery.' ],
+			'neurological-physiotherapy'             => [ 'Neurological Physiotherapy', "After a stroke or spinal cord injury, and for Parkinson's, MS and Bell's palsy." ],
+		] ],
+		[ 'children-older-adults', 'For children and older adults', 'Care planned around age and stage of life.', [
+			'pediatric-physiotherapy'                => [ 'Pediatric Physiotherapy', 'Babies, children and teens: developmental delay, cerebral palsy, sports injuries.' ],
+			'geriatric-physiotherapy'                => [ 'Geriatric Physiotherapy', 'Arthritis, osteoporosis, balance and falls, rehab after joint replacement.' ],
+			'balance-and-coordination-training'      => [ 'Balance and Coordination Training', 'For trips, falls and unsteadiness. Feel steady on stairs and uneven roads.' ],
+		] ],
+		[ 'staying-well', 'To stay strong and prevent problems', "For people who aren't in pain and want to stay that way.", [
+			'strength-and-conditioning'              => [ 'Strength and Conditioning', 'Get stronger safely after an injury, before sport or surgery, and as you age.' ],
+			'ergonomics-posture-correction'          => [ 'Ergonomics and Posture Correction', 'Ease neck and back pain from long laptop hours and set up your workspace.' ],
+		] ],
+		[ 'at-home', "If you can't come to us", 'A physiotherapist assesses, treats and plans with you at home.', [
+			'physiotherapy-at-home-near-you-bangalore' => [ 'Physiotherapy at Home', 'After surgery, a stroke or a fall, or for older parents.' ],
+		] ],
+	],
+	'therapies' => [
+		[ 'hands-on', 'Hands-on care', "Your physiotherapist's hands, fine needles, cups or tape, to ease pain and stiffness.", [
+			'manual-therapy'           => [ 'Manual Therapy', 'Joint mobilisation and soft-tissue release to ease pain and stiffness.' ],
+			'sports-massage'           => [ 'Sports Massage', 'Ease tight, sore muscles and recover from training.' ],
+			'dry-needling-therapy'     => [ 'Dry Needling', 'Fine needles release muscle knots (trigger points).' ],
+			'cupping-therapy'          => [ 'Cupping Therapy', 'Suction cups lift tight muscle and fascia.' ],
+			'kinesiology-taping'       => [ 'Kinesiology Taping', 'Stretchy tape supports joints and muscles while you keep moving.' ],
+		] ],
+		[ 'machines', 'Electrotherapy and machines', 'Painless treatments that ease pain so you can move, used alongside exercise.', [
+			'electrotherapy-modalities' => [ 'Electrotherapy', 'TENS, IFT and muscle stimulation to ease pain and wake up weak muscles.' ],
+			'therapeutic-ultrasound'   => [ 'Therapeutic Ultrasound', 'Sound waves warm and relax soft tissue.' ],
+			'cold-laser-therapy'       => [ 'Cold Laser Therapy', 'A painless light treatment for joint, tendon and muscle pain.' ],
+			'pemf-therapy'             => [ 'PEMF Therapy', 'A painless, non-invasive treatment for pain and swelling.' ],
+		] ],
+		[ 'exercise', 'Exercise', 'What makes the change last.', [
+			'therapeutic-exercise'     => [ 'Therapeutic Exercise', 'Exercises chosen for you to restore movement, strength and balance.' ],
+		] ],
+	],
+	'symptoms'  => [
+		[ 'upper-body', 'Neck, shoulders and back', '', [
+			'neck-pain'                   => [ 'Neck Pain', 'Stiff neck, tech neck, arm tingling and headaches from the neck.' ],
+			'shoulder-pain'               => [ 'Shoulder Pain', 'Frozen shoulder, rotator cuff problems, trouble lifting and reaching.' ],
+			'back-pain'                   => [ 'Back Pain', 'Causes, sciatica and when to worry.' ],
+		] ],
+		[ 'lower-body', 'Hips, knees and feet', '', [
+			'hip-pain'                    => [ 'Hip Pain', 'Groin and outer hip pain; walking, sitting and stairs.' ],
+			'knee-pain'                   => [ 'Knee Pain', "Osteoarthritis, meniscus and ligament injuries, runner's knee." ],
+			'ankle-foot-pain'             => [ 'Ankle and Foot Pain', 'Sprains, heel pain and Achilles pain.' ],
+		] ],
+		[ 'everyday', 'From work, screens and posture', '', [
+			'posture-related-pain'        => [ 'Posture-Related Pain', 'Neck, shoulder and back pain from sitting, screens and phones.' ],
+			'work-related-pain'           => [ 'Work-Related Pain and Strain', 'From desk work, lifting, standing or driving.' ],
+		] ],
+		[ 'muscles-joints', 'Muscles and joints', '', [
+			'muscle-joint-sports-injuries' => [ 'Muscle, Joint and Sports Injuries', 'Strains, sprains and joint injuries, and how to recover.' ],
+			'muscle-stiffness'            => [ 'Muscle Stiffness', 'Why muscles feel tight and stiff, and how to ease it.' ],
+			'post-surgery-pain-stiffness' => [ 'Post-Surgery Pain and Stiffness', 'After knee, hip, shoulder, spine and fracture surgery.' ],
+		] ],
+		[ 'nerves-balance', 'Nerves and balance', '', [
+			'numbness-tingling-weakness'  => [ 'Numbness, Tingling and Weakness', 'In the arms or legs, and the warning signs that need a doctor.' ],
+			'balance-walking-difficulties' => [ 'Balance and Walking Difficulties', 'Unsteady on your feet or afraid of falling.' ],
+		] ],
+	],
+];

@@ -34,6 +34,9 @@ foreach ( $parts as $chunk ) {
 				$facts = $other = [];
 				foreach ( $li[1] as $x ) {
 					$t = wp_strip_all_tags( $x );
+					if ( preg_match( '/^\s*salary\b/i', $t ) ) {
+						continue; // owner's request (2 Dec 2026): no salary figures on the site
+					}
 					if ( preg_match( '/^([^:]{2,40}):\s(.+)$/s', $t, $kv ) ) {
 						$facts[] = [ $kv[1], $kv[2] ];
 					} else {
