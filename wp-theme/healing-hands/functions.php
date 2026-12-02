@@ -40,8 +40,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	foreach ( [ 'jquery', 'jquery-core', 'jquery-migrate' ] as $h ) {
 		wp_scripts()->add_data( $h, 'group', 1 );
 	}
-	// Kinetic wave background on every page (plain WebGL2, starts after load; plan Task 8).
-	wp_enqueue_script( 'hh-wave', "$uri/assets/js/wave.js", [], filemtime( "$dir/assets/js/wave.js" ), [ 'strategy' => 'defer', 'in_footer' => true ] );
+	// The kinetic wave background was removed (owner, 2 Dec 2026: barely noticeable; wave.js is in git history).
 
 	// Block editor styles aren't used by this theme's templates.
 	if ( ! is_singular( 'post' ) ) {

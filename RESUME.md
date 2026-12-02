@@ -101,7 +101,9 @@ Read this first when continuing. It records everything done so far and everythin
 - New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
 - Pushed to the local WordPress copy on 30 Nov (round below). Next: the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
 
-## 2 Dec (14) (latest): Quick Booking card closed by default (homepage: open at load, closes on first scroll). Committed + on the preview.
+## 2 Dec (15) (latest): fade overlays back, solid active review card, wave removed, smooth Quick Booking card, phase glow. Pending: AI upscale of 9 low-res photos (inputs ready in the session scratchpad; needs the owner's OK to run Real-ESRGAN). Committed + on the preview.
+
+## 2 Dec (14): Quick Booking card closed by default (homepage: open at load, closes on first scroll). Committed + on the preview.
 
 ## 2 Dec (13): phone 3D sharper, trust row gap for the spine, dark-mode spine lighting, phase-card shade. Committed + on the preview.
 

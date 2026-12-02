@@ -5,10 +5,12 @@ import { parse } from 'node-html-parser';
 
 const raw = async (p) => (await fetch(`http://localhost:8080${p}`)).text();
 
-test('book page keeps the CF7 "Get a Call Back" form and its thank-you redirect script', async () => {
+test('book page keeps the CF7 "Get a Call Back" form; the thank-you redirect runs from main.js without jQuery', async () => {
   const html = await raw('/book-appointment/');
   assert.ok(parse(html).querySelector('form.wpcf7-form.hh-form'));
-  assert.match(html, /wpcf7-redirect\/build\/assets\/frontend-script\.js/);
+  assert.doesNotMatch(html, /jquery(\.min)?\.js|wpcf7-redirect\/build\/assets\/frontend-script\.js/);
+  const js = await (await fetch(html.match(/src="([^"]*assets\/js\/main\.js[^"]*)"/)[1])).text();
+  assert.match(js, /wpcf7mailsent[\s\S]{0,300}redirect_url/);
 });
 
 for (const [slug, town] of [['jp-nagar', 'Sarakki'], ['jayanagar', '7th B Main'], ['btm-layout', 'BTM 2nd Stage']]) {

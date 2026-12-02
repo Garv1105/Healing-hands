@@ -819,6 +819,15 @@ Owner said "Go" on the speed plan (order 2, 3, 1, photo step 1, 4). Nothing visi
 ### 2 Dec 2026 (14): Quick Booking card closed by default (local + Vercel preview; live untouched)
 - **Quick Booking & Support Hub (bottom right), CHANGED:** it now starts closed (the round button) on every page. On the homepage it opens when the page loads at the top, closes by itself on the first scroll, and after that opens only when the button is clicked (once opened by hand it stays open until closed). Before: open on desktop, closed on phones. (`assets/js/main.js`, comment in `footer.php`.)
 
+### 2 Dec 2026 (15): fade overlays back, solid active review card, wave background removed, smooth Quick Booking close, phase-card glow (local + Vercel preview; live untouched)
+- **Scroll fade overlays, RESTORED:** the soft blurred fade on the Therapies and Clinics sections is back (owner's request; it had been removed in the speed round).
+- **Homepage review cards, FIXED:** the centre (active) card was 85% opaque, so the side cards behind it showed through (their "Verified patient" badges and, in dark mode, their outlines). It is now fully solid; the side cards stay soft (`team.php`). Checked with before/after screenshots in light and dark.
+- **Wave background, REMOVED** (owner: barely noticeable). `assets/js/wave.js` and its enqueue are deleted (in git history if ever wanted); the homepage test now checks it is absent.
+- **Quick Booking card, CHANGED:** opening and closing now fade and slide (card ↔ round button, about 0.3 s) instead of switching at once; instant for visitors with reduced motion (`main.js`).
+- **Four phases cards, CHANGED:** the orange top line's shade now rises above the card's top edge as a soft glow, like fog (replaces the inner shade from round 13).
+- **Low-res photos:** prepared for upscaling (originals backed up in `.local/upscale-originals/`, not committed); not applied yet.
+- **Tests:** unit tests 36/36 (booking-page test updated: the thank-you redirect now runs from `main.js`, no jQuery).
+
 ## Part 3: Open decisions (need your answer)
 1. **Chiropractor Treatment description:** fix the copy-paste mistake? (Services FLAG)
 2. **© 2023:** keep it, or show the current year?
@@ -920,3 +929,4 @@ Owner said "Go" on the speed plan (order 2, 3, 1, photo step 1, 4). Nothing visi
 | 2026-12-02 | Speed: blur layers 30 → 5, wave still on phones / 30 fps on laptops / paused under First Visit, spine model 1.43 → 0.42 MB + no HDR + no GTAO, blog cards srcset, jQuery removed (thank-you redirect in main.js) | theme `assets/js/{wave,main}.js`, `src/3d/spine.js`, `assets/3d/*`, `inc/draft.php`, `functions.php`, home templates, `src/main.css`, built CSS/JS |
 | 2026-12-02 | Phone 3D antialiased at ≤2×, trust row leaves room for the spine (desktop), dark-mode spine lighting, soft ember shade under phase-card lines | theme `src/3d/{map,spine}.js`, `assets/js/3d/*`, `template-parts/home/hero.php`, `src/main.css`, built CSS |
 | 2026-12-02 | Quick Booking card: closed by default; on the homepage open at load, closes on first scroll, then opens on click | theme `assets/js/main.js`, `footer.php` |
+| 2026-12-02 | Fade overlays restored, active review card solid, wave background removed, Quick Booking card animates, phase-card glow above the top edge | theme `template-parts/home/{therapies,clinics,team,first-visit}.php`, `functions.php`, `assets/js/main.js`, `src/main.css`, built CSS; `scripts/tests/{home,clinic}.test.mjs` |

@@ -49,9 +49,23 @@ addEventListener("keydown", (e) => {
 // when the page loads at the top, closes by itself on the first scroll, and after that opens only when clicked.
 const hub = document.getElementById("support-hub");
 const hubBtn = document.querySelector("[data-hub-open]");
-const setHub = (on) => { hub.hidden = !on; hubBtn.hidden = on; };
+// Opening and closing fade and slide (card ↔ round button) instead of switching at once; instant with reduced motion.
+const hubCalm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hubOut = [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(14px) scale(.96)" }];
+hub.style.transformOrigin = "bottom right";
+const setHub = (on, animate = true) => {
+  if (on === !hub.hidden) return;
+  const show = on ? hub : hubBtn, hide = on ? hubBtn : hub;
+  [hub, hubBtn].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+  if (!animate || hubCalm) { hide.hidden = true; show.hidden = false; return; }
+  hide.animate(hubOut, { duration: 320, easing: "cubic-bezier(.4,0,.2,1)" }).finished.then(() => {
+    hide.hidden = true;
+    show.hidden = false;
+    show.animate([...hubOut].reverse(), { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" });
+  }, () => {});
+};
 const hubIntro = document.body.classList.contains("home") && scrollY < 80;
-setHub(hubIntro);
+setHub(hubIntro, false);
 if (hubIntro) {
   const closeOnScroll = () => { if (scrollY > 80) { setHub(false); removeEventListener("scroll", closeOnScroll); } };
   addEventListener("scroll", closeOnScroll, { passive: true });
