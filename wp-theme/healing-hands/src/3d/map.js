@@ -114,14 +114,16 @@ const UI = {
   hint: 'pointer-events-none absolute bottom-4 left-4 max-w-[50%] text-[11px] leading-snug text-[#55627A]',
 };
 
-export default async function mount(slot, conditions, startId) {
+// lite (phones, loaded on tap from main.js): no antialias, pixel ratio ≤1.5, no auto-spin (draws only while touched),
+// ≤30 fps, skeleton fetched only when a region is opened, and vertical drags keep scrolling the page.
+export default async function mount(slot, conditions, startId, { lite = false } = {}) {
   const root = slot.closest('[data-sx]');
   const poster = slot.previousElementSibling;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: lite ? 'low-power' : 'default' });
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.5 : 1.75));
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', '3D body map of conditions treated. Use the region and condition buttons for keyboard access.');
   canvas.className = 'block h-full w-full';
@@ -157,12 +159,13 @@ export default async function mount(slot, conditions, startId) {
     fig.add(m);
     kick();
   }).catch(() => {}));
-  if (window.requestIdleCallback) requestIdleCallback(loadBones, { timeout: 4000 }); else setTimeout(loadBones, 2000);
+  if (!lite) { if (window.requestIdleCallback) requestIdleCallback(loadBones, { timeout: 4000 }); else setTimeout(loadBones, 2000); }
 
   const controls = new OrbitControls(camera, canvas);
   Object.assign(controls, { enablePan: false, enableDamping: true, dampingFactor: 0.08, rotateSpeed: 0.6, autoRotate: !reduced, autoRotateSpeed: 0.35, enableZoom: false, minPolarAngle: MIN_POLAR, maxPolarAngle: MAX_POLAR });
   controls.target.copy(OVERVIEW.target);
   controls.update();
+  if (lite) canvas.style.touchAction = 'pan-y'; // OrbitControls sets 'none'; sideways drags turn the body, up/down scrolls the page
 
   // overlay UI: condition nodes, "Full body", the orbit dial and the hint (same markup as the draft)
   const nodes = new Map();
@@ -293,7 +296,7 @@ export default async function mount(slot, conditions, startId) {
     zone.uActiveAmt.value = reduced ? 1 : damp(zone.uActiveAmt.value, 1, 3, dt);
     zone.uReveal.value = reduced ? +focused : damp(zone.uReveal.value, +focused, 2.5, dt);
     controls.enableDamping = !tw.active;
-    controls.autoRotate = !reduced && !tw.active && !focused;
+    controls.autoRotate = !lite && !reduced && !tw.active && !focused;
     controls.update(dt);
     if (tw.active) {
       tw.t = tw.dur ? Math.min(1, tw.t + dt / tw.dur) : 1;
@@ -321,7 +324,11 @@ export default async function mount(slot, conditions, startId) {
     if (tw.active || controls.autoRotate || settling) kick(); // OrbitControls' 'change' covers drags + damping
     else last = 0;
   }
-  function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+  function kick() {
+    if (raf || !visible) return;
+    if (lite && performance.now() - last < 33) { raf = requestAnimationFrame(() => { raf = 0; kick(); }); return; } // ~30 fps cap
+    raf = requestAnimationFrame(frame);
+  }
 
   setActive(startId, false);
   resize();

@@ -16,7 +16,9 @@ $img = get_template_directory_uri() . '/assets/img/process/';
 	<div data-ripple-stage class="relative h-screen w-full overflow-hidden">
 		<div data-visual aria-hidden="true" class="absolute inset-0 z-0 bg-[#0B1220] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_88%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_88%,transparent)]">
 			<?php foreach ( $acts as $i => $a ) : ?>
-				<img data-ripple-img src="<?php echo esc_url( $img . 'step' . ( $i + 1 ) . '.webp' ); ?>" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover scale-[1.04] transition-opacity duration-700 <?php echo $i ? 'opacity-0' : ''; ?>">
+				<?php $f = $img . 'step' . ( $i + 1 ); // Unsplash License photos (free, no attribution), chosen 2 Dec 2026; see REDESIGN-DIARY.md ?>
+				<picture><source media="(orientation: portrait)" srcset="<?php echo esc_url( $f . '-tall.webp' ); ?>" width="960" height="1600"><?php // phones: a tall crop around the subject (sharper and lighter than the wide photo stretched to full height) ?>
+				<img data-ripple-img src="<?php echo esc_url( $f . '.webp' ); ?>" width="1920" height="1280" alt="" loading="lazy" decoding="async" style="object-position:<?php echo [ '58% 40%', '62% 50%', '45% 50%' ][ $i ]; ?>" class="absolute inset-0 h-full w-full object-cover scale-[1.04] transition-opacity duration-700 <?php echo $i ? 'opacity-0' : ''; ?></picture>">
 			<?php endforeach; ?>
 			<div class="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,rgba(7,11,20,0.5),rgba(7,11,20,0.28))]"></div>
 		</div>

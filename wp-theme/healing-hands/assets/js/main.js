@@ -380,8 +380,36 @@ document.querySelectorAll('[data-team-filter]').forEach((root) => {
   }));
 });
 
+// Phones and tablets: the 3D body map loads only when tapped ("View in 3D" on the still image), and only on devices
+// that can run it smoothly: WebGL2, 4+ cores, 4 GB+ memory where reported, no data saver, no reduced motion.
+// Nothing 3D is downloaded before the tap; the map then runs in its "lite" mode (src/3d/map.js).
+if (!matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
+  const map = document.querySelector('[data-map-3d]');
+  const able = (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return false;
+    if ((navigator.hardwareConcurrency || 4) < 4 || (navigator.deviceMemory && navigator.deviceMemory < 4)) return false;
+    try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+  })();
+  if (map && able) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hh-btn hh-btn-primary absolute bottom-4 left-1/2 z-10 -translate-x-1/2 !min-h-11 shadow-lg';
+    btn.textContent = 'View in 3D';
+    btn.addEventListener('click', () => {
+      btn.disabled = true;
+      btn.textContent = 'Loading 3D…';
+      const base = document.querySelector('script[src*="/assets/js/main.js"]').src;
+      import(new URL(`3d/map.js${new URL(base).search}`, base))
+        .then((m) => m.default(map, JSON.parse(map.dataset.conditions), map.dataset.start, { lite: true }))
+        .then(() => btn.remove())
+        .catch((e) => { console.warn('[3D off]', e); btn.textContent = '3D not available on this device'; });
+    }, { once: true });
+    map.parentElement.append(btn);
+  }
+}
+
 // Desktop-only 3D (visual match step 5; src/3d/*.js, built by `npm run 3d` into assets/js/3d/). Phones and touch
-// screens never download it and keep the still images. Any WebGL failure leaves the stills in place.
+// screens get the tap-to-load map above. Any WebGL failure leaves the stills in place.
 if (matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
   const base = document.querySelector('script[src*="/assets/js/main.js"]').src;
   const load = (name, ...args) => import(new URL(`3d/${name}.js${new URL(base).search}`, base)).then((m) => m.default(...args)).catch((e) => console.warn('[3D off]', e));

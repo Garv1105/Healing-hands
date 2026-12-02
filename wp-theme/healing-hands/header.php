@@ -33,12 +33,18 @@ $underline = function ( $active ) {
 	</div>
 
 	<div data-nav-bar class="relative mx-auto transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-3 sm:pt-4">
-		<div data-nav-surface class="nav-surface flex items-center justify-between gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[#FBF9F5]/80 backdrop-blur-md border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-full px-2 py-2.5">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="Healing Hands home" class="shrink-0 hover:opacity-85 transition-opacity">
-				<img class="h-8 sm:h-9 w-auto" src="<?php echo esc_url( home_url( HH_LOGO ) ); ?>" alt="<?php echo esc_attr( HH_LOGO_ALT ); ?>" width="360" height="90" fetchpriority="high">
+		<div data-nav-surface class="nav-surface flex items-center justify-between gap-3 sm:gap-6 lg:gap-4 xl:gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[#FBF9F5]/80 backdrop-blur-md border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-full px-2 py-2.5">
+			<?php // Logo (owner's request, 2 Dec 2026): the original hands mark (cut from the 1200px original, uploads/2021/01/logo-straight-min.png)
+			// with the logo's own words set as real text in its two blues, so the name and tagline stay readable at header size. ?>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( HH_LOGO_ALT ); ?>, home" class="hh-logo flex shrink-0 items-center gap-1.5 pl-1.5 sm:gap-2 hover:opacity-85 transition-opacity">
+				<img class="hh-logo-mark h-8 w-auto min-[380px]:h-9 sm:h-11 lg:h-10 xl:h-11" src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-mark.webp' ); ?>" alt="" width="149" height="144" fetchpriority="high">
+				<span class="inline-flex flex-col" aria-hidden="true">
+					<span class="whitespace-nowrap text-[14px] font-bold uppercase leading-none tracking-[0.01em] text-[#0077B6] min-[380px]:text-[15px] sm:text-[17px] lg:text-[16px] xl:text-[18px] dark:text-[#6CC3F5]">Healing Hands</span>
+					<span class="mt-[3px] w-0 min-w-full text-[9.5px] font-semibold min-[380px]:text-[10px] sm:text-[11px] leading-[1.15] text-[#1E2FA6] dark:text-[#B4C2F5]">Advanced Physiotherapy Clinic</span>
+				</span>
 			</a>
 
-			<nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-3 xl:gap-7 text-[14px] font-medium">
+			<nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-7 text-[14px] font-medium">
 				<?php foreach ( $nav['groups'] as $g ) : $active = hh_group_active( $g, $path ); $id = sanitize_title( $g['label'] ); ?>
 					<button id="menu-btn-<?php echo $id; ?>" type="button" aria-expanded="false" aria-controls="menu-panel-<?php echo $id; ?>" data-menu="<?php echo $id; ?>"<?php echo $active ? ' aria-current="true"' : ''; ?> class="<?php echo $link_cls( $active ); ?> cursor-pointer">
 						<?php echo esc_html( $g['label'] ); ?>

@@ -784,6 +784,22 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
 - **DESIGN.md, ADDED** at the repo root (Impeccable `document`): the site's visual system written down from the theme's CSS, with the owner's choices: "The Calm Clinic", calm/clear/trustworthy, mostly flat. Sidecar `.impeccable/design.json`; design checker on (`.impeccable/config.json`; Plus Jakarta Sans and the icon font marked as intentional).
 - **Checks:** unit tests 36/36; 34 hub rows all present once; contrast clean in light and dark on all three hubs; no sideways scroll at 390px; swipe tested with simulated touch.
 
+### 2 Dec 2026 (11): new "Your first visit" photos, readable logo, tap-to-load 3D body map on phones (local + Vercel preview; live untouched)
+- **"Your first visit" photos, REPLACED.** The old three were not the clinic's, one showed another clinic's logo on the therapist's top and one a sportswear logo. New photos, all from Unsplash under the Unsplash License (free for commercial use, no attribution required, edits allowed; none is an "Unsplash+" paid image):
+  - Listen: physiotherapist talking with a patient at the parallel bars (unsplash.com/photos/B3qVNvZ0AHY).
+  - Assess: physiotherapist examining a patient's knee (unsplash.com/photos/pbUWW-CBoqY). The small clothing-brand logo on his polo was removed (patched with the shirt's own texture).
+  - Plan: physiotherapist guiding a first exercise with light dumbbells (unsplash.com/photos/inoZpsBQRqk).
+  - Checked at full size for brands, uniforms and badges. Files: `assets/img/process/step1-3.webp` (1920px, 59–97 KB) and `step1-3-tall.webp` (a 960×1600 crop around the subject for portrait phones, 23–86 KB), served with `<picture>`.
+- **Logo, CHANGED (owner's request: the text in the logo was unreadable).** The header used a 360×90 copy of the logo, so the tagline rendered about 4px tall and blurry. Now: the original hands mark, cut from the 1200px original (`assets/img/logo-mark.webp`, 12 KB), with the logo's own words set beside it as real text in its two blues: "HEALING HANDS" (14–18px) and "Advanced Physiotherapy Clinic" (9.5–11px, two lines). Dark mode uses lighter blues instead of the white chip. The words and colours are the original logo's; only the tagline is in sentence case so it stays readable when small. Header gaps were tightened slightly so everything fits from 360px to 1440px (measured).
+- **3D body map on phones and tablets, ADDED (plan steps 1, 3, 5):**
+  - Step 1: a "View in 3D" button on the still body image. Nothing 3D is downloaded until it is tapped (measured: 0 requests before the tap).
+  - Step 3: phone ("lite") mode: no antialiasing, pixel ratio capped at 1.5, no auto-spin (it draws only while touched), about 30 fps, and the skeleton loads only when a region is opened.
+  - Step 5: the button appears only on devices with WebGL2, 4+ CPU cores, 4 GB+ memory where the browser reports it, and no data saver or reduced-motion setting; others keep the still image.
+  - Also needed for safety: vertical swipes on the model still scroll the page (tested), sideways swipes turn the body.
+  - Files: `assets/js/main.js`, `src/3d/map.js` (rebuilt with `npm run 3d`).
+- **Housekeeping:** stopped a leftover test proxy (port 8090) from the 30 Nov speed tests.
+- **Speed and photo-quality findings (measured, recommendations given to the owner, not yet built):** homepage is 1.9 MB on a phone (0.67 s of main-thread blocking) and 5.3 MB on a laptop (2.4 MB of it is the desktop 3D: spine model 1.4 MB, lighting file 0.5 MB, three.js 0.57 MB; 1.7 s blocking; 4 canvases; ~30 blurred-glass layers). Six homepage photos are served smaller than they display (clinic photos at 390px for ~700px slots). jQuery (85 KB) still loads on the homepage. The homepage HTML is 314 KB before compression.
+
 ## Part 3: Open decisions (need your answer)
 1. **Chiropractor Treatment description:** fix the copy-paste mistake? (Services FLAG)
 2. **© 2023:** keep it, or show the current year?
@@ -880,3 +896,4 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
 | 2026-12-02 | Founder line on team card; shorter service cards; testimonials arrows at screen edges + 2-line review snippets; dark dropdowns 99% opaque | theme `inc/home.json`, `template-parts/home/services.php`, `template-parts/page/testimonial.php`, `assets/js/main.js`, `src/main.css` |
 | 2026-12-02 | End-to-end + smoke test: 36/36 unit tests (3 out-of-date homepage tests updated), 25 page types × desktop/phone × light/dark clean; fixed top menu closing on the click after a hover | `scripts/tests/home.test.mjs`, theme `assets/js/main.js` |
 | 2026-12-02 | Services/Therapies/Symptoms as grouped lists (option A) with short names and one-liners; BodyIQ band hidden from homepage; salaries removed from Careers; homepage review swipe on phones; DESIGN.md | theme `inc/data.php`, `front-page.php`, `template-parts/page/{hub,careers}.php`, `assets/js/main.js`, built CSS; `DESIGN.md`, `.impeccable/` |
+| 2026-12-02 | New Unsplash photos for "Your first visit" (brand logos removed), logo mark + readable text, tap-to-load lite 3D body map on phones | theme `template-parts/home/first-visit.php`, `assets/img/process/*`, `assets/img/logo-mark.webp`, `header.php`, `src/main.css`, `assets/js/main.js`, `src/3d/map.js`, `assets/js/3d/*`, built CSS |
