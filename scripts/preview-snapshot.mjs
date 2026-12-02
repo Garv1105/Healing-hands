@@ -8,7 +8,8 @@ const BASE = 'http://localhost:8080';
 const out = process.argv[2];
 const root = 'D:/Vs Code Projects/Healing Hands';
 const index = JSON.parse(readFileSync(join(root, 'design/ai-studio/src/data/site-index.json'), 'utf8'));
-const pages = ['/', ...index.map((p) => p.path)];
+// pages the theme added after the draft's index was made (2 Dec: /bodyiq/)
+const pages = ['/', '/bodyiq/', ...index.map((p) => p.path)];
 const assets = new Set();
 const done = new Set();
 const strip = (t) => t.replaceAll('http://localhost:8080', '').replaceAll('http:\\/\\/localhost:8080', '').replaceAll('//localhost:8080', '')

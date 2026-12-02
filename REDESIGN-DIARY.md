@@ -727,7 +727,8 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
   - badges on testimonial cards (which stay light in dark mode)
   - booking-card small print
 - **Both themes, FIXED:** the selected body-map chip (dark text on blue), service-card numbers, the "Hands-on treatment" labels and "Choose your clinic". All checked from computed colours; text on photos or the sapphire layer was excluded.
-- **Testimonials page, CHANGED:** the arrows sit on the left and right of the review instead of below it. **ADDED:** the 9 verified 5★ Google reviews already on the site join the 5 testimonials (14 slides, each reviewer once, letter avatar, "Verified Google review" badge). **Not done:** fetching new reviews from Google. Google loads them by script and doesn't allow reading them without a Places API key; nothing was invented.
+- **Testimonials page, CHANGED:** the arrows sit on the left and right of the review instead of below it. **ADDED:** the 9 verified 5★ Google reviews already on the site join the 5 testimonials (14 slides, each reviewer once, letter avatar, "Verified Google review" badge). **Not done:** fetching new reviews from Google. Google loads them by script and doesn't allow reading them without a Places API key; nothing was invented. A second try with a headless browser (owner's request) also failed: signed-out Google Maps shows a "limited view" with no Reviews tab, and Google Search answers headless browsers with its "unusual traffic" captcha.
+- **Preview:** `scripts/preview-snapshot.mjs` now also copies /bodyiq/ (it wasn't in the draft's page index, so the first deploy had it as a 404).
 - **Services page, CHANGED:** the 11 service cards are a bento grid: 1 large (2×2), 2 wide cards with the picture beside the text, and 8 standard. No gaps on 4 or 2 columns.
 
 ## Part 3: Open decisions (need your answer)
