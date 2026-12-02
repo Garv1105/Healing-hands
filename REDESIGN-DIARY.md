@@ -816,6 +816,9 @@ Owner said "Go" on the speed plan (order 2, 3, 1, photo step 1, 4). Nothing visi
 - **Desktop spine in dark mode, IMPROVED:** dark mode now has its own lighting: lower exposure and reflections, a cool back light that traces the vertebrae edges, and a pale-blue rim instead of the warm one. It switches live with the theme toggle. Same model and passes, no extra download or render cost (`src/3d/spine.js`).
 - **Four phases cards, ADDED:** a very soft, small ember shade just under each card's orange top line (`#phases .hh-card`, `src/main.css`).
 
+### 2 Dec 2026 (14): Quick Booking card closed by default (local + Vercel preview; live untouched)
+- **Quick Booking & Support Hub (bottom right), CHANGED:** it now starts closed (the round button) on every page. On the homepage it opens when the page loads at the top, closes by itself on the first scroll, and after that opens only when the button is clicked (once opened by hand it stays open until closed). Before: open on desktop, closed on phones. (`assets/js/main.js`, comment in `footer.php`.)
+
 ## Part 3: Open decisions (need your answer)
 1. **Chiropractor Treatment description:** fix the copy-paste mistake? (Services FLAG)
 2. **© 2023:** keep it, or show the current year?
@@ -916,3 +919,4 @@ Owner said "Go" on the speed plan (order 2, 3, 1, photo step 1, 4). Nothing visi
 | 2026-12-02 | New Unsplash photos for "Your first visit" (brand logos removed), logo mark + readable text, tap-to-load lite 3D body map on phones | theme `template-parts/home/first-visit.php`, `assets/img/process/*`, `assets/img/logo-mark.webp`, `header.php`, `src/main.css`, `assets/js/main.js`, `src/3d/map.js`, `assets/js/3d/*`, built CSS |
 | 2026-12-02 | Speed: blur layers 30 → 5, wave still on phones / 30 fps on laptops / paused under First Visit, spine model 1.43 → 0.42 MB + no HDR + no GTAO, blog cards srcset, jQuery removed (thank-you redirect in main.js) | theme `assets/js/{wave,main}.js`, `src/3d/spine.js`, `assets/3d/*`, `inc/draft.php`, `functions.php`, home templates, `src/main.css`, built CSS/JS |
 | 2026-12-02 | Phone 3D antialiased at ≤2×, trust row leaves room for the spine (desktop), dark-mode spine lighting, soft ember shade under phase-card lines | theme `src/3d/{map,spine}.js`, `assets/js/3d/*`, `template-parts/home/hero.php`, `src/main.css`, built CSS |
+| 2026-12-02 | Quick Booking card: closed by default; on the homepage open at load, closes on first scroll, then opens on click | theme `assets/js/main.js`, `footer.php` |
