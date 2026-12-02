@@ -423,3 +423,16 @@ html [data-bento-card]:not([data-on]) .text-\[\#7A8499\] { color: #5B6478; }    
 /* Services menu sub-links (blocks/menu-services.php): darker than hh-muted for readability at 15.5px */
 .hh-menu-sub { color: #34405A; } .dark .hh-menu-sub { color: #C9D4E8; }
 .hh-menu-sub[aria-current="page"] { color: #0F52BA; font-weight: 600; } .dark .hh-menu-sub[aria-current="page"] { color: #9CC4FF; }
+
+/* Testimonials page: from 768px the arrows sit at the screen's left and right edges, half-way down, so they are
+   visible as soon as the page opens. They fade out once the reviews scroll out of view (main.js toggles .hh-q-off). */
+@media (min-width: 768px) {
+  .hh-qarrow { position: fixed; top: 50%; z-index: 35; width: 3.5rem; height: 3.5rem; translate: 0 -50%; transition: opacity .3s, background-color .2s, color .2s; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 14px 32px -14px rgba(11, 27, 58, .45); }
+  .hh-qarrow[data-dir="-1"] { left: max(20px, env(safe-area-inset-left, 0px)); }
+  .hh-qarrow[data-dir="1"] { right: max(20px, env(safe-area-inset-right, 0px)); }
+  .hh-q-off .hh-qarrow { opacity: 0; pointer-events: none; }
+}
+.dark .hh-qarrow { background: rgba(11, 18, 32, .9); color: #EAF1FF; border-color: rgba(255, 255, 255, .16); }
+
+/* Dark-mode dropdowns (desktop mega menus and the phone menu): nearly solid so the page behind doesn't show through */
+.dark .hh-menu { background: rgba(8, 13, 24, .99); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border-color: rgba(255, 255, 255, .1); }

@@ -481,3 +481,9 @@ if (postForm) {
   postForm.addEventListener('submit', (e) => { e.preventDefault(); run(); });
   if (box.value) run();
 }
+
+// Testimonials page: hide the screen-edge arrows (hh-qarrow, fixed from 768px) once the reviews are out of view.
+const quotes = document.getElementById('hh-quotes');
+if (quotes && document.querySelector('.hh-qarrow')) {
+  new IntersectionObserver(([e]) => document.body.classList.toggle('hh-q-off', !e.isIntersecting)).observe(quotes);
+}

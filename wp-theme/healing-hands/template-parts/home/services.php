@@ -22,7 +22,7 @@ $wave  = [ 0, 1, 0, 1, 2, 0, 1, 2 ];
 $ease  = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
 $fade  = "transition-[opacity,transform,color,background-color] duration-700 {$ease} motion-reduce:transition-none";
 
-$shell = 'group relative isolate flex flex-col overflow-hidden rounded-3xl p-7 sm:p-8 min-h-[260px] md:basis-0 md:min-w-0 grow data-[on]:grow-[2] '
+$shell = 'group relative isolate flex flex-col overflow-hidden rounded-3xl p-6 sm:p-7 min-h-[220px] md:basis-0 md:min-w-0 grow data-[on]:grow-[2] '
 	. "transition-[flex-grow,translate,border-color,box-shadow] duration-700 {$ease} hover:-translate-y-1 focus-visible:-translate-y-1 motion-reduce:transition-none "
 	. 'bg-white/92 border border-[#0B1B3A]/8 shadow-sm hover:border-[#7FB2FF]/60 '
 	. 'data-[on]:border-[#7FB2FF]/45 data-[on]:shadow-[0_26px_60px_-26px_rgba(15,82,186,0.6)] hh-spot';
@@ -33,7 +33,7 @@ $shell = 'group relative isolate flex flex-col overflow-hidden rounded-3xl p-7 s
 
 		<div data-bento class="flex flex-col gap-4">
 			<?php foreach ( [ [ 0, 1 ], [ 2, 3, 4 ], [ 5, 6, 7 ] ] as $r => $row ) : ?>
-				<div class="flex flex-col gap-4 md:flex-row <?php echo $r ? 'md:h-[340px]' : 'md:h-[380px]'; ?>">
+				<div class="flex flex-col gap-4 md:flex-row <?php echo $r ? 'md:h-[285px]' : 'md:h-[310px]'; ?>">
 					<?php foreach ( $row as $i ) : [ $title, $body, $href, $tag, $icon, $diagram ] = $services[ $i ]; $ortho = 0 === $i; ?>
 						<a href="<?php echo esc_url( home_url( $href ) ); ?>"<?php echo $ortho ? ' data-on' : ''; ?> data-bento-card class="hh-reveal <?php echo $shell; ?>" style="transition-delay:<?php echo $wave[ $i ] * 120; ?>ms">
 							<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(140deg,#1D57BE_0%,#1849A3_50%,#123A84_100%)] <?php echo $fade; ?> opacity-0 group-data-[on]:opacity-100"></span>
@@ -53,14 +53,14 @@ $shell = 'group relative isolate flex flex-col overflow-hidden rounded-3xl p-7 s
 								<?php echo esc_html( $tag ); ?>
 							</span>
 
-							<div class="relative mt-auto pt-10">
+							<div class="relative mt-auto pt-6">
 								<h3 class="overflow-hidden pb-[0.08em] font-serif text-[clamp(1.5rem,1.9vw,2rem)] leading-[1.1] tracking-[-0.01em] md:w-[13.5rem] <?php echo $fade; ?> text-[#0B1B3A] group-data-[on]:text-white">
 									<span class="block"><?php echo esc_html( $title ); ?></span>
 								</h3>
-								<p class="mt-3 text-[15.5px] leading-relaxed md:w-[25rem] md:max-w-none <?php echo $fade; ?> text-[#2F3A4E] md:opacity-0 md:duration-200 group-data-[on]:text-white/85 group-data-[on]:md:opacity-100 group-data-[on]:md:delay-200 group-data-[on]:md:duration-700"><?php echo esc_html( $body ); ?></p>
+								<p class="mt-2.5 text-[15.5px] leading-relaxed md:line-clamp-2 md:w-[25rem] md:max-w-none <?php echo $fade; ?> text-[#2F3A4E] md:opacity-0 md:duration-200 group-data-[on]:text-white/85 group-data-[on]:md:opacity-100 group-data-[on]:md:delay-200 group-data-[on]:md:duration-700"><?php echo esc_html( $body ); ?></p>
 							</div>
 
-							<div class="relative mt-6 flex items-center justify-end gap-3 font-mono text-[16px] font-semibold tracking-[0.06em] <?php echo $fade; ?> text-[#7A8499] group-data-[on]:text-white/75">
+							<div class="relative mt-4 flex items-center justify-end gap-3 font-mono text-[16px] font-semibold tracking-[0.06em] <?php echo $fade; ?> text-[#7A8499] group-data-[on]:text-white/75">
 								<span class="tabular-nums"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
 								<span aria-hidden="true" class="h-px bg-current opacity-35 transition-[width] duration-500 w-8 group-hover:w-12 group-data-[on]:w-12"></span>
 								<?php echo hh_lucide( 'arrow-up-right', 'w-5 h-5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' ); ?>

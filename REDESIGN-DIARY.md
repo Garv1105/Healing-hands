@@ -758,6 +758,14 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
 - **Removed:** the blue dot on the body figure on the Back Pain page. The figure faces front, so a lower-back dot sat on the belly. The caption "Lower back · lumbar spine" stays (`template-parts/page/symptom.php`).
 - **Services menu, REDESIGNED (owner chose option A; other menus unchanged):** three equal columns. Column 1 has the title, blurb, Prevention & Wellness, Home Care and "All services"; column 2 Pain & Musculoskeletal Care and Posture & Ergonomics; column 3 Rehabilitation and Sports & Performance. Group names go from 15 to 17px with an orange dot; sub-links from 13.5 to 15.5px, taller rows, darker text. File: `template-parts/blocks/menu-services.php`, with groups picked by label from `inc/nav.json`. Contrast passes in both themes.
 
+### 2 Dec 2026 (8): founder's card line, shorter service cards, testimonials arrows at the screen edges, review snippets, darker dropdowns (local + Vercel preview; live untouched)
+- **Team card, ADDED** a line for Dr Vinayak Jyoti (was blank): "Founder & Clinical Director. Leads the team at JP Nagar, Jayanagar & BTM". Facts from the Our Team page and `inc/clinicians.php` (role confirmed by the owner, 29 Nov). Edited directly in `inc/home.json`.
+- **Homepage services, CHANGED:** cards are shorter (rows 310/285px, were 380/340px). Padding is tighter, the gap above the title is smaller, and the open card's description is held to 2 lines (the full text is on each service page). No title is clipped.
+- **Testimonials page, CHANGED:**
+  - From 768px the arrows sit at the screen's left and right edges, half-way down (they fade out once the reviews scroll away). Visible at load at 1280 and 1440px. On phones they stay beside the review.
+  - "More from our patients" cards **ADDED** a 2-line quote and "Read full review →" (opens the full review). The quote was missing because the text was read before WordPress added paragraphs.
+- **Dark mode, CHANGED:** dropdown menus and the phone menu are nearly solid (99% opacity, was 95%).
+
 ## Part 3: Open decisions (need your answer)
 1. **Chiropractor Treatment description:** fix the copy-paste mistake? (Services FLAG)
 2. **© 2023:** keep it, or show the current year?
@@ -851,3 +859,4 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
 | 2026-12-02 | Ember orange highlight colour; BodyIQ in the menu; phone number out of header, into Quick Booking card; doctor-card rim light; blog search | theme `header.php`, `footer.php`, `archive.php`, `template-parts/home/{hero,bodyiq}.php`, `template-parts/page/bodyiq.php`, `assets/js/main.js`, `src/main.css` |
 | 2026-12-02 | Dark-mode heading descenders no longer cut; back-pain body dot removed | theme `src/main.css`, `template-parts/page/symptom.php` |
 | 2026-12-02 | Services dropdown: three columns, larger type, orange dots (option A) | theme `header.php`, `template-parts/blocks/menu-services.php`, `src/main.css` |
+| 2026-12-02 | Founder line on team card; shorter service cards; testimonials arrows at screen edges + 2-line review snippets; dark dropdowns 99% opaque | theme `inc/home.json`, `template-parts/home/services.php`, `template-parts/page/testimonial.php`, `assets/js/main.js`, `src/main.css` |

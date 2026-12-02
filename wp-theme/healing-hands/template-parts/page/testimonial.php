@@ -30,7 +30,7 @@ $arrow = 'grid h-10 w-10 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-ful
 			<?php echo hh_crumbs( null, false, true ); ?>
 			<?php echo hh_lucide( 'quote', 'mx-auto h-12 w-12 text-[#0F52BA]' ); ?>
 			<div class="relative mt-8 flex items-center gap-2 sm:gap-5">
-			<?php if ( count( $slides ) > 1 ) : ?><button type="button" data-slide="#hh-quotes" data-dir="-1" aria-label="Previous review" class="<?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-left', 'h-5 w-5' ); ?></button><?php endif; ?>
+			<?php if ( count( $slides ) > 1 ) : ?><button type="button" data-slide="#hh-quotes" data-dir="-1" aria-label="Previous review" class="md:!hidden <?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-left', 'h-5 w-5' ); ?></button><?php endif; ?>
 			<div id="hh-quotes" class="min-w-0 flex-1 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]" tabindex="0" aria-label="Patient reviews">
 				<?php foreach ( $slides as $k => $x ) : $tag = $k ? 'p' : 'h1'; // one H1: this page's own patient ?>
 					<div class="w-full shrink-0 snap-center px-1">
@@ -45,18 +45,22 @@ $arrow = 'grid h-10 w-10 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-ful
 					</div>
 				<?php endforeach; ?>
 			</div>
-			<?php if ( count( $slides ) > 1 ) : ?><button type="button" data-slide="#hh-quotes" data-dir="1" aria-label="Next review" class="<?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-right', 'h-5 w-5' ); ?></button><?php endif; ?>
+			<?php if ( count( $slides ) > 1 ) : ?><button type="button" data-slide="#hh-quotes" data-dir="1" aria-label="Next review" class="md:!hidden <?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-right', 'h-5 w-5' ); ?></button><?php endif; ?>
 			</div>
 			<?php if ( count( $slides ) > 1 ) : ?><p class="mt-6 text-[14px] font-semibold tabular-nums hh-muted" aria-live="polite" data-slide-count>1 / <?php echo count( $slides ); ?></p><?php endif; ?>
 		</div>
+		<?php if ( count( $slides ) > 1 ) : // from 768px: fixed at the screen's left/right edges (src/main.css .hh-qarrow) ?>
+			<button type="button" data-slide="#hh-quotes" data-dir="-1" aria-label="Previous review" class="hh-qarrow !hidden md:!grid <?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-left', 'h-6 w-6' ); ?></button>
+			<button type="button" data-slide="#hh-quotes" data-dir="1" aria-label="Next review" class="hh-qarrow !hidden md:!grid <?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-right', 'h-6 w-6' ); ?></button>
+		<?php endif; ?>
 	</section>
 	<?php if ( $more ) : ?>
 		<section class="hh-wrap pb-24">
 			<?php echo hh_section_head( 'More from our patients', 'Testimonials' ); ?>
 			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-				<?php foreach ( $more as $t ) : $tq = preg_match( '#<p>(.*?)</p>#s', $t->post_content, $mm ) ? wp_strip_all_tags( $mm[1] ) : get_the_title( $t ); ?>
+				<?php foreach ( $more as $t ) : $tq = $read( wpautop( $t->post_content ) )['quote']; // same reader as the slides (the content has no <p> until wpautop) ?>
 					<li><a href="<?php echo esc_url( get_permalink( $t ) ); ?>" class="hh-card hh-card-link flex h-full flex-col gap-4 p-6">
-						<span class="line-clamp-4 font-serif text-[18px] leading-snug hh-ink">“<?php echo esc_html( $tq ); ?>”</span>
+						<?php if ( $tq ) : ?><span class="line-clamp-2 font-serif text-[18px] leading-snug hh-ink">“<?php echo esc_html( $tq ); ?>”</span><span class="-mt-2 text-[13.5px] font-semibold text-[#0F52BA]">Read full review →</span><?php endif; ?>
 						<span class="mt-auto flex items-center gap-3 text-[14px] font-semibold hh-ink"><?php echo get_the_post_thumbnail( $t, 'thumbnail', [ 'class' => 'h-9 w-9 rounded-full object-cover', 'alt' => '' ] ); ?><?php echo esc_html( get_the_title( $t ) ); ?></span>
 						<span class="self-end"><?php echo hh_verified( get_the_title( $t ), 'Patient', (int) get_post_meta( $t->ID, 'star_rating', true ) ?: null ); ?></span>
 					</a></li>
