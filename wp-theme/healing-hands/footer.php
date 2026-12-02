@@ -63,7 +63,7 @@ $glass = 'bg-white/50 backdrop-blur-lg border border-white/60 shadow-sm';
 	</div>
 </footer>
 
-<?php // Support hub: phones start collapsed to the round button (main.js opens it on desktop). ?>
+<?php // Support hub: starts as the round button; main.js opens it on the homepage until the first scroll. ?>
 <button type="button" data-hub-open aria-label="Open Quick Booking &amp; Support Hub" class="<?php echo $glass; ?> fixed bottom-6 right-6 z-40 grid place-items-center w-14 h-14 rounded-full text-[#0F2A5C] hover:text-[#4F79B8] transition-colors cursor-pointer">
 	<?php echo hh_lucide( 'message-circle', 'w-5 h-5' ); ?>
 </button>

@@ -45,11 +45,18 @@ addEventListener("keydown", (e) => {
   setDrawer(false);
 });
 
-// Support hub (footer.php, from the draft SupportHub): open on desktop, a round button on phones.
+// Support hub (footer.php): closed by default (the round button). Owner's request (2 Dec 2026): on the homepage it opens
+// when the page loads at the top, closes by itself on the first scroll, and after that opens only when clicked.
 const hub = document.getElementById("support-hub");
 const hubBtn = document.querySelector("[data-hub-open]");
 const setHub = (on) => { hub.hidden = !on; hubBtn.hidden = on; };
-setHub(matchMedia("(min-width: 768px)").matches);
+const hubIntro = document.body.classList.contains("home") && scrollY < 80;
+setHub(hubIntro);
+if (hubIntro) {
+  const closeOnScroll = () => { if (scrollY > 80) { setHub(false); removeEventListener("scroll", closeOnScroll); } };
+  addEventListener("scroll", closeOnScroll, { passive: true });
+  hubBtn.addEventListener("click", () => removeEventListener("scroll", closeOnScroll), { once: true }); // opened by hand: stays open
+}
 hubBtn.addEventListener("click", () => setHub(true));
 document.querySelector("[data-hub-close]").addEventListener("click", () => setHub(false));
 
