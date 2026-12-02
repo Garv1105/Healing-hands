@@ -294,21 +294,36 @@
 
 /* ===== 2 Dec (4): count-up trust row, verified review badge, WhatsApp buttons, team cards in both themes ===== */
 /* Team box + cards (template-parts/home/team.php): own colours per theme so names stay readable; warm golden glow from the bottom centre on hover. */
-.hh-team-box { background: #EEF3FA; border-color: rgba(15, 42, 92, .1); }
-.dark .hh-team-box { background: #0E1626; border-color: rgba(255, 255, 255, .08); }
+/* Glass: soft colour orbs behind a frosted box and frosted cards. Plain CSS (works in the WP theme as is); browsers
+   without backdrop-filter get the solid colours from the @supports fallback below. */
+.hh-team-orbs span { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+.hh-team-orbs span:nth-child(1) { width: 420px; height: 420px; left: 4%; top: 8%; background: #9CC0F5; }
+.hh-team-orbs span:nth-child(2) { width: 360px; height: 360px; right: 6%; top: 30%; background: #F4D38A; opacity: .45; }
+.hh-team-orbs span:nth-child(3) { width: 380px; height: 380px; left: 38%; bottom: 2%; background: #B9D7F7; }
+.dark .hh-team-orbs span { opacity: .22; }
+.hh-team-box { background: rgba(238, 243, 250, .55); border-color: rgba(255, 255, 255, .7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 30px 80px -50px rgba(15, 42, 92, .45); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); }
+.dark .hh-team-box { background: rgba(14, 22, 38, .62); border-color: rgba(255, 255, 255, .1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 80px -50px rgba(0, 0, 0, .8); }
 .dark .hh-team-box #team-grid-title { color: #F3F6FC; }
-.hh-team-card { background: #fff; border-color: rgba(15, 42, 92, .12); box-shadow: 0 10px 30px -22px rgba(15, 42, 92, .35); }
+.hh-team-card { background: rgba(255, 255, 255, .62); border-color: rgba(255, 255, 255, .85); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 10px 30px -22px rgba(15, 42, 92, .35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .hh-team-name { color: #0B1B3A; }
 .hh-team-role { color: #26385A; } .hh-team-role span { color: #3F5275; }
-.dark .hh-team-card { background: #152036; border-color: rgba(255, 255, 255, .1); box-shadow: 0 10px 30px -22px rgba(0, 0, 0, .8); }
+.dark .hh-team-card { background: rgba(21, 32, 54, .55); border-color: rgba(255, 255, 255, .1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 10px 30px -22px rgba(0, 0, 0, .8); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hh-team-box { background: #EEF3FA; } .dark .hh-team-box { background: #0E1626; }
+  .hh-team-card { background: #fff; } .dark .hh-team-card { background: #152036; }
+}
 .dark .hh-team-name { color: #F3F6FC; }
 .dark .hh-team-role { color: #C9D4E8; } .dark .hh-team-role span { color: #A9B6CE; }
-.hh-team-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .45s ease;
-  background: radial-gradient(120% 75% at 50% 112%, rgba(246, 196, 83, .42) 0%, rgba(246, 196, 83, .16) 38%, transparent 70%); }
-.hh-team-card:hover, .hh-team-card:focus-within { border-color: rgba(214, 160, 46, .55); box-shadow: 0 22px 44px -24px rgba(180, 120, 20, .45), 0 0 0 1px rgba(232, 182, 70, .25); }
+/* Hover = a golden bulb at the bottom centre: brightest in the middle of the bottom edge, fading out sideways and
+   upwards, so only the lower part of the card is lit. No border or outline change. */
+.hh-team-card::after { content: ""; position: absolute; inset: auto 0 0 0; height: 70%; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+  background:
+    radial-gradient(22% 30% at 50% 100%, rgba(255, 214, 120, .75) 0%, rgba(255, 214, 120, 0) 100%),
+    radial-gradient(55% 85% at 50% 100%, rgba(246, 190, 70, .38) 0%, rgba(246, 190, 70, .12) 50%, rgba(246, 190, 70, 0) 100%); }
 .hh-team-card:hover::after, .hh-team-card:focus-within::after { opacity: 1; }
-.dark .hh-team-card::after { background: radial-gradient(120% 75% at 50% 112%, rgba(246, 196, 83, .34) 0%, rgba(246, 196, 83, .12) 40%, transparent 72%); }
-.dark .hh-team-card:hover, .dark .hh-team-card:focus-within { border-color: rgba(240, 192, 99, .5); box-shadow: 0 22px 50px -22px rgba(246, 196, 83, .35), 0 0 0 1px rgba(240, 192, 99, .22); }
+.dark .hh-team-card::after { background:
+    radial-gradient(22% 30% at 50% 100%, rgba(255, 210, 110, .55) 0%, rgba(255, 210, 110, 0) 100%),
+    radial-gradient(55% 85% at 50% 100%, rgba(246, 190, 70, .30) 0%, rgba(246, 190, 70, .09) 50%, rgba(246, 190, 70, 0) 100%); }
 .hh-team-card > div { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .hh-team-card::after { transition: none; } }
 
@@ -340,3 +355,38 @@
 .dark [data-testi-card] .hh-quote { color: #2F3A4E; }            /* light card: was 4.2:1, now ~8:1 */
 .hh-eyebrow.hh-toc-label { color: #55627A; }
 .dark .hh-eyebrow.hh-toc-label { color: #B9C3D6; }             /* dark card: was 3.1:1, now ~9:1 */
+
+/* Blog "On this page" list (hh_toc, inc/draft.php): its own colours per theme. In dark the highlighted/hovered item
+   was light-blue text on a pale chip (unreadable). */
+.hh-toc-link { color: #2F3A4E; }
+.hh-toc-link:hover, .hh-toc-link[aria-current="location"] { background: #E3ECFA; color: #0F52BA; }
+.dark .hh-toc-link { color: #C9D4E8; }
+.dark .hh-toc-link:hover, .dark .hh-toc-link[aria-current="location"] { background: rgba(127, 178, 255, .16); color: #EAF1FF; }
+
+/* Therapy pages' "All therapies" chip bar: in dark the glass panel stayed light under light chip text. */
+.dark .hh-subnav { background: rgba(9, 14, 26, .88); border-color: rgba(255, 255, 255, .1); }
+.dark .hh-subnav .hh-chip:not([aria-current]) { color: #DCE5F5; }
+.dark .hh-subnav .hh-chip:not([aria-current]):hover { background: rgba(127, 178, 255, .14) !important; }
+.hh-verified-center .hh-verified { margin-left: 0; align-items: center; text-align: center; }
+
+/* BodyIQ page diagrams (template-parts/page/bodyiq.php): SVG text and chips that follow the theme. */
+.hh-wheel-core { fill: #FBF9F5; } .dark .hh-wheel-core { fill: #0E1626; }
+.hh-wheel-t { fill: #0F2A5C; } .dark .hh-wheel-t { fill: #F3F6FC; }
+.hh-wheel-s { fill: #55627A; } .dark .hh-wheel-s { fill: #B9C3D6; }
+.hh-loop-ring { stroke: rgba(15, 42, 92, .25); } .dark .hh-loop-ring { stroke: rgba(255, 255, 255, .2); }
+.hh-biq-test { background: #EEF3FA; color: #26385A; } .dark .hh-biq-test { background: rgba(127, 178, 255, .12); color: #DCE5F5; }
+.hh-soon { color: #8F6406; } .dark .hh-soon { color: #F0C063; }
+
+/* Homepage contrast fixes from the 2 Dec all-text check (computed colours; text on photos/sapphire layers excluded). */
+html [data-region-btn][aria-selected="true"] { color: #FBF9F5; }                       /* body-map chip: was dark on blue, 2.5:1 */
+html .text-\[\#5E7F6C\] { color: #456352; }                                 /* "Hands-on treatment" labels: 4.2 → 6.5 */
+html:not(.dark) .text-\[\#4F79B8\] { color: #3D649F; }                                 /* "Choose your clinic": 4.2 → 5.9 */
+html [data-bento-card]:not([data-on]) .text-\[\#7A8499\] { color: #5B6478; }           /* service numbers: 3.2–3.7 → 5+ */
+.dark .text-\[\#1E4E9C\] { color: #9CC4FF; }                                           /* FAQ eyebrow, numbers, "Question 01 / 12": 2.1–2.5 → 8+ */
+.dark [class*="bg-white/80"] .text-\[\#55627A\] { color: #3A4558; }                    /* booking card small print: 3.9 → 6.5 */
+/* testimonial cards stay light in dark mode, so their badge keeps the light colours */
+.dark [data-testi-card] .hh-verified__tag { background: #E5F4EC; color: #14673C; }
+.dark [data-testi-card] .hh-verified__tag .seal { fill: #1E8A4C; }
+.dark [data-testi-card] .hh-verified__stars svg { fill: #D9DEE7; }
+.dark [data-testi-card] .hh-verified__stars svg.on { fill: #E7A51E; }
+.dark [data-testi-card] .hh-verified__stars b { color: #5A4300; }

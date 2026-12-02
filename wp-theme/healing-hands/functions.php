@@ -28,7 +28,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'hh-main', "$uri/assets/js/main.js", [], filemtime( "$dir/assets/js/main.js" ), [ 'strategy' => 'defer', 'in_footer' => true ] );
 	// The CF7 form (and its redirect plugin, which pulls in jQuery) appears only on the homepage, the booking page and
 	// pages whose content embeds a form: everywhere else its CSS and JS are dropped (they blocked the first paint).
-	$has_form = is_front_page() || 'book' === hh_page_type() || ( is_singular() && has_shortcode( (string) get_post_field( 'post_content' ), 'contact-form-7' ) );
+	$has_form = is_front_page() || in_array( hh_page_type(), [ 'book', 'bodyiq' ], true ) || ( is_singular() && has_shortcode( (string) get_post_field( 'post_content' ), 'contact-form-7' ) );
 	// Their stylesheets are never needed: the theme styles the form and its states (.hh-form in src/main.css).
 	foreach ( [ 'contact-form-7', 'wpcf7-redirect-script-frontend' ] as $h ) wp_dequeue_style( $h );
 	if ( ! $has_form ) {

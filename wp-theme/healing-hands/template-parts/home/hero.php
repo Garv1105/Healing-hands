@@ -25,7 +25,7 @@ $proof = array_merge(
 
 	<div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-			<div class="lg:col-span-6 space-y-6 sm:space-y-7">
+			<div class="lg:col-span-7 space-y-6 sm:space-y-7">
 				<div class="flex flex-wrap items-center gap-2 text-[13px] font-medium tracking-[0.02em] text-[#55627A]">
 					<span class="text-[#0F2A5C] font-semibold">Bengaluru</span>
 					<span aria-hidden="true">·</span>
@@ -70,14 +70,14 @@ $proof = array_merge(
 				</div>
 			</div>
 
-			<div class="lg:col-span-6 relative pt-2 lg:pt-4 pb-6 lg:pb-8">
+			<div class="lg:col-span-5 relative pt-2 lg:pt-4 pb-6 lg:pb-8">
 				<div data-deck class="hh-deck" role="group" aria-label="Photos of our clinics">
 					<?php foreach ( $deck as $i => [ $file, $branch, $alt ] ) : $p = hh_deck_src( $file ); ?>
 						<figure data-deck-card data-pos="<?php echo $i < 3 ? $i : ( count( $deck ) - 1 === $i ? 'out' : 3 ); ?>">
 							<?php if ( $i < 3 ) : ?>
-								<img src="<?php echo esc_url( $p['src'] ); ?>"<?php echo $p['srcset'] ? ' srcset="' . esc_attr( $p['srcset'] ) . '"' : ''; ?> sizes="(min-width: 1024px) 44vw, 100vw" alt="<?php echo esc_attr( $alt ); ?>" width="1600" height="1200" <?php echo $i ? 'loading="lazy"' : 'fetchpriority="high"'; ?> decoding="async">
+								<img src="<?php echo esc_url( $p['src'] ); ?>"<?php echo $p['srcset'] ? ' srcset="' . esc_attr( $p['srcset'] ) . '"' : ''; ?> sizes="(min-width: 1024px) 38vw, 100vw" alt="<?php echo esc_attr( $alt ); ?>" width="1600" height="1200" <?php echo $i ? 'loading="lazy"' : 'fetchpriority="high"'; ?> decoding="async">
 							<?php else : ?>
-								<img data-src="<?php echo esc_url( $p['src'] ); ?>" data-srcset="<?php echo esc_attr( $p['srcset'] ); ?>" sizes="(min-width: 1024px) 44vw, 100vw" alt="<?php echo esc_attr( $alt ); ?>" width="1600" height="1200" decoding="async">
+								<img data-src="<?php echo esc_url( $p['src'] ); ?>" data-srcset="<?php echo esc_attr( $p['srcset'] ); ?>" sizes="(min-width: 1024px) 38vw, 100vw" alt="<?php echo esc_attr( $alt ); ?>" width="1600" height="1200" decoding="async">
 							<?php endif; ?>
 							<figcaption class="absolute bottom-4 left-4 glass-image-overlay rounded-full px-4 py-2 text-[13px] font-semibold text-[#0E1A2B]"><?php echo esc_html( $branch ); ?></figcaption>
 						</figure>

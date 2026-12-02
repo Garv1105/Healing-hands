@@ -106,3 +106,17 @@ function hh_wa_icon( string $class = 'h-5 w-5' ): string {
 function hh_wa_url( string $text = '' ): string {
 	return 'https://wa.me/' . HH_WHATSAPP . ( $text ? '?text=' . rawurlencode( $text ) : '' );
 }
+
+/** Every Google review used on the site (inc/related.json), once each, in a stable order. */
+function hh_google_reviews(): array {
+	$seen = [];
+	foreach ( json_decode( (string) file_get_contents( __DIR__ . '/related.json' ), true ) ?: [] as $page ) {
+		foreach ( $page['reviews'] ?? [] as $r ) {
+			if ( 'Google review' === ( $r['source'] ?? '' ) ) {
+				$seen[ $r['name'] ] ??= $r; // one card per reviewer
+			}
+		}
+	}
+	ksort( $seen, SORT_NATURAL | SORT_FLAG_CASE );
+	return array_values( $seen );
+}

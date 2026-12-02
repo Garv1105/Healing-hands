@@ -13,7 +13,7 @@ $all = get_pages( [ 'parent' => get_post()->post_parent, 'sort_column' => 'menu_
 	] ); ?>
 	<nav aria-label="All therapies" class="sticky top-[74px] z-30 mb-14">
 		<div class="hh-wrap">
-			<ul class="glass-floating-panel flex gap-2 overflow-x-auto rounded-full p-1.5 [scrollbar-width:none]">
+			<ul class="hh-subnav glass-floating-panel flex gap-2 overflow-x-auto rounded-full p-1.5 [scrollbar-width:none]">
 				<?php foreach ( $all as $t ) : $cur = get_the_ID() === $t->ID; ?>
 					<li class="shrink-0"><a href="<?php echo esc_url( get_permalink( $t ) ); ?>"<?php echo $cur ? ' aria-current="page"' : ''; ?> class="hh-chip !min-h-10 whitespace-nowrap !border-transparent !bg-transparent aria-[current=page]:!bg-[#0F52BA] aria-[current=page]:!text-white"><?php echo esc_html( get_the_title( $t ) ); ?></a></li>
 				<?php endforeach; ?>

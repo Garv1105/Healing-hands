@@ -120,7 +120,7 @@ function hh_toc( $html ) {
 	}
 	$nav = '<nav aria-label="On this page" data-toc class="hh-card p-6"><p class="hh-eyebrow hh-toc-label mb-3">On this page</p><ol class="space-y-0.5">';
 	foreach ( $toc as $i => [ $id, $t ] ) {
-		$nav .= sprintf( '<li><a href="#%s" class="flex gap-3 rounded-xl px-3 py-2 text-[14.5px] transition-colors text-[#2F3A4E] hover:bg-[#E3ECFA] hover:text-[#0F52BA] aria-[current=location]:bg-[#E3ECFA] aria-[current=location]:text-[#0F52BA]"><span class="font-mono text-[11.5px] opacity-60 pt-0.5">%02d</span>%s</a></li>', esc_attr( $id ), $i + 1, esc_html( $t ) );
+		$nav .= sprintf( '<li><a href="#%s" class="hh-toc-link flex gap-3 rounded-xl px-3 py-2 text-[14.5px] transition-colors"><span class="font-mono text-[11.5px] opacity-60 pt-0.5">%02d</span>%s</a></li>', esc_attr( $id ), $i + 1, esc_html( $t ) );
 	}
 	return [ $html, $nav . '</ol></nav>' ];
 }

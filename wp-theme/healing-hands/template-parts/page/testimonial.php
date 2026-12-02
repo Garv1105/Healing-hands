@@ -17,34 +17,37 @@ foreach ( get_posts( [ 'post_type' => get_post_type(), 'numberposts' => -1, 'exc
 		$slides[] = [ 'post' => $t ] + $x;
 	}
 }
+// then the verified 5★ Google reviews already on the site (inc/related.json), each once; never invented or edited
+foreach ( hh_google_reviews() as $g ) {
+	$slides[] = [ 'post' => null, 'quote' => $g['quote'], 'treat' => $g['about'] ?? '', 'stars' => HH_REVIEW_STARS[ $g['name'] ] ?? 0, 'name' => $g['name'], 'branch' => hh_branch_name( $g['branch'] ?? null ) ];
+}
 $more  = get_posts( [ 'post_type' => get_post_type(), 'numberposts' => 8, 'exclude' => [ get_the_ID() ] ] );
-$arrow = 'grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[#0F2A5C]/20 bg-white text-[#0F2A5C] shadow-sm transition-colors hover:bg-[#0F52BA] hover:text-white cursor-pointer';
+$arrow = 'grid h-10 w-10 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-full border border-[#0F2A5C]/20 bg-white text-[#0F2A5C] shadow-sm transition-colors hover:bg-[#0F52BA] hover:text-white cursor-pointer';
 ?>
 <main id="main">
 	<section class="hh-wrap pt-14 pb-20 text-center lg:pt-20">
 		<div class="hh-enter mx-auto max-w-[980px]">
 			<?php echo hh_crumbs( null, false, true ); ?>
 			<?php echo hh_lucide( 'quote', 'mx-auto h-12 w-12 text-[#0F52BA]' ); ?>
-			<div id="hh-quotes" class="mt-8 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]" tabindex="0" aria-label="Patient testimonials">
+			<div class="relative mt-8 flex items-center gap-2 sm:gap-5">
+			<?php if ( count( $slides ) > 1 ) : ?><button type="button" data-slide="#hh-quotes" data-dir="-1" aria-label="Previous review" class="<?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-left', 'h-5 w-5' ); ?></button><?php endif; ?>
+			<div id="hh-quotes" class="min-w-0 flex-1 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]" tabindex="0" aria-label="Patient reviews">
 				<?php foreach ( $slides as $k => $x ) : $tag = $k ? 'p' : 'h1'; // one H1: this page's own patient ?>
 					<div class="w-full shrink-0 snap-center px-1">
 						<blockquote class="hh-quote text-[clamp(1.25rem,2.4vw,2rem)] leading-[1.55] hh-ink"><?php echo esc_html( $x['quote'] ); ?></blockquote>
 						<div class="mt-10 flex flex-col items-center gap-4">
-							<?php echo get_the_post_thumbnail( $x['post'], 'thumbnail', [ 'class' => 'h-20 w-20 rounded-full object-cover ring-4 ring-white', 'alt' => '', 'loading' => $k ? 'lazy' : 'eager' ] ); ?>
-							<<?php echo $tag; ?> class="font-serif text-[26px] hh-ink"><?php echo esc_html( $k ? get_the_title( $x['post'] ) : hh_h1() ); ?></<?php echo $tag; ?>>
-							<?php if ( $x['treat'] ) : ?><p class="hh-eyebrow"><?php echo esc_html( $x['treat'] ); ?></p><?php endif; ?>
-							<?php echo hh_verified( get_the_title( $x['post'] ), 'Patient', $x['stars'] ?: null ); ?>
+							<?php if ( $x['post'] ) : echo get_the_post_thumbnail( $x['post'], 'thumbnail', [ 'class' => 'h-20 w-20 rounded-full object-cover ring-4 ring-white', 'alt' => '', 'loading' => $k ? 'lazy' : 'eager' ] );
+							else : ?><span class="grid h-20 w-20 place-items-center rounded-full bg-[#E3ECFA] font-serif text-[28px] text-[#0F52BA] ring-4 ring-white" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( $x['name'], 0, 1 ) ) ); ?></span><?php endif; ?>
+							<<?php echo $tag; ?> class="font-serif text-[26px] hh-ink"><?php echo esc_html( $x['post'] ? ( $k ? get_the_title( $x['post'] ) : hh_h1() ) : $x['name'] ); ?></<?php echo $tag; ?>>
+							<?php if ( $x['treat'] || ! empty( $x['branch'] ) ) : ?><p class="hh-eyebrow"><?php echo esc_html( implode( ' · ', array_filter( [ $x['treat'], $x['branch'] ?? '' ] ) ) ); ?></p><?php endif; ?>
+							<div class="hh-verified-center"><?php echo hh_verified( $x['post'] ? get_the_title( $x['post'] ) : $x['name'], $x['post'] ? 'Patient' : 'Google review', $x['stars'] ?: null ); ?></div>
 						</div>
 					</div>
 				<?php endforeach; ?>
 			</div>
-			<?php if ( count( $slides ) > 1 ) : ?>
-				<div class="mt-8 flex items-center justify-center gap-4">
-					<button type="button" data-slide="#hh-quotes" data-dir="-1" aria-label="Previous testimonial" class="<?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-left', 'h-5 w-5' ); ?></button>
-					<p class="min-w-[4.5rem] text-[14px] font-semibold tabular-nums hh-muted" aria-live="polite" data-slide-count>1 / <?php echo count( $slides ); ?></p>
-					<button type="button" data-slide="#hh-quotes" data-dir="1" aria-label="Next testimonial" class="<?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-right', 'h-5 w-5' ); ?></button>
-				</div>
-			<?php endif; ?>
+			<?php if ( count( $slides ) > 1 ) : ?><button type="button" data-slide="#hh-quotes" data-dir="1" aria-label="Next review" class="<?php echo $arrow; ?>"><?php echo hh_lucide( 'chevron-right', 'h-5 w-5' ); ?></button><?php endif; ?>
+			</div>
+			<?php if ( count( $slides ) > 1 ) : ?><p class="mt-6 text-[14px] font-semibold tabular-nums hh-muted" aria-live="polite" data-slide-count>1 / <?php echo count( $slides ); ?></p><?php endif; ?>
 		</div>
 	</section>
 	<?php if ( $more ) : ?>

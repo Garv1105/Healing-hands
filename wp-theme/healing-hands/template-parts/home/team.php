@@ -34,7 +34,8 @@ $meta = [
 $testis = $d['testimonials'];
 ?>
 <section id="specialists" class="scroll-mt-28">
-	<div class="px-4 py-16 sm:px-8 sm:py-24">
+	<div class="relative isolate px-4 py-16 sm:px-8 sm:py-24">
+		<div aria-hidden="true" class="hh-team-orbs pointer-events-none absolute inset-0 -z-10 overflow-hidden"><span></span><span></span><span></span></div>
 		<div class="mx-auto max-w-[1240px] rounded-[28px] border px-5 py-14 sm:px-8 sm:py-20 lg:px-12 hh-team-box">
 			<h2 id="team-grid-title" class="mb-14 text-center font-serif text-[clamp(2.4rem,4.4vw,3.6rem)] font-normal tracking-[-0.01em] text-[#0B1B3A]">The physiotherapists you’ll see</h2>
 

@@ -21,7 +21,7 @@ function hh_type_of_path( string $path, bool $is_post = false ): string {
 	$sections = [ 'services' => 'service', 'therapies' => 'therapy', 'symptoms' => 'symptom', 'bangalore' => 'branch' ];
 	if ( isset( $sections[ $a ] ) ) return $b ? $sections[ $a ] : 'hub';
 	if ( 'contact-us' === $a ) return $b ? 'branch' : 'contact';
-	$fixed = [ 'testimonial' => 'testimonial', 'about-us' => 'about', 'our-team' => 'team', 'book-appointment' => 'book', 'faq-page' => 'faq', 'careers' => 'careers' ];
+	$fixed = [ 'testimonial' => 'testimonial', 'about-us' => 'about', 'our-team' => 'team', 'book-appointment' => 'book', 'faq-page' => 'faq', 'careers' => 'careers', 'bodyiq' => 'bodyiq' ];
 	if ( isset( $fixed[ $a ] ) ) return $fixed[ $a ];
 	if ( in_array( $a, HH_LANDING, true ) ) return 'landing';
 	return $is_post ? 'post' : 'page';

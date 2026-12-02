@@ -269,7 +269,7 @@ function hh_bodyiq(): array {
 /** Homepage FAQ additions (2 Dec 2026), merged into home.json's list by template-parts/home/faq.php: [ position, q, a ]. */
 const HH_FAQ_EXTRA = [
 	[ 1, 'Do I need to be in pain to see a physiotherapist?', 'No. Many people come to us to improve their posture, ease stiffness from long desk days, prepare for a sport or stay strong and steady as they get older. We check how you move, find the weak links and give you a plan to stay ahead of problems.' ],
-	[ 99, 'What is BodyIQ and when can I book it?', 'BodyIQ is a full movement check-up we are launching soon: posture, mobility, movement, strength, fitness and balance, with a clear result and a plan. It can’t be booked yet. [Join the waitlist](/#bodyiq-waitlist) and we’ll tell you first when it opens.' ],
+	[ 99, 'What is BodyIQ and when can I book it?', 'BodyIQ is a full movement check-up we are launching soon: posture, mobility, movement, strength, fitness and balance, with a clear result and a plan. It can’t be booked yet. [Join the waitlist](/bodyiq/#waitlist) and we’ll tell you first when it opens.' ],
 ];
 
 /**
@@ -282,3 +282,55 @@ const HH_REVIEW_STARS = [
 	'Ravindra Raghuwanshi' => 5, 'Robert Redford' => 5, 'sadiq SA' => 5, 'Sindhu Das' => 5,
 	'Jyoti Bhaskar' => 5, 'Jyoti' => 5, 'Latha Ganesh' => 5, 'Latha' => 5, 'Mrs Ramya' => 5, 'Shueb Adnan' => 5, 'Sheub Adnan' => 5, 'Vivek Kumar' => 5,
 ];
+
+/**
+ * BodyIQ page (/bodyiq/, template-parts/page/bodyiq.php), 2 Dec 2026. Everything below describes what the clinic's
+ * BodyIQ assessor app does (its areas, tests, purposes, home starters, safety rules and planned versions), in plain
+ * words. Lines new since Dr. Vinayak Jyoti's check are listed in the diary for his review.
+ */
+function hh_bodyiq_page(): array {
+	return [
+		'areas'   => [
+			[ 'Posture', 'How you stand', '#3D649F', [ 'Head and shoulders', 'Upper and lower back', 'Pelvis, knees and feet' ], 'An observation, not a verdict. It shows where load may be building, and on its own it counts for very little.' ],
+			[ 'Mobility', 'How freely your joints move', '#2F6BD1', [ 'Neck turn', 'Overhead reach', 'Upper-back turn', 'Hip rotation', 'Ankle bend (knee to wall)' ], 'Measured on both sides. A stiff joint makes its neighbours work harder, which is often where pain starts.' ],
+			[ 'Movement', 'How you squat, bend, step and push', '#0F52BA', [ 'Squat', 'Bending from the hips', 'Single-leg control', 'Push-up', 'Landing (athletes)' ], 'Each movement is marked good, faulty or painful. It shows whether you bend from the hips or the lower back, the movement behind most lifting strains.' ],
+			[ 'Strength', 'How strong your muscles are', '#177A40', [ 'Grip strength', 'Five sit-to-stands', 'Push-ups', 'Single-leg heel raises', 'Side plank', 'Deep neck muscles' ], 'Grip strength reflects whole-body strength and is one of the best simple markers of healthy ageing.' ],
+			[ 'Fitness', 'How well your heart and lungs cope', '#8F6406', [ '3-minute step test', '2-minute step in place (60+)' ], 'Aerobic fitness is one of the strongest markers of long-term health that you can change. We measure it by how fast your heart settles after a set effort.' ],
+			[ 'Balance', 'How steady you are', '#B83A26', [ 'One-leg stand, each side', 'Heel-to-toe stand', 'Reach and walking, when needed' ], 'Balance fades quietly with age. It is what keeps you steady on stairs, uneven roads and getting out of a car.' ],
+		],
+		'habits'  => [ 'Your daily habits', 'Steps, protein, sleep and stress (a short, validated stress check). These decide how well your body recovers and how it holds up over the years.' ],
+		'safety'  => [ 'Safety first', 'Blood pressure, resting heart rate, waist and height are checked before any fitness test. If blood pressure is 160/100 or higher, or your resting heart rate is above 100, the step test waits for another day. If anything needs a doctor, we stop and refer you.' ],
+		'chain'   => [
+			[ 'Stiff ankles', 'Knees and lower back', 'They absorb the load on stairs, squats and runs.' ],
+			[ 'Stiff hips', 'Knees and lower back', 'They take the twist when the hip can’t rotate.' ],
+			[ 'Stiff upper back', 'Neck and lower back', 'They twist instead when the upper back doesn’t turn.' ],
+			[ 'Weak deep neck muscles', 'Neck and shoulders', 'They tire early on long screen days.' ],
+			[ 'Weak calves', 'Achilles, ankles and knees', 'They get overloaded in walking, stairs and running.' ],
+		],
+		'starters' => [
+			[ 'A stiff neck from screen work', 'Chin tucks and slow neck turns' ],
+			[ 'Weak shoulder-blade control', 'Wall slides' ],
+			[ 'Stiff ankles', 'Knee-to-wall rocks' ],
+			[ 'Weak hip and trunk control', 'Glute bridges' ],
+			[ 'Wobbly balance', 'One-leg stand at the kitchen counter' ],
+			[ 'Long hours of sitting', 'Every 30–45 minutes, stand up, roll your shoulders and walk for a minute or two' ],
+			[ 'Low fitness', 'An easy daily walk: 10 minutes a day, adding 2 minutes every few days' ],
+		],
+		'takeaway' => [ 'One colour for your overall result', 'A colour for each of the six areas', 'Your top findings, in plain words', 'A short home exercise for each finding', 'Your next step and your re-test date' ],
+		'versions' => [
+			[ 'Core', 'For most adults. All six areas.' ],
+			[ 'Athlete', 'Adds landing and single-leg tests for people who run, jump or play.' ],
+			[ 'Active 55+', 'A gentler fitness test and more balance checks.' ],
+			[ 'Women', 'Shaped around women’s health and life stages.' ],
+			[ 'Workplace', 'A short screening at workplace health camps.' ],
+		],
+		'faq'     => [
+			[ 'Do I need to be in pain to have a BodyIQ check?', 'No. BodyIQ is built for people who feel fine and want to stay that way, as well as people who want to know why something keeps coming back.' ],
+			[ 'Is BodyIQ a medical diagnosis?', 'No. It is a movement check-up by a physiotherapist. If something needs a doctor, such as very high blood pressure, we stop the check and refer you.' ],
+			[ 'How is it different from a regular physiotherapy visit?', 'A regular visit focuses on a problem you already have. BodyIQ looks at your whole body, often before anything hurts, to find what is likely to cause trouble later.' ],
+			[ 'What should I wear?', 'Comfortable clothes you can squat, bend and stretch in.' ],
+			[ 'How often should I re-test?', 'It depends on your result: after 3 months if you are moving well, after your 6–8 week programme if you are compensating, or after 6 weeks of treatment if treatment comes first.' ],
+			[ 'When can I book, and what will it cost?', 'BodyIQ is not open for booking yet. Dates and prices will be announced at launch. Join the waitlist and we’ll tell you first.' ],
+		],
+	];
+}
