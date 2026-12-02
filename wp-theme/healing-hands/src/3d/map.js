@@ -114,16 +114,17 @@ const UI = {
   hint: 'pointer-events-none absolute bottom-4 left-4 max-w-[50%] text-[11px] leading-snug text-[#55627A]',
 };
 
-// lite (phones, loaded on tap from main.js): no antialias, pixel ratio ≤1.5, no auto-spin (draws only while touched),
+// lite (phones, loaded on tap from main.js): full antialias and pixel ratio ≤2 for crisp edges (owner, 2 Dec: ≤1.5 without
+// antialias looked blurry), but no auto-spin (draws only while touched),
 // ≤30 fps, skeleton fetched only when a region is opened, and vertical drags keep scrolling the page.
 export default async function mount(slot, conditions, startId, { lite = false } = {}) {
   const root = slot.closest('[data-sx]');
   const poster = slot.previousElementSibling;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: lite ? 'low-power' : 'default' });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 2 : 1.75));
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', '3D body map of conditions treated. Use the region and condition buttons for keyboard access.');
   canvas.className = 'block h-full w-full';

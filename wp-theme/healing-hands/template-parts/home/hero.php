@@ -87,7 +87,7 @@ $proof = array_merge(
 			</div>
 		</div>
 
-		<div class="hh-reveal mt-12 sm:mt-16 pt-8 border-t border-[#E5E1D8] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+		<div data-proof class="hh-reveal mt-12 sm:mt-16 pt-8 border-t border-[#E5E1D8] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
 			<?php foreach ( $proof as $value => $label ) : ?>
 				<div class="space-y-1">
 					<p class="font-serif text-[28px] sm:text-[32px] leading-tight text-[#0F2A5C] tabular-nums"><?php

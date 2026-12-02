@@ -82,7 +82,8 @@ export default async function mount(hero) {
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   camera.position.set(0, 0, 6);
 
-  scene.add(new THREE.HemisphereLight('#FFFFFF', '#1B3B2B', 0.5));
+  const hemi = new THREE.HemisphereLight('#FFFFFF', '#1B3B2B', 0.5);
+  scene.add(hemi);
   const spot = new THREE.SpotLight('#FFF6E8', 1.4, 0, 0.32, 1, 0);
   scene.add(spot, spot.target);
   const key = new THREE.DirectionalLight('#FFF8EE', 1.7);
@@ -120,6 +121,24 @@ export default async function mount(hero) {
     m.castShadow = m.receiveShadow = true;
   });
   gltf.scene.position.y = -SPINE_HEIGHT / 2;
+
+  // Dark theme (2 Dec 2026): the light-theme lighting blew the bone out to flat white on the dark page. Dark mode lowers
+  // the exposure and reflections, adds a cool back light that traces the vertebrae edges, and turns the rim pale blue.
+  // Same model and passes, so no extra cost; follows the theme toggle live.
+  const applyTheme = () => {
+    const dark = document.documentElement.classList.contains('dark');
+    renderer.toneMappingExposure = dark ? 0.8 : 1;
+    scene.environmentIntensity = dark ? 0.55 : 0.9;
+    hemi.intensity = dark ? 0.32 : 0.5;
+    hemi.groundColor.set(dark ? '#0B1220' : '#1B3B2B');
+    key.intensity = dark ? 1.45 : 1.7;
+    fill.color.set(dark ? '#8DB8FF' : '#E8EFEA');
+    fill.intensity = dark ? 1.1 : 0.4;
+    focus.uRimColor.value.set(dark ? '#B8D4FF' : '#FFE9C9');
+    focus.uRim.value = dark ? 0.75 : 0.55;
+    kick();
+  };
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   const group = new THREE.Group();
   group.add(gltf.scene);
   scene.add(group);
@@ -177,5 +196,6 @@ export default async function mount(hero) {
   addEventListener('resize', measure);
   addEventListener('scroll', kick, { passive: true });
   measure();
+  applyTheme();
   requestAnimationFrame(() => wrap.classList.remove('opacity-0'));
 }

@@ -101,7 +101,9 @@ Read this first when continuing. It records everything done so far and everythin
 - New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
 - Pushed to the local WordPress copy on 30 Nov (round below). Next: the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
 
-## 2 Dec (12) (latest): speed round (blur 30 → 5, wave calmer, spine 0.42 MB without HDR/GTAO, card srcset, no jQuery; launch item 24). Still open: better originals for the low-res photos listed in the diary. Committed + on the preview.
+## 2 Dec (13) (latest): phone 3D sharper, trust row gap for the spine, dark-mode spine lighting, phase-card shade. Committed + on the preview.
+
+## 2 Dec (12): speed round (blur 30 → 5, wave calmer, spine 0.42 MB without HDR/GTAO, card srcset, no jQuery; launch item 24). Still open: better originals for the low-res photos listed in the diary. Committed + on the preview.
 
 ## 2 Dec (11): First Visit photos replaced (Unsplash License, logos removed), header logo = hands mark + text, phone 3D map on tap (lite mode). Speed/photo plan recommended, waiting for the owner's go-ahead (see diary). Committed + on the preview.
 
