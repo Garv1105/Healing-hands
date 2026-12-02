@@ -766,6 +766,14 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
   - "More from our patients" cards **ADDED** a 2-line quote and "Read full review →" (opens the full review). The quote was missing because the text was read before WordPress added paragraphs.
 - **Dark mode, CHANGED:** dropdown menus and the phone menu are nearly solid (99% opacity, was 95%).
 
+### 2 Dec 2026 (9): end-to-end test and smoke test (local + Vercel preview; live untouched)
+- **Unit tests:** 36/36 pass. Three homepage tests were out of date and are **updated** to match what was already approved: the current hero H1, 12 FAQs (10 plus the 2 BodyIQ/prevention extras) and the trust figures verified on 1 Dec (4.9★, 1,000+, 12,000+). The test now also fails if an old unverified figure (980+, 1,400, 15,200, NABH) comes back.
+- **Browser smoke test:** 25 page types (home, BodyIQ, services, therapies, symptoms, the 3 clinics, blog, a post, a category, a testimonial, contact, booking, about, team, FAQ, home care, careers, privacy, thank-you, 404) on desktop 1280px and phone 390px, light and dark. No JS errors, no failed requests, no broken images, no sideways scroll, one H1 each, and the dark/light choice holds on every page. Interactions pass: theme toggle, hero chips, count-up ending on the real figures, FAQ tabs, body map, the CF7 forms on home, /bodyiq/ (#waitlist) and booking, testimonial arrows, blog search, the JP Nagar map pin (CID), phone menu, WhatsApp and call links.
+- **Fixed:** with a mouse, hovering a top menu opened it and the click that usually follows closed it again (it looked like it flashed shut). A mouse click now keeps it open; Escape, clicking outside or moving away still close it, and keyboard Enter still toggles (`assets/js/main.js`).
+- **Link check on the preview:** 432/437 pages and 584 internal links/assets OK; the 5 failures are the known pagination pages that exist on live only.
+- **SEO crawl of the local copy (`scripts/check-local.mjs`):** 393/437 match. Nothing new from the redesign. The rest are differences between the 1 Nov backup and live, which clear at launch because the live database stays: live has more posts (so "Page 2 of 8" vs "of 7" on archives, and the last archive page 404s locally); 5 noindex ad landing pages made on live after the backup (e.g. `/knee-pain-physiotherapy-bangalore/`); and the quarantine-post redirect that was disabled on live on 28 Nov is still on in the local database.
+- **Checked, no change:** Contact Us has no form. The original page had none either.
+
 ## Part 3: Open decisions (need your answer)
 1. **Chiropractor Treatment description:** fix the copy-paste mistake? (Services FLAG)
 2. **© 2023:** keep it, or show the current year?
@@ -860,3 +868,4 @@ Owner's brief: make the first impression welcoming to people who aren't in pain 
 | 2026-12-02 | Dark-mode heading descenders no longer cut; back-pain body dot removed | theme `src/main.css`, `template-parts/page/symptom.php` |
 | 2026-12-02 | Services dropdown: three columns, larger type, orange dots (option A) | theme `header.php`, `template-parts/blocks/menu-services.php`, `src/main.css` |
 | 2026-12-02 | Founder line on team card; shorter service cards; testimonials arrows at screen edges + 2-line review snippets; dark dropdowns 99% opaque | theme `inc/home.json`, `template-parts/home/services.php`, `template-parts/page/testimonial.php`, `assets/js/main.js`, `src/main.css` |
+| 2026-12-02 | End-to-end + smoke test: 36/36 unit tests (3 out-of-date homepage tests updated), 25 page types × desktop/phone × light/dark clean; fixed top menu closing on the click after a hover | `scripts/tests/home.test.mjs`, theme `assets/js/main.js` |

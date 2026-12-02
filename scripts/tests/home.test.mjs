@@ -8,13 +8,13 @@ const doc = parse(html);
 
 test('one H1, the draft headline', () => {
   assert.equal(doc.querySelectorAll('h1').length, 1);
-  assert.equal(doc.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(), 'Physiotherapy in Bangalore that starts with what you want back.');
+  assert.equal(doc.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(), 'Physiotherapy in Bangalore that gets you out of pain, and keeps you moving well for life.');
 });
 
-test('10 symptom regions, 10 FAQs, 3 clinics with their real photos, the CF7 form', () => {
+test('10 symptom regions, 12 FAQs (10 + BodyIQ/prevention extras), 3 clinics with their real photos, the CF7 form', () => {
   assert.equal(doc.querySelectorAll('#symptoms [data-region-panel]').length, 10);
-  assert.equal(doc.querySelectorAll('#faqs [role=tabpanel]').length, 10);
-  const clinics = doc.querySelectorAll('#clinics [data-clinic-layer] img').map((i) => i.getAttribute('src'));
+  assert.equal(doc.querySelectorAll('#faqs [role=tabpanel]').length, 12);
+  const clinics = doc.querySelectorAll('#clinics img').map((i) => i.getAttribute('src'));
   assert.equal(clinics.length, 3);
   for (const s of clinics) assert.match(s, /\/wp-content\/uploads\/2021\/0[67]\/.*Branch/);
   assert.ok(doc.querySelector('#book form.wpcf7-form'));
@@ -28,8 +28,10 @@ test('no React, three.js or GSAP; theme JS stays small', async () => {
   assert.ok(bytes < 60_000, `theme JS ${bytes} bytes`);
 });
 
-test('trust figures are not shown until verified', () => {
-  assert.ok(!/4\.9★|980\+|12,000\+/.test(doc.querySelector('#top').textContent));
+test('trust figures: only the verified ones (Google 1 Dec 2026, owner text), no old placeholders', () => {
+  const t = doc.querySelector('#top').textContent;
+  assert.match(t, /4\.9★[\s\S]*1,000\+[\s\S]*12,000\+/);
+  assert.ok(!/980\+|1,400|15,200|NABH/.test(t));
   assert.match(doc.querySelector('#top').textContent, /Since 2017/);
 });
 

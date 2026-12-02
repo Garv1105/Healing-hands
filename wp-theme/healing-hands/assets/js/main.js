@@ -28,7 +28,8 @@ const setMenu = (id) => {
 };
 document.querySelectorAll("[data-menu]").forEach((b) => {
   b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { clearTimeout(closeTimer); setMenu(b.dataset.menu); } });
-  b.addEventListener("click", () => setMenu(openMenu === b.dataset.menu ? null : b.dataset.menu));
+  // A mouse has already opened it on hover, so the click that follows must not close it again (it would flash shut).
+  b.addEventListener("click", (e) => setMenu(openMenu === b.dataset.menu && e.pointerType !== "mouse" ? null : b.dataset.menu));
 });
 document.querySelector("[data-menu-off]")?.addEventListener("pointerenter", () => setMenu(null));
 navBar.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") closeTimer = setTimeout(() => setMenu(null), 160); });

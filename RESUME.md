@@ -101,7 +101,9 @@ Read this first when continuing. It records everything done so far and everythin
 - New helper: `node scripts/derive-copy.mjs <file>` starts a copy file from the scrape (header, byline, body; dead /blog/<cat>/ links fixed; comments dropped).
 - Pushed to the local WordPress copy on 30 Nov (round below). Next: the step 7 end checks. 40 "keep" posts are unchanged (⏳ in AUDIT.md); they still need clinician review, which waits on the clinic.
 
-## 2 Dec (6) (latest): ember orange highlights (tokens in src/main.css), BodyIQ in the menu, phone out of header (into the Quick Booking card), doctor-card rim light, blog search (client-side index in archive.php). Committed + on the preview.
+## 2 Dec (9) (latest): end-to-end + smoke test. Unit tests 36/36 (`node --test scripts/tests/*.test.mjs`), browser sweep clean on 25 page types, top-menu hover+click fix. Remaining check-local differences are backup-vs-live data only (see diary). Committed + on the preview.
+
+## 2 Dec (6): ember orange highlights (tokens in src/main.css), BodyIQ in the menu, phone out of header (into the Quick Booking card), doctor-card rim light, blog search (client-side index in archive.php). Committed + on the preview.
 
 ## 2 Dec (5): /bodyiq/ page (local page 15396; create on live, diary item 22), homepage BodyIQ = teaser only, glass doctor section, wider hero heading, dark/light contrast fixes, testimonials side arrows + Google reviews, services bento. Committed + on the Vercel preview. New health lines on /bodyiq/ need Dr. Jyoti's check.
 
