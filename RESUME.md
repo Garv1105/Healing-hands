@@ -1,6 +1,54 @@
-# RESUME: content rewrite on the :3000 draft (paused 29 Nov 2026, round 3 done)
+# RESUME: Healing Hands redesign (paused 2 Dec 2026, end of day)
 
-Read this first when continuing. It records everything done so far and everything still open.
+Read **START HERE** first. Everything below it is the history of earlier rounds (kept for reference; the oldest sections describe the retired :3000 React draft).
+
+## START HERE (2 Dec 2026)
+
+### Where things stand
+- The new WordPress theme (`wp-theme/healing-hands/`) is complete on the local copy (http://localhost:8080, start with `.local\start.cmd`) and on the Vercel preview **https://healing-hands-psi.vercel.app** (last deploy = commit `c8774de`).
+- **Live hhphysio.com is untouched.** Nothing goes live until the owner says it is launch time.
+- Every change is logged in `REDESIGN-DIARY.md` (story entries "2 Dec 2026 (1)–(16)", change-log table, **Part 4 launch checklist, items 1–25**).
+- Design system: `DESIGN.md` ("The Calm Clinic") + `.impeccable/`; the Impeccable design hook is on.
+
+### What's left, in this order
+1. **Full end-to-end test run** (the owner asked for this next):
+   - Start the local site: `.local\start.cmd`.
+   - Unit tests: `node --test scripts/tests/*.test.mjs` (36 tests; all passed on 2 Dec).
+   - Browser smoke test: `node scripts/smoke-theme.mjs` (local) and `node scripts/smoke-theme.mjs https://healing-hands-psi.vercel.app`. 25 page types × desktop/phone × light/dark plus all interactions; last run 0 issues (2 Dec (9) and (10)).
+   - Pages and links on the preview: `node scripts/check-preview.mjs https://healing-hands-psi.vercel.app` (expected 432/437; the 5 failures are pagination pages that exist only on live because live has more posts).
+   - Real devices: the owner's phone and laptop: scroll smoothness, "View in 3D" on the phone, Quick Booking card (opens at load, closes smoothly on scroll), homepage review swipe, dark mode, the forms' thank-you redirect.
+   - Fix anything that fails, log it, commit, redeploy the preview.
+2. **Full SEO end-to-end check:**
+   - `node scripts/check-local.mjs` (titles, metas, canonicals, one H1, against the original or the copy files). 393/437 matched on 2 Dec; every difference was backup-vs-live data (diary "2 Dec 2026 (9)"), so re-check that nothing new appears.
+   - Use the claude-seo skills (`seo-audit`, `seo-technical`, `seo-schema`, `seo-images`): MedicalClinic schema per branch, sitemap and robots, `llms.txt`, canonicals (including the new `/bodyiq/` page), noindex on the ad landing pages, internal links (hub pages now use short link names; H1s/titles unchanged), image alt text, Core Web Vitals (target: mobile Lighthouse 90+, LCP < 2.5 s, CLS < 0.1).
+   - Compare against the earlier audit in `hhphysio.com-audit/` and `docs/content/AUDIT.md`.
+3. **Anything left or missed** (bring these to the owner):
+   - Dr. Vinayak Jyoti to check the new health lines on `/bodyiq/`.
+   - Facts still to confirm in `docs/content/FACTS.md`.
+   - 40 "keep" blog posts still waiting for clinician review (⏳ in `docs/content/AUDIT.md`).
+   - Preventive Physiotherapy service page (open since 30 Nov).
+   - Open owner decisions in the diary, Part 3 (© year, thejointpro.com link, hero image, AdSense, …).
+   - Laptop lag: see the analysis below; decide whether more cuts are needed after the real-device check.
+4. **Launch to hhphysio.com** (only on the owner's "it's launch time"): follow `REDESIGN-DIARY.md` Part 4, items 1–25, in order. Includes: fresh hPanel backup, theme upload, live content push (write the live mode of `scripts/wp-push.mjs` first), plugin changes, CF7 6.1.7, the 6 upscaled media files (item 25), BodyIQ form + page (21–22), the jQuery/redirect check (24), `.htaccess` redirect, Yoast llms.txt off, security headers, `check-local.mjs --base=https://hhphysio.com`, PageSpeed, Search Console. Never upload the local database.
+
+### Desktop lag analysis (2 Dec, owner's laptop)
+- Hardware: Intel i5-1235U, Intel Iris Xe (built-in graphics that shares main memory), 15.7 GB RAM. At the time: 74% RAM used (4 GB free, 1 GB being compressed), Brave with 31 processes using about 3 GB; plugged in, Balanced power plan.
+- Measured on that same GPU (headless Chrome, 1920×1080 at 125%, homepage scrolled top to bottom in 12 s, average of 2 runs):
+  - as built: idle 5 s → main thread 79 ms, GPU 47 ms; scrolling → main 1.4 s, GPU 1.7 s; 1% slow frames (steady 60 fps);
+  - turning off the 3D or the blur changed little (no 3D + no blur: GPU 1.0 s while scrolling, 0% slow frames).
+- **Conclusion:** the page itself is not saturating this laptop (it does almost nothing when idle and uses the GPU ~14% of the time while scrolling). The lag the owner sees is most likely the environment: memory pressure plus many Brave tabs/processes competing for the shared-memory GPU, and/or viewing the local site (PHP serves it slowly and uncompressed; the Vercel preview is the fair test).
+- **Checks to do on the device:** test the Vercel preview in Brave with only that tab open (and in Edge InPrivate for comparison); confirm `brave://gpu` shows hardware acceleration on; record a DevTools Performance trace while scrolling if it still stutters.
+- **If it still lags on the device, the next cuts (in order of likely effect):** the hero spine's glass-like disc material (`transmission` adds an extra render pass each frame) and its 2048 px shadow map (1024 is enough); the restored blurred fade overlays on Therapies/Clinics; the First Visit WebGL "melt".
+
+### Key commands
+- Preview pipeline (after committing): `node scripts/preview-snapshot.mjs .local/preview-1201` → `cd .local/preview-1201 && npx vercel deploy --prod --yes` → `node scripts/check-preview.mjs https://healing-hands-psi.vercel.app`. The snapshot takes several minutes and slows the local site while it runs.
+- Build: `npm run build` (CSS), `npm run 3d` (3D bundles). Commit the built files.
+- Git Bash: prefix node commands that take `/paths` with `MSYS_NO_PATHCONV=1`; files are a mix of CRLF and LF, so scripted edits must keep each file's line endings.
+- Photo originals replaced by AI upscales are backed up in `.local/upscale-originals/` (never commit `.local/`).
+
+---
+
+## History: content rewrite on the :3000 draft (29 Nov 2026) and later rounds
 
 ## What the user asked for (in order, all approved)
 1. Apply the approved patient-journey content plan to the :3000 draft. Spec: `docs/superpowers/specs/2026-11-28-patient-journey-content-design.md` (approach B). **Done.**
