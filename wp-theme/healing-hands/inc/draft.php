@@ -82,6 +82,13 @@ function hh_card_img( $p ) {
 	return $src ?: '';
 }
 
+/** srcset + sizes for a card's featured image (2 Dec 2026: cards used only the 768px copy, soft on large screens). */
+function hh_card_srcset( $p, $sizes = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' ) {
+	$id  = get_post_thumbnail_id( $p );
+	$set = $id ? wp_get_attachment_image_srcset( $id, 'large' ) : '';
+	return $set ? ' srcset="' . esc_attr( $set ) . '" sizes="' . esc_attr( $sizes ) . '"' : '';
+}
+
 /** The draft's Crumbs: Home › parent › this page. */
 function hh_crumbs( $parent = null, $light = false, $center = false ) {
 	$c   = $light ? 'text-white/75 hover:text-white' : 'hh-muted hover:text-[#0F52BA]';

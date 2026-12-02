@@ -24,7 +24,7 @@ $therapies = [
 
 		<?php foreach ( $therapies as [ $title, $sub, $icon, $body, $tags, $href, $src, $alt ] ) : ?>
 			<article data-stack-card class="sticky top-24 min-h-[70vh] flex flex-col md:flex-row rounded-3xl overflow-hidden shadow-2xl transition-shadow duration-300 mb-12 will-change-transform origin-top bg-[#FAF8F3] border border-[#E3DED3]">
-				<div data-stack-shade aria-hidden="true" class="absolute inset-0 z-10 pointer-events-none opacity-0 bg-[#FBF9F5]/45 backdrop-blur-[6px] will-change-[opacity]"></div>
+				<div data-stack-shade aria-hidden="true" class="absolute inset-0 z-10 pointer-events-none opacity-0 bg-[#FBF9F5]/45 will-change-[opacity]"></div>
 				<div class="md:w-1/2 flex flex-col justify-center gap-5 p-8 sm:p-12">
 					<p class="inline-flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.14em] uppercase text-[#5E7F6C]"><span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#E3ECFA] text-[#0F52BA]"><?php echo hh_lucide( $icon, 'w-[18px] h-[18px]' ); ?></span><?php echo esc_html( $sub ); ?></p>
 					<h3 class="font-serif text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.05] text-[#0F2A5C]"><?php echo esc_html( $title ); ?></h3>

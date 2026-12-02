@@ -15,7 +15,7 @@ $n       = count( $clinics );
 		</div>
 		<?php foreach ( $clinics as $i => $c ) : ?>
 			<div data-stack-card class="sticky top-24 mb-12 origin-top will-change-transform">
-				<div data-stack-shade aria-hidden="true" class="absolute inset-0 z-10 pointer-events-none rounded-[2rem] opacity-0 bg-[#FBF9F5]/45 backdrop-blur-[6px] will-change-[opacity]"></div>
+				<div data-stack-shade aria-hidden="true" class="absolute inset-0 z-10 pointer-events-none rounded-[2rem] opacity-0 bg-[#FBF9F5]/45 will-change-[opacity]"></div>
 				<?php get_template_part( 'template-parts/blocks/clinic-card', null, [ 'c' => $c, 'i' => $i, 'n' => $n, 'book' => '#book' ] ); ?>
 			</div>
 		<?php endforeach; ?>

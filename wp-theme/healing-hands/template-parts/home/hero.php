@@ -32,7 +32,7 @@ $proof = array_merge(
 					<span>Physiotherapy in JP Nagar · Jayanagar · BTM Layout</span>
 				</div>
 
-				<div class="relative z-10 space-y-5 rounded-2xl p-6 md:p-8 bg-white/50 backdrop-blur-md border border-white/60 shadow-sm">
+				<div class="relative z-10 space-y-5 rounded-2xl p-6 md:p-8 bg-white/70 border border-white/60 shadow-sm">
 					<h1 class="font-serif text-[clamp(2.25rem,4.1vw,3.55rem)] leading-[1.15] tracking-[-0.02em] text-[#0E1A2B] text-balance">
 						<?php echo esc_html( HH_HERO_H1[0] ); ?><em class="hh-ember-underline italic font-normal text-[#0F2A5C]"><?php echo esc_html( HH_HERO_H1[1] ); ?></em><?php echo esc_html( HH_HERO_H1[2] ); ?>
 					</h1>

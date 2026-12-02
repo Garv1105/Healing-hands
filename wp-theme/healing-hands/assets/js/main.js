@@ -523,3 +523,14 @@ const quotes = document.getElementById('hh-quotes');
 if (quotes && document.querySelector('.hh-qarrow')) {
   new IntersectionObserver(([e]) => document.body.classList.toggle('hh-q-off', !e.isIntersecting)).observe(quotes);
 }
+
+// Contact Form 7 thank-you redirect (replaces the Redirection for CF7 plugin's jQuery script, dequeued in functions.php).
+// The plugin's server side still puts the form's redirect action in the reply; this follows it, with its optional delay.
+document.addEventListener('wpcf7mailsent', (e) => {
+  const actions = e.detail?.apiResponse?.redirect;
+  if (!actions) return;
+  for (const a of Object.values(actions)) {
+    if (!a?.redirect_url) continue;
+    setTimeout(() => { if (a.type === 'new_tab') open(a.redirect_url); else location.href = a.redirect_url; }, 1000 * (a.delay || 0));
+  }
+});

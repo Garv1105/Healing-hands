@@ -10,7 +10,7 @@ $ex   = has_excerpt( $p ) ? get_the_excerpt( $p ) : wp_trim_words( wp_strip_all_
 <a href="<?php echo esc_url( get_permalink( $p ) ); ?>" class="hh-card hh-card-link group flex h-full overflow-hidden <?php echo $big ? 'flex-col lg:flex-row' : 'flex-col'; ?>">
 	<?php if ( $img ) : ?>
 		<div class="overflow-hidden bg-[#DDE5F2] <?php echo $big ? 'aspect-[16/10] lg:aspect-auto lg:w-[58%]' : 'aspect-[16/10]'; ?>">
-			<img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover">
+			<img src="<?php echo esc_url( $img ); ?>"<?php echo $big ? hh_card_srcset( $p, "(min-width: 1024px) 58vw, 100vw" ) : hh_card_srcset( $p ); ?> alt="" loading="lazy" decoding="async" class="h-full w-full object-cover">
 		</div>
 	<?php endif; ?>
 	<div class="flex flex-1 flex-col gap-3 <?php echo $big ? 'p-7 lg:p-10 lg:justify-center' : 'p-6'; ?>">

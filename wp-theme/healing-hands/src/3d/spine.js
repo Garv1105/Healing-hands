@@ -1,15 +1,13 @@
 // Hero spine: vanilla port of the draft's KineticWave.tsx HeroScene (desktop tier, light theme only).
 // Loaded by assets/js/main.js on desktop (min-width 1024px, fine pointer) once the page is idle.
-// Model: assets/3d/spine-hd.glb (BodyParts3D, CC BY-SA 2.1 JP, see spine.LICENSE.txt), meshopt-compressed,
+// Model: assets/3d/spine.glb (BodyParts3D, CC BY-SA 2.1 JP, see spine.LICENSE.txt; simplified to 64k triangles, 2 Dec 2026), meshopt-compressed,
 // baked AO in COLOR_0. Renders on demand only: while the turn eases, on resize, never while the hero is off screen.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+// Speed (2 Dec 2026): the 512 KB HDR studio map is replaced by three's built-in RoomEnvironment (generated, no download),
+// and the per-frame GTAO post-pass is gone (the model's baked AO in COLOR_0 already shades between the vertebrae).
 import { simplex } from './simplex.js';
 
 const asset = (f) => new URL(`../../3d/${f}`, import.meta.url).href;
@@ -110,15 +108,10 @@ export default async function mount(hero) {
     envMapIntensity: 0.8, vertexColors: true,
   }), { bump: 0.25, mottle: 0.04 });
 
-  const [gltf, hdr] = await Promise.all([
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(asset('spine-hd.glb')),
-    new HDRLoader().loadAsync(asset('brown_photostudio_02_512.hdr')),
-  ]);
-  hdr.mapping = THREE.EquirectangularReflectionMapping;
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(asset('spine.glb'));
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromEquirectangular(hdr).texture;
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.9;
-  hdr.dispose();
   pmrem.dispose();
 
   gltf.scene.traverse((m) => {
@@ -131,14 +124,6 @@ export default async function mount(hero) {
   group.add(gltf.scene);
   scene.add(group);
 
-  // GTAO contact shadows between the vertebrae, on top of the baked AO (MSAA target keeps the edges crisp)
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
-  composer.addPass(new RenderPass(scene, camera));
-  const gtao = new GTAOPass(scene, camera, 1, 1);
-  gtao.updateGtaoMaterial({ radius: 0.12, distanceExponent: 1.5, thickness: 1, scale: 1.2 });
-  gtao.blendIntensity = 0.85;
-  composer.addPass(gtao);
-  composer.addPass(new OutputPass());
 
   // layout: spine top just under the CTA row, ~68% of the viewport tall (max 620px). The hero's min-height is set
   // by the inline script in hero.php so the page doesn't jump when this loads.
@@ -151,11 +136,9 @@ export default async function mount(hero) {
     H = Math.round(top + height + 24);
     wrap.style.width = `${W}px`;
     wrap.style.height = `${H}px`;
-    const dpr = Math.min(3, Math.max(1, Math.round((devicePixelRatio || 1) * 4) / 4));
+    const dpr = Math.min(2, Math.max(1, Math.round((devicePixelRatio || 1) * 4) / 4));
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H);
-    composer.setPixelRatio(dpr);
-    composer.setSize(W, H);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
     const unitsPerPx = (2 * Math.tan(THREE.MathUtils.degToRad(22.5)) * 6) / H;
@@ -183,7 +166,7 @@ export default async function mount(hero) {
     focus.uBand.value = innerHeight * 0.32 * unitsPerPx;
     spot.position.set(-1.6, focusY + 0.6, 4.2);
     spot.target.position.set(0, focusY, 0);
-    composer.render(dt);
+    renderer.render(scene, camera);
     if (Math.abs(turnTo - turn) > 1e-4 || Math.abs(focusTo - focusY) > 1e-4) kick();
     else last = 0;
   };

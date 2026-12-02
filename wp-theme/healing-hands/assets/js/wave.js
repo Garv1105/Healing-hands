@@ -88,15 +88,23 @@ float a=core*vary*edge*(0.1+0.9*vGlow)*uOpacity*uBright*(1.0-0.45*smoothstep(0.0
         gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0);
       }
     };
+    // Speed (2 Dec 2026): ~30 fps (the strands move slowly; half the GPU work) and paused while a full-screen
+    // section marked [data-wave-off] covers it (the wave is invisible there).
+    let paused = false, drawn = 0;
+    const cover = new Set();
+    const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? cover.add(e.target) : cover.delete(e.target))); paused = cover.size > 0; }, { rootMargin: '-35% 0px -35% 0px' });
+    document.querySelectorAll('[data-wave-off]').forEach((el) => io.observe(el));
     const frame = (now) => {
+      raf = requestAnimationFrame(frame);
+      if (paused || now - drawn < 32) return;
+      drawn = now;
       const dt = Math.min((now - last) / 1000, 0.1); last = now;
       time += dt;
       scroll += (target() - scroll) * Math.min(1, dt / 1.5 * 4); // ~1.5 s of easing, like the draft's scrub
       draw();
-      raf = requestAnimationFrame(frame);
     };
     document.body.prepend(canvas);
-    if (reduced) { draw(); addEventListener('resize', draw); return; }
+    if (reduced || !big) { draw(); addEventListener('resize', draw); return; } // phones: one still frame, no animation loop
     raf = requestAnimationFrame(frame);
     document.addEventListener('visibilitychange', () => {
       cancelAnimationFrame(raf);

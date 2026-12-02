@@ -16,7 +16,7 @@ $n    = count( $faqs );
 		</div>
 
 		<div class="hh-reveal" style="transition-delay:60ms">
-			<div data-tabs class="rounded-3xl p-5 sm:p-8 border backdrop-blur-xl bg-white/70 border-[#0B1B3A]/10 shadow-[0_30px_80px_-40px_rgba(15,42,92,0.35)]">
+			<div data-tabs class="rounded-3xl p-5 sm:p-8 border bg-white/70 border-[#0B1B3A]/10 shadow-[0_30px_80px_-40px_rgba(15,42,92,0.35)]">
 				<div class="grid gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8">
 					<div role="tablist" aria-label="Frequently asked questions" aria-orientation="vertical" class="-mx-5 px-5 md:mx-0 md:px-0 flex gap-2 overflow-x-auto md:flex-col md:gap-0.5 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 						<?php foreach ( $faqs as $i => $f ) : ?>

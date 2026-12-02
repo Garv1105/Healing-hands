@@ -18,7 +18,7 @@ $label   = 'mb-3 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#
 
 		<div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-10">
 			<div class="hh-reveal">
-				<div id="booking" class="space-y-9 rounded-3xl border p-6 sm:p-9 backdrop-blur-xl border-[#0B1B3A]/10 bg-white/65 shadow-[0_30px_80px_-45px_rgba(15,42,92,0.35)]">
+				<div id="booking" class="space-y-9 rounded-3xl border p-6 sm:p-9 border-[#0B1B3A]/10 bg-white/65 shadow-[0_30px_80px_-45px_rgba(15,42,92,0.35)]">
 					<div>
 						<p class="<?php echo $label; ?>">Patient information</p>
 						<h3 class="font-serif text-[24px] text-[#0B1B3A]">Get a Call Back</h3>
@@ -32,7 +32,7 @@ $label   = 'mb-3 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#
 			</div>
 
 			<div class="hh-reveal lg:sticky lg:top-28" style="transition-delay:80ms">
-				<aside class="rounded-3xl border p-6 sm:p-8 transition-all duration-300 border-[#0B1B3A]/10 bg-white/80 shadow-[0_30px_80px_-45px_rgba(15,42,92,0.35)] backdrop-blur-xl">
+				<aside class="rounded-3xl border p-6 sm:p-8 transition-all duration-300 border-[#0B1B3A]/10 bg-white/80 shadow-[0_30px_80px_-45px_rgba(15,42,92,0.35)]">
 					<h3 class="font-serif text-[24px] text-[#0B1B3A]">Your appointment</h3>
 					<ul class="mt-3 divide-y divide-[#0B1B3A]/[0.07]">
 						<?php foreach ( $clinics as $c ) : ?>

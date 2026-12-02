@@ -16,7 +16,7 @@ $pages = [
 									<div data-clinic-photo class="relative overflow-hidden md:col-span-7 min-h-[190px] sm:min-h-[340px] md:min-h-[460px]">
 										<?php echo hh_frame( [ 'src' => home_url( preg_replace( '#^/u/#', '/wp-content/uploads/', $c['image'] ) ), 'alt' => $c['name'], 'class' => 'absolute inset-0 h-full w-full', 'width' => 1200, 'height' => 900 ] ); ?>
 										<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1B3A]/55 via-transparent to-transparent"></div>
-										<div class="absolute left-6 top-6 rounded-full bg-white/90 px-3.5 py-1.5 font-mono text-[12px] font-semibold tabular-nums text-[#0B1B3A] backdrop-blur-sm"><?php printf( '%02d / %02d', $i + 1, $n ); ?></div>
+										<div class="absolute left-6 top-6 rounded-full bg-white/90 px-3.5 py-1.5 font-mono text-[12px] font-semibold tabular-nums text-[#0B1B3A]"><?php printf( '%02d / %02d', $i + 1, $n ); ?></div>
 										<p class="absolute bottom-6 left-6 right-6 font-serif text-[clamp(1.8rem,3vw,2.6rem)] leading-none text-white"><?php echo esc_html( $c['shortName'] ); ?></p>
 									</div>
 

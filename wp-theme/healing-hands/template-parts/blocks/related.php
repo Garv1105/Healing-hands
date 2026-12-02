@@ -49,7 +49,7 @@ if ( $sib ) : ?>
 		<?php foreach ( $sib as $i => $s ) : $img = hh_card_img( $s ); ?>
 			<li class="hh-reveal" style="transition-delay:<?php echo ( $i % 4 ) * 50; ?>ms">
 				<a href="<?php echo esc_url( get_permalink( $s ) ); ?>" class="hh-card hh-card-link group flex h-full flex-col overflow-hidden">
-					<?php if ( $img ) : ?><div class="aspect-[16/10] overflow-hidden bg-[#DDE5F2]"><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover"></div><?php endif; ?>
+					<?php if ( $img ) : ?><div class="aspect-[16/10] overflow-hidden bg-[#DDE5F2]"><img src="<?php echo esc_url( $img ); ?>"<?php echo hh_card_srcset( $s ); ?> alt="" loading="lazy" decoding="async" class="h-full w-full object-cover"></div><?php endif; ?>
 					<div class="flex flex-1 items-start justify-between gap-3 p-5">
 						<span class="font-serif text-[19px] leading-snug hh-ink"><?php echo esc_html( hh_h1( $s ) ); ?></span>
 						<?php echo hh_lucide( 'arrow-up-right', 'mt-1 h-4 w-4 shrink-0 text-[#0F52BA] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5' ); ?>

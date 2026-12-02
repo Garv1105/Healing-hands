@@ -12,7 +12,7 @@ $acts = [
 ];
 $img = get_template_directory_uri() . '/assets/img/process/';
 ?>
-<section id="recovery" aria-label="Your first visit" data-ripple class="relative">
+<section id="recovery" aria-label="Your first visit" data-ripple data-wave-off class="relative">
 	<div data-ripple-stage class="relative h-screen w-full overflow-hidden">
 		<div data-visual aria-hidden="true" class="absolute inset-0 z-0 bg-[#0B1220] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_88%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_88%,transparent)]">
 			<?php foreach ( $acts as $i => $a ) : ?>

@@ -31,9 +31,11 @@ add_action( 'wp_enqueue_scripts', function () {
 	$has_form = is_front_page() || in_array( hh_page_type(), [ 'book', 'bodyiq' ], true ) || ( is_singular() && has_shortcode( (string) get_post_field( 'post_content' ), 'contact-form-7' ) );
 	// Their stylesheets are never needed: the theme styles the form and its states (.hh-form in src/main.css).
 	foreach ( [ 'contact-form-7', 'wpcf7-redirect-script-frontend' ] as $h ) wp_dequeue_style( $h );
-	if ( ! $has_form ) {
-		foreach ( [ 'contact-form-7', 'wpcf7-redirect-script' ] as $h ) wp_dequeue_script( $h );
-	}
+	if ( ! $has_form ) wp_dequeue_script( 'contact-form-7' );
+	// Speed (2 Dec 2026): the redirect plugin's browser script is never loaded. It needed jQuery (85 KB + migrate) only to
+	// follow the thank-you-page redirect, which main.js now does ("wpcf7mailsent"). The plugin's server side (redirect
+	// rules, saved leads) is unchanged. Its only actions here are "redirect" and "save lead"; recheck on live at launch.
+	wp_dequeue_script( 'wpcf7-redirect-script' );
 	// jQuery is only needed by the CF7 redirect plugin's script (in the footer), so it must not block the first paint.
 	foreach ( [ 'jquery', 'jquery-core', 'jquery-migrate' ] as $h ) {
 		wp_scripts()->add_data( $h, 'group', 1 );
